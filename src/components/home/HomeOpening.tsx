@@ -27,7 +27,7 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       id="home"
       eyebrow={copy.eyebrow}
       title={copy.headline}
-      items={copy.heroServices}
+      items={copy.heroServices.map(item => ({ ...item, href: localizePath(item.href, locale) }))}
       namesOnly
       primary={{ href: localizePath('/contact', locale), label: copy.primaryCta }}
       call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: copy.callLabel }}

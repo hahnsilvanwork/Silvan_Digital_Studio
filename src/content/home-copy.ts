@@ -6,7 +6,7 @@ interface HomeCopy {
   readonly eyebrow: string;
   readonly headline: string;
   readonly intro: string;
-  readonly heroServices: readonly { name: string; text: string }[];
+  readonly heroServices: readonly { href: ServiceHref; name: string; text: string }[];
   readonly primaryCta: string;
   /** Kept for the shared hero content (`home.hero.secondaryCta`). */
   readonly secondaryCta: string;
@@ -52,10 +52,10 @@ export const homeCopy = {
     headline: 'Mehr Kunden. Weniger Büroarbeit.',
     intro: 'Ich erstelle Ihre Website, sorge dafür, dass man Sie auf Google findet, und nehme Ihnen wiederkehrende Büroarbeit ab. Persönlich, verständlich und zum festen Preis.',
     heroServices: [
-      { name: 'Websites', text: 'klar, modern und fürs Handy gemacht' },
-      { name: 'Google-Unternehmensprofil', text: 'gefunden werden auf Google und Maps' },
-      { name: 'NFC- und QR-Karten', text: 'Google-Bewertungen mit einem Antippen' },
-      { name: 'Automationen', text: 'weniger wiederkehrende Büroarbeit' },
+      { href: '/websites', name: 'Websites', text: 'klar, modern und fürs Handy gemacht' },
+      { href: '/presence', name: 'Google-Unternehmensprofil', text: 'gefunden werden auf Google und Maps' },
+      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Google-Bewertungen mit einem Antippen' },
+      { href: '/automation', name: 'Automationen', text: 'weniger wiederkehrende Büroarbeit' },
     ],
     primaryCta: 'Kostenloses Erstgespräch',
     secondaryCta: 'Beispiele ansehen',
@@ -113,10 +113,10 @@ export const homeCopy = {
     headline: 'More customers. Less office work.',
     intro: 'I build your website, make sure people find you on Google and take repetitive office work off your hands. Personal, clear and at a fixed price.',
     heroServices: [
-      { name: 'Websites', text: 'clear, modern and made for phones' },
-      { name: 'Google Business Profile', text: 'get found on Google and Maps' },
-      { name: 'NFC and QR cards', text: 'Google reviews with a single tap' },
-      { name: 'Automations', text: 'less repetitive office work' },
+      { href: '/websites', name: 'Websites', text: 'clear, modern and made for phones' },
+      { href: '/presence', name: 'Google Business Profile', text: 'get found on Google and Maps' },
+      { href: '/reviews', name: 'NFC and QR cards', text: 'Google reviews with a single tap' },
+      { href: '/automation', name: 'Automations', text: 'less repetitive office work' },
     ],
     primaryCta: 'Free first consultation',
     secondaryCta: 'View examples',

@@ -8,7 +8,7 @@ import { Arrow, PhoneIcon } from './icons';
 import styles from './page-hero.module.css';
 
 export interface HeroFact { readonly value: string; readonly label: string }
-export interface HeroItem { readonly name: string; readonly text: string }
+export interface HeroItem { readonly name: string; readonly text: string; readonly href?: string }
 
 interface PageHeroProps {
   /** Prefix for element ids, e.g. "home" gives home-title, home-facts, home-hero-actions. */
@@ -41,7 +41,7 @@ export function PageHero({ id, eyebrow, title, titleFit, lead, items, namesOnly 
             {title.split(/(?<=\.)\s/).map((line, index) => <span key={line}>{index > 0 ? ' ' : null}<span className={styles.titleLine}><span className={styles.titleInner} style={{ '--i': index } as CSSProperties}>{line}</span></span></span>)}
           </h1>
           {lead ? <p className={styles.lead}>{lead}</p> : null}
-          {items ? <ul className={`${styles.heroList}${namesOnly ? ` ${styles.heroNames}` : ''}`}>{items.map((item, index) => <li key={item.name} style={{ '--i': index } as CSSProperties}><strong>{item.name}</strong>{namesOnly ? null : <> <span>{item.text}</span></>}</li>)}</ul> : null}
+          {items ? <ul className={`${styles.heroList}${namesOnly ? ` ${styles.heroNames}` : ''}`}>{items.map((item, index) => <li key={item.name} style={{ '--i': index } as CSSProperties}>{item.href ? <Link className={styles.heroItemLink} href={item.href}><strong>{item.name}</strong><Arrow /></Link> : <strong>{item.name}</strong>}{namesOnly ? null : <> <span>{item.text}</span></>}</li>)}</ul> : null}
         </div>
         <div id={`${id}-hero-actions`} className={styles.actions}>
           <Link className={styles.primary} href={primary.href} aria-describedby={`${id}-facts`}>{primary.label}<Arrow /></Link>
