@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "../brand/BrandLogo";
+import { PhoneIcon, localPhone } from "../editorial/icons";
 
 import type { Locale } from "../../content/types";
 import { getContent } from "../../lib/locales";
@@ -55,6 +56,9 @@ export function Navigation({ locale, currentPath }: NavigationProps) {
         </nav>
 
         <div className={styles.actions}>
+          <a className={styles.headerPhone} href={content.contact.details.phoneHref} aria-label={`${locale === "de" ? "Anrufen" : "Call"}: ${localPhone(content.contact.details.phoneDisplay, locale)}`}>
+            <PhoneIcon />{localPhone(content.contact.details.phoneDisplay, locale)}
+          </a>
           <div className={styles.desktopLanguages}><LanguageSwitcher currentPath={currentPath} locale={locale} /></div>
           <MobileMenu currentPath={currentPath} locale={locale} />
         </div>

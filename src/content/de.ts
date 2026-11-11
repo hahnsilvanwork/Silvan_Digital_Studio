@@ -176,7 +176,7 @@ export const de = {
       "items": [
         {
           "question": "Was kostet eine Website insgesamt?",
-          "answer": "Einmalig CHF 300 bis 699 für eine kompakte Website, CHF 700 bis 1'999 für eine Website mit mehreren Seiten, CHF 2'000 bis 4'999 für eine umfangreiche Website und ab CHF 5'000 für ein individuelles Projekt. Dazu kommen jährliche Kosten für Ihre Internetadresse und das Hosting. Alle Beträge stehen vorher in Ihrer Offerte und verstehen sich inkl. MWST."
+          "answer": "Einmalig CHF 300 bis 699 für eine kompakte Website, CHF 700 bis 1'999 für eine Website mit mehreren Seiten, CHF 2'000 bis 4'999 für eine umfangreiche Website und ab CHF 5'000 für ein individuelles Projekt. Dazu kommen jährliche Kosten für Ihre Internetadresse und das Hosting. Alle Beträge stehen vorher in Ihrer Offerte. Es wird keine MWST erhoben."
         },
         {
           "question": "Was ist im Preis enthalten?",
@@ -202,8 +202,8 @@ export const de = {
     }
   },
   reviews: {
-    eyebrow: "NFC- und QR-Karten",
-    title: "Handy hinhalten. Bewertung schreiben.",
+    eyebrow: "Google-Bewertungskarten mit NFC und QR",
+    title: "Handy hinhalten. Google-Bewertung schreiben.",
     intro:
       "Ihre Kunden halten das Handy an die Karte oder scannen den Code. Schon ist Ihre Google-Bewertung, Speisekarte oder Buchung offen.",
     priceLabel: "Modelle und Gestaltung inklusive Link-Einrichtung",
@@ -391,16 +391,16 @@ export const de = {
     ],
     inquiry: {
       title: "Karte anfragen",
-      intro: "Wählen Sie Produkt und Anwendung und geben Sie die Menge an. Der voraussichtliche Produktpreis erscheint unten. Form und Grösse bestätigen wir in der Offerte. Für direkten WLAN-Zugang wählen Sie «Ich brauche Hilfe bei der Einrichtung» und beschreiben Ihren Wunsch im Nachrichtenfeld. Anschliessend prüfen Sie die Anfrage und wählen WhatsApp oder E-Mail.",
+      intro: "Wählen Sie Produkt und Anwendung und geben Sie die Menge an. Der voraussichtliche Produktpreis erscheint unten. Form und Grösse bestätigen wir in der Offerte. Für direkten WLAN-Zugang beschreiben Sie Ihren Wunsch im Nachrichtenfeld. Anschliessend prüfen Sie die Anfrage und wählen WhatsApp oder E-Mail.",
       fields: [
         { name: "destination", label: "Wofür möchten Sie das Produkt nutzen?", placeholder: "Anwendung wählen", required: true },
         { name: "product", label: "Produkt", placeholder: "Produkt wählen", required: true },
         { name: "shape", label: "Form", placeholder: "Form wählen", required: true },
         { name: "size", label: "Grösse", placeholder: "Grösse wählen", required: true },
         { name: "quantity", label: "Anzahl Stück", placeholder: "Zum Beispiel 2", required: true },
-        { name: "setup", label: "Haben Sie bereits den passenden Link?", placeholder: "Bitte wählen", required: true },
+        { name: "setup", label: "Wer sucht den Link, den die Karte öffnet?", placeholder: "Bitte wählen", required: true },
         { name: "destinationUrl", label: "Link zur gewünschten Seite", placeholder: "https://…", required: false, autoComplete: "url" },
-        { name: "businessName", label: "Unternehmen (optional)", placeholder: "Name Ihres Unternehmens", required: false, autoComplete: "organization" },
+        { name: "businessName", label: "Name Ihres Betriebs, wie er auf Google steht (optional)", placeholder: "Zum Beispiel Café Muster, Regensdorf", required: false, autoComplete: "organization" },
         { name: "contactPerson", label: "Kontaktperson (optional)", placeholder: "Vor- und Nachname", required: false, autoComplete: "name" },
         { name: "note", label: "Design, Farbe oder Nachricht (optional)", placeholder: "Zum Beispiel Ihr Logo, Ihre Firmenfarben oder ein gewünschter WLAN-Zugang", required: false },
       ],
@@ -430,8 +430,8 @@ export const de = {
       shapeOptions: [{ value: "round", label: "Rund" }, { value: "square", label: "Quadratisch" }, { value: "rectangle", label: "Rechteckig" }],
       sizeOptions: [{ value: "80", label: "80 × 80 mm" }, { value: "100", label: "100 × 100 mm" }, { value: "confirm", label: "Grösse nach Absprache" }],
       setupOptions: [
-        { value: "ready", label: "Ich habe den passenden Link" },
-        { value: "needs-setup", label: "Ich brauche Hilfe bei der Einrichtung" },
+        { value: "needs-setup", label: "Bitte suchen Sie ihn für mich (inbegriffen)" },
+        { value: "ready", label: "Ich habe den Link schon" },
       ],
       submitLabel: "Anfrage in WhatsApp öffnen",
       editLabel: "Angaben bearbeiten",
@@ -468,7 +468,7 @@ export const de = {
         {
           question: "Welche Seiten oder Anwendungen sind möglich?",
           answer:
-            "Zum Beispiel Ihre Google-Bewertungsseite, Speisekarte, Buchungsseite, Social-Media-Profile oder Kontaktdaten. Auch ein direkter Zugang zum Gäste-WLAN ist nach persönlicher Absprache möglich. Wählen Sie dafür in der Anfrage «Ich brauche Hilfe bei der Einrichtung» und beschreiben Sie den Wunsch im Nachrichtenfeld oder kontaktieren Sie mich direkt. Ein fehlendes Google-Unternehmensprofil kann ich ebenfalls einrichten.",
+            "Zum Beispiel Ihre Google-Bewertungsseite, Speisekarte, Buchungsseite, Social-Media-Profile oder Kontaktdaten. Auch ein direkter Zugang zum Gäste-WLAN ist nach persönlicher Absprache möglich. Beschreiben Sie den Wunsch dafür im Nachrichtenfeld der Anfrage oder kontaktieren Sie mich direkt. Ein fehlendes Google-Unternehmensprofil kann ich ebenfalls einrichten.",
           link: { label: "Google-Unternehmensprofil einrichten", href: "/presence" },
         },
         {
@@ -479,7 +479,7 @@ export const de = {
         {
           question: "Was kostet es und was ist inbegriffen?",
           answer:
-            "NFC-Kompaktkarte: 1 Stück CHF 29, 2 zusammen CHF 40, jede weitere CHF 15. Standardkarte: 1 Stück CHF 49, 2 zusammen CHF 80, jedes weitere CHF 20. NFC-Klebechip: 1 Stück CHF 15, 2 zusammen CHF 25, jeder weitere CHF 5. Karte mit Ihrem Logo: 1 Stück CHF 69, 2 zusammen CHF 100, jede weitere CHF 25. Karte mit individuellem Design: 1 Stück CHF 99, 2 zusammen CHF 150, jede weitere CHF 30. Ein Standardaufsteller kostet CHF 49; mehrere Aufsteller nach Absprache. Über 10 Stück gibt es weitere Rabatte nach Absprache. Programmierung und Einrichtung des vereinbarten Links sind enthalten. Versand und zusätzliche Leistungen werden separat in der Offerte ausgewiesen.",
+            "NFC-Kompaktkarte: 1 Stück CHF 29, 2 zusammen CHF 40, jede weitere CHF 15. Standardkarte: 1 Stück CHF 49, 2 zusammen CHF 80, jedes weitere CHF 20. NFC-Klebechip: 1 Stück CHF 15, 2 zusammen CHF 25, jeder weitere CHF 5. Karte mit Ihrem Logo: 1 Stück CHF 69, 2 zusammen CHF 100, jede weitere CHF 25. Karte mit individuellem Design: 1 Stück CHF 99, 2 zusammen CHF 150, jede weitere CHF 30. Ein Standardaufsteller kostet CHF 49; mehrere Aufsteller nach Absprache. Über 10 Stück gibt es weitere Rabatte nach Absprache. Programmierung und Einrichtung des vereinbarten Links sind enthalten. Versand in der Schweiz: Brief CHF 2, Paket CHF 9 oder persönliche Lieferung CHF 9. Bewertungs-Sets gibt es ab CHF 89. Es wird keine MWST erhoben.",
         },
       ],
     },
@@ -549,7 +549,7 @@ export const de = {
         },
         {
           "question": "Was kostet es genau?",
-          "answer": "Ab CHF 249 inkl. MWST für meine Arbeit. Der genaue Fixpreis steht in Ihrer Offerte, zum Beispiel je nachdem, wie viele Standorte Sie haben. Eine laufende Pflege oder Arbeiten auf anderen Plattformen vereinbaren wir nur, wenn Sie das möchten."
+          "answer": "Ab CHF 249 für meine Arbeit. Der genaue Fixpreis steht in Ihrer Offerte, zum Beispiel je nachdem, wie viele Standorte Sie haben. Eine laufende Pflege oder Arbeiten auf anderen Plattformen vereinbaren wir nur, wenn Sie das möchten."
         },
         {
           "question": "Was erhalte ich am Ende?",
@@ -619,7 +619,7 @@ export const de = {
         },
         {
           "question": "Was kostet eine Automation?",
-          "answer": "Das hängt von der Aufgabe und Ihren Programmen ab. Das Erstgespräch ist kostenlos. Danach erhalten Sie eine schriftliche Offerte mit Fixpreis, inkl. MWST. Braucht es eine ausführlichere Prüfung, steht auch diese mit Preis in der Offerte. Abos anderer Anbieter und Gebühren pro Nutzung führe ich separat auf."
+          "answer": "Das hängt von der Aufgabe und Ihren Programmen ab. Das Erstgespräch ist kostenlos. Danach erhalten Sie eine schriftliche Offerte mit Fixpreis. Braucht es eine ausführlichere Prüfung, steht auch diese mit Preis in der Offerte. Abos anderer Anbieter und Gebühren pro Nutzung führe ich separat auf."
         },
         {
           "question": "Brauche ich neue Programme?",
@@ -702,7 +702,7 @@ export const de = {
     whatsappLabel: "WhatsApp",
     linkedInLabel: "LinkedIn",
     details: {
-      email: "hahn.silvan.work@gmail.com",
+      email: "kontakt@silvandigital.ch",
       // One canonical, international format everywhere: it matches the tel:
       // href and the telephone in the structured data, and a business listing
       // is matched against citations as a string.
@@ -778,7 +778,7 @@ export const de = {
   seo: {
     home: {"title":"Websites, Google-Profil, NFC-Karten und Automationen | SILVAN","description":"Mehr Kunden, weniger Büroarbeit: Websites, Google-Unternehmensprofil, NFC- und QR-Karten und Automationen für kleine Betriebe. Fixpreis, Antwort innert 24 Stunden."},
     websites: {"title":"Website erstellen lassen | ab CHF 300 | SILVAN","description":"Eine Website passend zu Ihrem Betrieb, gut lesbar auf Handy und Computer. Ab CHF 300. Leistungen und Preis vorab in einer schriftlichen Offerte."},
-    reviews: {"title":"NFC-Karten und QR-Codes für Unternehmen | SILVAN","description":"Für Bewertungen, Speisekarten und Buchungen. NFC-Kompaktkarten ab CHF 29, Klebechips ab CHF 15, Standardkarten und Aufsteller ab CHF 49. Linkeinrichtung inklusive."},
+    reviews: {"title":"Google-Bewertungskarte mit NFC und QR, ab CHF 15 | SILVAN","description":"Karten, Klebechips und Aufsteller für Google-Bewertungen, Speisekarten und Buchungen. Fertig eingerichtet, Sets ab CHF 89, Versand in der ganzen Schweiz."},
     presence: {"title":"Google-Unternehmensprofil einrichten | ab CHF 249","description":"Kunden finden Ihre Öffnungszeiten, Adresse und Leistungen auf Google und Google Maps. Prüfung und Einrichtung ab CHF 249. Das Google-Profil selbst ist kostenlos."},
     automation: {"title":"Automationen für kleine Betriebe | SILVAN","description":"Weniger wiederkehrende Büroarbeit: Anfragen landen von selbst in Ihrer Liste, der Wochenbericht entsteht von selbst. Kostenloses Erstgespräch, Fixpreis in der Offerte."},
     work: {"title":"Website-Beispiele zum Ausprobieren | SILVAN","description":"Vier Beispiel-Websites für fiktive Betriebe: Café, Salon, Veloatelier und Unternehmensgruppe. Ansehen und Anfragen ausprobieren."},

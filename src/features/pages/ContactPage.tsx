@@ -19,7 +19,7 @@ const copy = {
     steps: [
       { title: 'Sie melden sich', description: 'Per Telefon, E-Mail, WhatsApp oder mit der vorbereiteten Anfrage. Ich antworte innert 24 Stunden.' },
       { title: 'Kostenloses Erstgespräch', description: 'Am Telefon, per Video oder nach Vereinbarung vor Ort. Wir klären, was Ihr Betrieb braucht.' },
-      { title: 'Offerte mit Fixpreis', description: 'Sie erhalten eine schriftliche Offerte, alle Preise inkl. MWST. Erst wenn Sie zusagen, beginne ich.' },
+      { title: 'Offerte mit Fixpreis', description: 'Sie erhalten eine schriftliche Offerte mit Endpreisen. Erst wenn Sie zusagen, beginne ich.' },
     ],
     findTitle: 'So finden Sie mich',
     meet: 'Treffen vor Ort nach Vereinbarung',
@@ -34,7 +34,7 @@ const copy = {
     steps: [
       { title: 'You get in touch', description: 'By phone, email, WhatsApp or with the prepared enquiry. I reply within 24 hours.' },
       { title: 'Free first consultation', description: 'By phone, by video or in person by arrangement. We work out what your business needs.' },
-      { title: 'Quote with a fixed price', description: 'You receive a written quote, all prices incl. VAT. I only start once you accept.' },
+      { title: 'Quote with a fixed price', description: 'You receive a written quote with final prices. I only start once you accept.' },
     ],
     findTitle: 'Where to find me',
     meet: 'Meetings in person by arrangement',

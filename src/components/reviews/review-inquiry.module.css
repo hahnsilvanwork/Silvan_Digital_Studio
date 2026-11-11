@@ -59,7 +59,7 @@
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
   font-weight: 400;
 }
-.disclosure { margin-block-start: var(--space-md); border-block-start: var(--hairline) solid var(--color-line); }
+.disclosure { margin-block-start: var(--space-md); border-block-start: var(--hairline) solid var(--color-line); scroll-margin-block-start: 5.5rem; }
 .disclosure > summary {
   padding-block: var(--space-sm);
   min-block-size: 2.75rem;

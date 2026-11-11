@@ -176,7 +176,7 @@ export const en = {
       "items": [
         {
           "question": "What does a website cost in total?",
-          "answer": "A one-off CHF 300 to 699 for a compact website, CHF 700 to 1,999 for a website with several pages, CHF 2,000 to 4,999 for a larger website and from CHF 5,000 for a custom project. Annual costs for your web address and hosting come on top. All amounts are listed in your quote in advance and include VAT."
+          "answer": "A one-off CHF 300 to 699 for a compact website, CHF 700 to 1,999 for a website with several pages, CHF 2,000 to 4,999 for a larger website and from CHF 5,000 for a custom project. Annual costs for your web address and hosting come on top. All amounts are listed in your quote in advance. No VAT is charged."
         },
         {
           "question": "What is included in the price?",
@@ -202,8 +202,8 @@ export const en = {
     }
   },
   reviews: {
-    eyebrow: "NFC and QR cards",
-    title: "Tap the card. Leave a review.",
+    eyebrow: "Google review cards with NFC and QR",
+    title: "Tap the card. Leave a Google review.",
     intro:
       "Customers hold their phone to the card or scan the code. Your Google review page, menu or booking opens straight away.",
     priceLabel: "Product and design options with link setup included",
@@ -354,16 +354,16 @@ export const en = {
     ],
     inquiry: {
       title: "Enquire about a card",
-      intro: "Choose a product, how you will use it and the quantity. The estimated product price appears below. Shape and size are confirmed in your quote. For direct Wi-Fi access, choose “I need help with setup” and describe your requirements in the notes. Then review your enquiry and choose WhatsApp or email.",
+      intro: "Choose a product, how you will use it and the quantity. The estimated product price appears below. Shape and size are confirmed in your quote. For direct Wi-Fi access, describe your requirements in the notes. Then review your enquiry and choose WhatsApp or email.",
       fields: [
         { name: "destination", label: "What would you like to use it for?", placeholder: "Choose how you will use it", required: true },
         { name: "product", label: "Product", placeholder: "Choose a product", required: true },
         { name: "shape", label: "Shape", placeholder: "Choose a shape", required: true },
         { name: "size", label: "Size", placeholder: "Choose a size", required: true },
         { name: "quantity", label: "Quantity", placeholder: "For example, 2", required: true },
-        { name: "setup", label: "Do you already have the right link?", placeholder: "Please choose", required: true },
+        { name: "setup", label: "Who finds the link the card opens?", placeholder: "Please choose", required: true },
         { name: "destinationUrl", label: "Link to the page you want to open", placeholder: "https://…", required: false, autoComplete: "url" },
-        { name: "businessName", label: "Business (optional)", placeholder: "Your business name", required: false, autoComplete: "organization" },
+        { name: "businessName", label: "Your business name as it appears on Google (optional)", placeholder: "For example Café Muster, Regensdorf", required: false, autoComplete: "organization" },
         { name: "contactPerson", label: "Contact person (optional)", placeholder: "First and last name", required: false, autoComplete: "name" },
         { name: "note", label: "Design, colour or note (optional)", placeholder: "For example, your logo, business colours or a guest Wi-Fi connection", required: false },
       ],
@@ -393,8 +393,8 @@ export const en = {
       shapeOptions: [{ value: "round", label: "Round" }, { value: "square", label: "Square" }, { value: "rectangle", label: "Rectangular" }],
       sizeOptions: [{ value: "80", label: "80 × 80 mm" }, { value: "100", label: "100 × 100 mm" }, { value: "confirm", label: "Size to be agreed" }],
       setupOptions: [
-        { value: "ready", label: "I have the right link" },
-        { value: "needs-setup", label: "I need help with setup" },
+        { value: "needs-setup", label: "Please find it for me (included)" },
+        { value: "ready", label: "I already have the link" },
       ],
       submitLabel: "Open enquiry in WhatsApp",
       editLabel: "Edit details",
@@ -431,7 +431,7 @@ export const en = {
         {
           question: "Which pages or uses are possible?",
           answer:
-            "For example, your Google review page, menu, booking page, social media profiles or contact details. Direct guest Wi-Fi access can also be arranged individually. Choose “I need help with setup” in the enquiry and describe your requirements in the notes, or contact me directly. I can also set up a Google Business Profile if you do not yet have one.",
+            "For example, your Google review page, menu, booking page, social media profiles or contact details. Direct guest Wi-Fi access can also be arranged individually. Describe your requirements in the notes of the enquiry, or contact me directly. I can also set up a Google Business Profile if you do not yet have one.",
           link: { label: "Set up a Google Business Profile", href: "/presence" },
         },
         {
@@ -442,7 +442,7 @@ export const en = {
         {
           question: "What does it cost and what is included?",
           answer:
-            "Compact NFC card: 1 item CHF 29, 2 together CHF 40, each additional CHF 15. Standard card: 1 item CHF 49, 2 total CHF 80, each additional item CHF 20. NFC sticker: 1 item CHF 15, 2 total CHF 25, each additional item CHF 5. Card with your logo: 1 item CHF 69, 2 total CHF 100, each additional item CHF 25. Custom-designed card: 1 item CHF 99, 2 total CHF 150, each additional item CHF 30. One Standard display stand costs CHF 49; multiple stands are priced by agreement. For more than 10 items, further discounts are available by agreement. Programming and setup of the agreed link are included. Shipping and additional services are itemised separately in the quote.",
+            "Compact NFC card: 1 item CHF 29, 2 together CHF 40, each additional CHF 15. Standard card: 1 item CHF 49, 2 total CHF 80, each additional item CHF 20. NFC sticker: 1 item CHF 15, 2 total CHF 25, each additional item CHF 5. Card with your logo: 1 item CHF 69, 2 total CHF 100, each additional item CHF 25. Custom-designed card: 1 item CHF 99, 2 total CHF 150, each additional item CHF 30. One Standard display stand costs CHF 49; multiple stands are priced by agreement. For more than 10 items, further discounts are available by agreement. Programming and setup of the agreed link are included. Shipping within Switzerland: letter CHF 2, parcel CHF 9 or personal delivery CHF 9. Review sets start at CHF 89. No VAT is charged.",
         },
       ],
     },
@@ -512,7 +512,7 @@ export const en = {
         },
         {
           "question": "What exactly does it cost?",
-          "answer": "From CHF 249 incl. VAT for my work. Your quote sets the exact fixed price, for example depending on how many locations you have. Ongoing updates or work on other platforms are only agreed if you want them."
+          "answer": "From CHF 249 for my work. Your quote sets the exact fixed price, for example depending on how many locations you have. Ongoing updates or work on other platforms are only agreed if you want them."
         },
         {
           "question": "What do I receive at the end?",
@@ -582,7 +582,7 @@ export const en = {
         },
         {
           "question": "What does an automation cost?",
-          "answer": "It depends on the task and your software. The first consultation is free. After that you receive a written quote with a fixed price, incl. VAT. If a more detailed review is needed, it is priced in the quote too. Subscriptions to other services and usage fees are listed separately."
+          "answer": "It depends on the task and your software. The first consultation is free. After that you receive a written quote with a fixed price. If a more detailed review is needed, it is priced in the quote too. Subscriptions to other services and usage fees are listed separately."
         },
         {
           "question": "Do I need new software?",
@@ -665,7 +665,7 @@ export const en = {
     whatsappLabel: "WhatsApp",
     linkedInLabel: "LinkedIn",
     details: {
-      email: "hahn.silvan.work@gmail.com",
+      email: "kontakt@silvandigital.ch",
       // International format: the English pages are the ones a caller outside
       // Switzerland reads, and "078..." cannot be dialled from abroad.
       phoneDisplay: "+41 78 900 85 00",
@@ -734,7 +734,7 @@ export const en = {
   seo: {
     home: {"title":"Websites, Google Profiles, NFC Cards and Automations | SILVAN","description":"More customers, less office work: websites, Google Business Profiles, NFC and QR cards and automations for small businesses. Fixed price, reply within 24 hours."},
     websites: {"title":"Websites for Your Business | From CHF 300 | SILVAN","description":"A website designed around your business, easy to use on phones and computers. From CHF 300, with the work and price agreed in a written quote."},
-    reviews: {"title":"NFC Cards and QR Codes for Businesses | SILVAN","description":"For reviews, menus and bookings. Compact NFC cards from CHF 29, stickers from CHF 15, standard cards and stands from CHF 49. Link setup included."},
+    reviews: {"title":"Google Review Cards with NFC and QR, from CHF 15 | SILVAN","description":"Cards, stickers and stands for Google reviews, menus and bookings. Ready to use, sets from CHF 89, shipped across Switzerland."},
     presence: {"title":"Google Business Profile Setup | From CHF 249","description":"Help customers find your hours, address and services on Google and Google Maps. Review and setup from CHF 249. The Google profile itself is free."},
     automation: {"title":"Automations for Small Businesses | SILVAN","description":"Less repetitive office work: enquiries go into your list on their own and the weekly report writes itself. Free first consultation, fixed price in your quote."},
     work: {"title":"Demo Websites to Explore | SILVAN Digital Studio","description":"Four example websites for fictional businesses: a café, a salon, a bicycle shop and a company group. View them and try preparing an enquiry."},

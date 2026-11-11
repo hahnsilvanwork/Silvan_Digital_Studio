@@ -274,7 +274,8 @@ describe("ReviewsPage", () => {
     const text = screen.getByRole("main").textContent ?? "";
 
     expect(text).toContain(de.reviews.quantityDiscount);
-    expect(text).toContain(inquiryCopy.de.draftNotice);
+    expect(text).not.toContain(inquiryCopy.de.draftNotice);
+    expect(text).toContain("Brief CHF 2, Paket CHF 9");
   });
 });
 
@@ -359,7 +360,7 @@ describe("ContactPage", () => {
     ).toHaveAttribute("href", "https://wa.me/41789008500");
     expect(within(direct).getByRole("link", { name: /E-Mail/ })).toHaveAttribute(
       "href",
-      "mailto:hahn.silvan.work@gmail.com",
+      "mailto:kontakt@silvandigital.ch",
     );
     expect(within(direct).getByRole("link", { name: /Anrufen/ })).toHaveAttribute(
       "href",

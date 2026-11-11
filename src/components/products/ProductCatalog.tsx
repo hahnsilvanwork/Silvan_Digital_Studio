@@ -252,7 +252,7 @@ export function ProductCatalog({
 
       <details className={styles.deliveryFacts}>
         <summary>{de ? "Verfügbarkeit, Lieferung und Betreuung" : "Availability, delivery and support"}</summary>
-        <p>{de ? "Standardprodukte ohne Ihr Logo oder Ihren Firmennamen sind bei mir an Lager. Modell, Menge und Versandtermin bestätige ich vor Ihrer Bestellung. Produkte mit Ihrem Logo oder individuellem Design erhalten Sie nach Absprache in der Regel innerhalb von 3–5 Wochen fertig eingerichtet." : "Standard products without your logo or business name are held in stock. I confirm the model, quantity and dispatch date before you order. Products with your logo or a custom design are normally delivered ready to use within 3–5 weeks, as agreed."}</p>
+        <p>{de ? "Standardprodukte ohne Ihr Logo oder Ihren Firmennamen sind bei mir an Lager und in 3 bis 7 Werktagen bei Ihnen. Produkte mit Ihrem Logo oder individuellem Design erhalten Sie in der Regel innerhalb von 3–5 Wochen fertig eingerichtet." : "Standard products without your logo or business name are held in stock and reach you within 3 to 7 working days. Products with your logo or a custom design are normally delivered ready to use within 3–5 weeks."}</p>
         <p>{de ? "Google-Bewertungskarten brauchen keine laufende Betreuung. Spätere Änderungen oder zusätzliche Hilfe vereinbaren wir bei Bedarf separat." : "Google review cards need no ongoing support. Later changes or extra help can be agreed separately if needed."}</p>
       </details>
 

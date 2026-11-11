@@ -27,7 +27,7 @@ describe("public contact context", () => {
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "websites" } });
     expect(decodeURIComponent(direct.getByRole("link", { name: /WhatsApp/ }).getAttribute("href")!)).toContain("Website");
     fireEvent.change(screen.getByRole("combobox", { name: 'What is your enquiry about?' }), { target: { value: "" } });
-    expect(direct.getByRole("link", { name: /E-?mail/i })).toHaveAttribute("href", "mailto:hahn.silvan.work@gmail.com");
+    expect(direct.getByRole("link", { name: /E-?mail/i })).toHaveAttribute("href", "mailto:kontakt@silvandigital.ch");
   });
   it("preserves direct destinations for default callers", () => {
     render(<ContactActions locale="de" />);
@@ -50,7 +50,7 @@ describe("public contact context", () => {
   it("renders direct actions during static export without reflecting browser query data", () => {
     window.history.replaceState({}, "", "/contact?service=automation&note=secret");
     const markup = renderToStaticMarkup(<ContactInquiry locale="de" />);
-    expect(markup).toContain('href="mailto:hahn.silvan.work@gmail.com"');
+    expect(markup).toContain('href="mailto:kontakt@silvandigital.ch"');
     expect(markup).not.toContain("secret");
     const document = new DOMParser().parseFromString(markup, 'text/html');
     expect(document.querySelector('details')?.hasAttribute('hidden')).toBe(true);

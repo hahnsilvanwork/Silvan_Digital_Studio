@@ -43,7 +43,7 @@ export async function activeElement(page: Page) {
 }
 
 export const CONTACT = {
-  email: "hahn.silvan.work@gmail.com",
+  email: "kontakt@silvandigital.ch",
   phoneHref: "tel:+41789008500",
   phoneDisplay: "+41 78 900 85 00",
   // The visible label, not the wa.me path segment.

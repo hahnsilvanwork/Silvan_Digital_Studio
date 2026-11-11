@@ -475,42 +475,6 @@ export function ReviewInquiryConfigurator({
 
         </h3>
 
-        <dl className={styles.summary}>
-
-          {modelTitle ? <div className={styles.summaryRow}><dt className={styles.summaryLabel}>{copy.model}</dt><dd className={styles.summaryValue}>{modelTitle}</dd></div> : null}
-
-          {inquiry.fields
-
-            .filter(
-
-              (field) =>
-
-                visibleFields.has(field.name) &&
-
-                values[field.name].trim() !== "",
-
-            )
-
-            .map((field) => (
-
-              <div className={styles.summaryRow} key={field.name}>
-
-                <dt className={styles.summaryLabel}>{field.label}</dt>
-
-                <dd className={styles.summaryValue}>{inquiryDisplayValue(values, field.name, locale)}</dd>
-
-              </div>
-
-            ))}
-
-        </dl>
-
-        <InquiryEstimate product={values.product} quantity={values.quantity} locale={locale} />
-
-        <p className={styles.confirmNotice}>{inquiry.nonBindingNotice}</p>
-
-        <p className={styles.privacy}>{copy.transfer}</p>
-
         <a
 
           className={styles.confirmLink}
@@ -556,6 +520,42 @@ export function ReviewInquiryConfigurator({
         <p role="status" aria-live="polite">{copyStatus === "copied" ? copy.copied : copyStatus === "failed" ? copy.copyFailed : ""}</p>
 
         {copyStatus === "failed" ? <label className={styles.field}>{copy.text}<textarea className={styles.control} readOnly rows={8} value={buildReviewInquiryMessage(values, locale, modelTitle)} onFocus={(event) => event.target.select()} /></label> : null}
+
+        <dl className={styles.summary}>
+
+          {modelTitle ? <div className={styles.summaryRow}><dt className={styles.summaryLabel}>{copy.model}</dt><dd className={styles.summaryValue}>{modelTitle}</dd></div> : null}
+
+          {inquiry.fields
+
+            .filter(
+
+              (field) =>
+
+                visibleFields.has(field.name) &&
+
+                values[field.name].trim() !== "",
+
+            )
+
+            .map((field) => (
+
+              <div className={styles.summaryRow} key={field.name}>
+
+                <dt className={styles.summaryLabel}>{field.label}</dt>
+
+                <dd className={styles.summaryValue}>{inquiryDisplayValue(values, field.name, locale)}</dd>
+
+              </div>
+
+            ))}
+
+        </dl>
+
+        <InquiryEstimate product={values.product} quantity={values.quantity} locale={locale} />
+
+        <p className={styles.confirmNotice}>{inquiry.nonBindingNotice}</p>
+
+        <p className={styles.privacy}>{copy.transfer}</p>
 
         <button
 
@@ -862,7 +862,7 @@ export function ReviewInquiryConfigurator({
 
       <InquiryEstimate product={values.product} quantity={values.quantity} locale={locale} />
 
-      <p className={styles.privacy}>{copy.draftNotice}</p>
+
 
 
 

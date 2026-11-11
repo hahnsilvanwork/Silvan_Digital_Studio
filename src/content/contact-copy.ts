@@ -1,7 +1,7 @@
 export const contactCopy = {
   de: {
     reason: "Worum geht es?", general: "Allgemeine Anfrage",
-    reasons: { websites: "Website", presence: "Google-Unternehmensprofil", automation: "Automationen" },
+    reasons: { websites: "Website", presence: "Google-Unternehmensprofil", reviews: "NFC- und QR-Karten", automation: "Automationen" },
     nextTitle: "So geht es weiter",
     next: "Erzählen Sie mir, was Sie vorhaben oder was Ihnen im Alltag Arbeit macht. Wir besprechen die Möglichkeiten per Telefon, E-Mail oder Video. Persönliche Treffen sind nach Absprache möglich. Bevor ich Ihr Projekt umsetze, erhalten Sie eine schriftliche Offerte mit Leistungen und Preis.",
     notice: "Ihre Anfrage ist unverbindlich. E-Mail und WhatsApp öffnen eine vorbereitete Nachricht. Sie können sie dort ergänzen und senden.",
@@ -24,18 +24,20 @@ export const contactCopy = {
     draftQuestions: {
       websites: ["Das soll meine Website leisten:", "Meine bestehende Website:", "Diese Texte und Bilder sind vorhanden:"],
       presence: ["Mein Unternehmen oder bestehendes Profil:", "Das möchte ich verbessern:"],
+      reviews: ["Dieses Set oder Produkt interessiert mich:", "Name meines Betriebs, wie er auf Google steht:", "Gewünschte Lieferung (Brief, Paket oder persönlich):"],
       automation: ["Diese wiederkehrende Aufgabe möchte ich vereinfachen:", "Diese Programme nutze ich dafür:"],
     },
     prompts: {
       websites: "Was sollen Kunden auf Ihrer Website finden? Falls schon eine Website, Texte oder Bilder vorhanden sind, erwähnen Sie diese gerne.",
       presence: "Um welchen Betrieb geht es? Was fehlt in Ihrem Google-Eintrag oder stimmt noch nicht?",
+      reviews: "Welches Set oder welche Karte möchten Sie? Nennen Sie den Namen Ihres Betriebs, wie er auf Google steht. Den Bewertungslink suche ich für Sie.",
       automation: "Welche Aufgabe kostet Sie regelmässig Zeit? Beschreiben Sie kurz, wie Sie heute vorgehen und welche Programme Sie nutzen.",
     },
     subject: "Anfrage", message: "Hallo Silvan, ich habe eine Anfrage zum Thema", save: "Kontaktdaten speichern", explore: "Angebote und Beispiele",
   },
   en: {
     reason: "What is your enquiry about?", general: "General enquiry",
-    reasons: { websites: "Website", presence: "Google Business Profile", automation: "Automations" },
+    reasons: { websites: "Website", presence: "Google Business Profile", reviews: "NFC and QR cards", automation: "Automations" },
     nextTitle: "What happens next",
     next: "Tell me what you have in mind or what takes up time in your working day. We can discuss the options by phone, email or video call, with in-person meetings by arrangement. Before work begins, you receive a written quote setting out the work and price.",
     notice: "Enquiring does not commit you to a project. Email and WhatsApp open a prepared message for you to edit and send.",
@@ -58,11 +60,13 @@ export const contactCopy = {
     draftQuestions: {
       websites: ["What my website should show or do:", "My existing website:", "Text and images I already have:"],
       presence: ["My business or existing profile:", "What I would like to improve:"],
+      reviews: ["The set or product I am interested in:", "My business name as it appears on Google:", "Preferred delivery (letter, parcel or in person):"],
       automation: ["The recurring task I would like to simplify:", "The programs I use for it:"],
     },
     prompts: {
       websites: "What should customers find on your website? Feel free to mention any existing website, text or images.",
       presence: "Which business is it for? What is missing from your Google listing or out of date?",
+      reviews: "Which set or card would you like? Give your business name as it appears on Google. I will find the review link for you.",
       automation: "Which task regularly takes up your time? Briefly describe how you do it today and which programs you use.",
     },
     subject: "Enquiry", message: "Hello Silvan, I have an enquiry about this topic:", save: "Save contact details", explore: "Services and examples",

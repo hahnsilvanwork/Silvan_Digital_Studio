@@ -1,6 +1,6 @@
 import type { SiteContent } from "../content/types";
 
-export const serviceReasons = ["websites", "presence", "automation"] as const;
+export const serviceReasons = ["websites", "presence", "reviews", "automation"] as const;
 export type ServiceReason = (typeof serviceReasons)[number];
 
 export const websiteTiers = ['simple', 'standard', 'premium', 'custom'] as const;

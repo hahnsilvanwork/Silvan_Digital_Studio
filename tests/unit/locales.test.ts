@@ -257,7 +257,7 @@ describe("locale content", () => {
       expect(content.reviews.quantityDiscount).toMatch(quantityDiscount);
       expect(content.presence.startingPrice).toBe(presencePrice);
       expect(content.contact.details).toEqual({
-        email: "hahn.silvan.work@gmail.com",
+        email: "kontakt@silvandigital.ch",
         phoneDisplay: "+41 78 900 85 00",
         phoneHref: "tel:+41789008500",
         whatsappNumber: "+41 78 900 85 00",
@@ -306,7 +306,7 @@ describe("locale content", () => {
     }).toThrow(TypeError);
     expect(getContent("de")).toBe(content);
     expect(getContent("de").contact.details.email).toBe(
-      "hahn.silvan.work@gmail.com",
+      "kontakt@silvandigital.ch",
     );
   });
 });

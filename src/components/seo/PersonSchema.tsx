@@ -35,7 +35,10 @@ interface ServiceOffer {
  * Where the work reaches clients. Declared once because the studio node and
  * every service it offers have to agree -- they did not.
  */
-const AREA_SERVED = "Worldwide";
+const AREA_SERVED = [
+  { "@type": "AdministrativeArea", name: "Kanton Zürich" },
+  { "@type": "Country", name: "Schweiz" },
+];
 
 const OFFERS: readonly ServiceOffer[] = [
   { route: "/websites", price: 300 },
@@ -115,8 +118,7 @@ export function PersonSchema({ locale, nonce }: { readonly locale: Locale; reado
           width: 1200,
           height: 361,
         },
-        // The postal address identifies the studio's location. The owner
-        // accepts projects from anywhere, as the visible copy also states.
+        // Local focus first (Furttal, Kanton Zürich), clients across Switzerland.
         areaServed: AREA_SERVED,
         // A range, not a currency code: from the CHF 15 chip
         // to custom projects above CHF 5'000.
@@ -151,7 +153,7 @@ export function PersonSchema({ locale, nonce }: { readonly locale: Locale; reado
                     // amount, which contradicted the tiers running above it.
                     minPrice: price,
                     priceCurrency: "CHF",
-                    valueAddedTaxIncluded: true,
+                    // Not VAT-registered: final prices, no VAT charged.
                   },
                 }),
           };

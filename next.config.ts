@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
       { source: `/en/work/${oldSlug}`, destination: `/en/work/${slug}`, permanent: true },
     ]),
       { source: "/demos/handwerk/:path*", destination: "https://silvan-demo-spurwerk.vercel.app/", permanent: true },
+      // The project's own vercel.app address must not compete with the real domain in search engines.
+      { source: "/:path*", has: [{ type: "host", value: "silvan-digital-studio.vercel.app" }], destination: "https://silvandigital.ch/:path*", permanent: true },
     ];
   },
   images: {

@@ -14,7 +14,10 @@
 .supportIntro p { max-inline-size: 46ch; color: var(--color-ink-muted); font-size: 1.125rem; line-height: 1.55; }
 .supportChannels { grid-area: channels; min-inline-size: 0; }
 .supportSave { grid-area: save; min-inline-size: 0; }
+.supportHead { margin-block-end: 2rem; }
+.supportAfter { display: grid; grid-template-areas: 'channels' 'save'; gap: 1.5rem; align-items: start; margin-block-start: 2.5rem; padding-block-start: 2rem; border-block-start: 1px solid var(--color-line); }
 
 @media (min-width: 48rem) {
   .support { grid-template-columns: var(--home-split); grid-template-rows: auto 1fr; grid-template-areas: 'intro channels' 'save channels'; gap: 1.25rem var(--home-gap); }
+  .supportAfter { grid-template-columns: var(--home-split); grid-template-areas: 'save channels'; gap: 1.25rem var(--home-gap); }
 }

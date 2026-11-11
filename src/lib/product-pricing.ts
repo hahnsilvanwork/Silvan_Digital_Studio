@@ -41,5 +41,5 @@ export function productPriceSummary(productId: string, quantity: string, locale:
   const discount = bulk ? (locale === 'de'
     ? ' Über 10 Stück sind weitere Rabatte nach Absprache möglich; den endgültigen Preis erhalten Sie in der Offerte.'
     : ' For more than 10 items, further discounts are available by agreement; your quote confirms the final price.') : '';
-  return `${amount}${tiers}${discount} ${locale === 'de' ? 'Versand nach Absprache, separat ausgewiesen.' : 'Shipping agreed separately and itemised in the quote.'}`;
+  return `${amount}${tiers}${discount} ${locale === 'de' ? 'Versand Schweiz: Brief CHF 2, Paket CHF 9 oder persönliche Lieferung CHF 9.' : 'Shipping within Switzerland: letter CHF 2, parcel CHF 9 or personal delivery CHF 9.'}`;
 }

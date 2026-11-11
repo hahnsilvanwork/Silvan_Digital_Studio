@@ -19,7 +19,7 @@ const copy = {
     promises: [
       { title: 'Ein Ansprechpartner', text: 'Vom ersten Gespräch bis nach dem Start sprechen Sie mit mir. Ich plane, gestalte und setze alles selbst um.' },
       { title: 'Einfache Sprache', text: 'Ich erkläre alles ohne Fachwörter. Sie entscheiden, ich kümmere mich um die Technik.' },
-      { title: 'Fester Preis', text: 'Sie erhalten eine schriftliche Offerte mit Fixpreis, inkl. MWST. Erst wenn Sie zusagen, beginne ich.' },
+      { title: 'Fester Preis', text: 'Sie erhalten eine schriftliche Offerte mit Fixpreis. Erst wenn Sie zusagen, beginne ich.' },
       { title: 'Schnelle Antwort', text: 'Ich antworte innert 24 Stunden. Wir sprechen am Telefon, per Video oder nach Vereinbarung bei Ihnen vor Ort.' },
     ],
     standardsTitle: 'So arbeite ich',
@@ -46,7 +46,7 @@ const copy = {
     promises: [
       { title: 'One contact', text: 'From the first conversation until after launch, you speak to me. I plan, design and build everything myself.' },
       { title: 'Plain language', text: 'I explain everything without jargon. You decide, I take care of the technology.' },
-      { title: 'Fixed price', text: 'You receive a written quote with a fixed price, incl. VAT. I only start once you accept.' },
+      { title: 'Fixed price', text: 'You receive a written quote with a fixed price. I only start once you accept.' },
       { title: 'Quick reply', text: 'I reply within 24 hours. We talk by phone, by video or in person by arrangement.' },
     ],
     standardsTitle: 'How I work',

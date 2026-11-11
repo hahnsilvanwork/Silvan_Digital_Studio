@@ -16,7 +16,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
           "Silvan Hahn · SILVAN Digital Studio",
           "Regensbergstrasse 23",
           "8113 Boppelsen, Schweiz",
-          "E-Mail: hahn.silvan.work@gmail.com",
+          "E-Mail: kontakt@silvandigital.ch",
           "Telefon: +41 78 900 85 00",
           "SILVAN Digital Studio ist die Geschäftsbezeichnung, unter der Silvan Hahn die hier beschriebenen Leistungen anbietet."
         ]
@@ -31,7 +31,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
       {
         "title": "Preise und enthaltene Leistungen",
         "body": [
-          "Alle Preise sind in Schweizer Franken (CHF) angegeben. Die Preisstufen gelten für den jeweils beschriebenen Umfang. Zusätzliche Leistungen werden separat offeriert. Die genannten Beträge enthalten allfällige gesetzlich geschuldete Abgaben. Versandkosten für physische Produkte hängen vom Lieferort und vom Umfang der Bestellung ab. Sie werden vor der Bestellung separat ausgewiesen.",
+          "Alle Preise sind in Schweizer Franken (CHF) angegeben. Die Preisstufen gelten für den jeweils beschriebenen Umfang. Zusätzliche Leistungen werden separat offeriert. SILVAN Digital Studio ist nicht mehrwertsteuerpflichtig. Die genannten Beträge sind Endpreise, es wird keine Mehrwertsteuer erhoben. Versand von NFC-Produkten innerhalb der Schweiz: Brief CHF 2, Paket CHF 9, persönliche Lieferung CHF 9. Lagerware ist in 3 bis 7 Werktagen bei Ihnen. Bezahlt wird per Überweisung (Versand nach Zahlungseingang), TWINT oder bar bei Übergabe.",
           "Domain, Hosting, externe Abonnements und laufende Wartung sind nur enthalten, wenn dies ausdrücklich angegeben oder in der Offerte vereinbart ist. NFC-Produkte enthalten die jeweils beschriebene Einrichtung. Eine neue Website als Ziel des Links oder ein kostenpflichtiger Buchungsdienst sind nicht automatisch inbegriffen."
         ]
       },
@@ -71,7 +71,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
           "Silvan Hahn · SILVAN Digital Studio",
           "Regensbergstrasse 23",
           "8113 Boppelsen, Switzerland",
-          "Email: hahn.silvan.work@gmail.com",
+          "Email: kontakt@silvandigital.ch",
           "Phone: +41 78 900 85 00",
           "SILVAN Digital Studio is the trading name under which Silvan Hahn offers the services described here."
         ]
@@ -86,7 +86,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
       {
         "title": "Prices and included services",
         "body": [
-          "All prices are in Swiss francs (CHF). Each price tier covers the work described. Additional services are quoted separately. The amounts shown include any legally applicable charges. Shipping costs for physical products depend on the destination and order size. They are stated separately before you order.",
+          "All prices are in Swiss francs (CHF). Each price tier covers the work described. Additional services are quoted separately. SILVAN Digital Studio is not registered for VAT. The amounts shown are final prices; no VAT is charged. Shipping of NFC products within Switzerland: letter CHF 2, parcel CHF 9, personal delivery CHF 9. Stock items reach you within 3 to 7 working days. Payment by bank transfer (shipped once payment is received), TWINT or cash on handover.",
           "Domain, hosting, external subscriptions and ongoing maintenance are included only where expressly stated or agreed in the quote. NFC products include the setup described for each product. A new website for the link to open, or a paid booking service, is not automatically included."
         ]
       },
@@ -126,7 +126,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
       {
         "title": "Verantwortlicher und Geltungsbereich",
         "body": [
-          "Verantwortlich ist Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Schweiz. Für Datenschutzanliegen schreiben Sie an hahn.silvan.work@gmail.com.",
+          "Verantwortlich ist Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Schweiz. Für Datenschutzanliegen schreiben Sie an kontakt@silvandigital.ch.",
           "Diese Erklärung gilt für silvandigital.ch und die hier verlinkten SILVAN-Konzept-Demos Falkenried, Café & Konditorei Vogel und Salon Lumière auf ihren Vercel-Adressen. Für die separat betriebene Spurwerk-Demo gelten die dort veröffentlichten Datenschutzhinweise. Für später vereinbarte Kundenprojekte können zusätzliche Informationen zum jeweiligen Projekt erforderlich sein."
         ],
         "links": [{ "label": "Datenschutz der Spurwerk-Demo", "href": "https://silvan-demo-spurwerk.vercel.app/datenschutz/" }]
@@ -186,7 +186,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
       {
         "title": "E-Mail, Telefon, WhatsApp und LinkedIn",
         "body": [
-          "Wenn Sie Kontakt aufnehmen, werden beispielsweise Name, Kontaktdaten, Unternehmen, Nachrichten und Angaben zu vereinbarten Leistungen bearbeitet. Das veröffentlichte E-Mail-Postfach nutzt Gmail von Google. Google bearbeitet Nachrichten und technische Daten nach den Bedingungen dieses Dienstes. Google hat Gesellschaften in Irland und den USA; Daten können in diesen Staaten bearbeitet werden.",
+          "Wenn Sie Kontakt aufnehmen, werden beispielsweise Name, Kontaktdaten, Unternehmen, Nachrichten und Angaben zu vereinbarten Leistungen bearbeitet. Das E-Mail-Postfach kontakt@silvandigital.ch wird bei Infomaniak Network SA in Genf (Schweiz) betrieben. Nachrichten können zusätzlich über ein Gmail-Konto von Google bearbeitet werden. Google bearbeitet Nachrichten und technische Daten nach den Bedingungen dieses Dienstes. Google hat Gesellschaften in Irland und den USA; Daten können in diesen Staaten bearbeitet werden.",
           "Für WhatsApp-Nutzer in der europäischen Region ist WhatsApp Ireland Limited in Irland zuständig. Der Dienst nutzt auch Infrastruktur und verbundene Unternehmen in den USA. Für LinkedIn-Nutzer in der Schweiz ist LinkedIn Ireland Unlimited Company in Irland zuständig. Auch dort ist eine Bearbeitung in den USA möglich. Diese Anbieter bearbeiten Daten nach ihren jeweiligen Bedingungen auch für eigene Zwecke.",
           "Sie können E-Mail oder Telefon nutzen, wenn Sie WhatsApp oder LinkedIn nicht verwenden möchten. Eine Kontaktaufnahme erlaubt die Bearbeitung Ihrer Anfrage. Sie ist keine pauschale Einwilligung in Werbenachrichten."
         ],
@@ -223,7 +223,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
         "title": "Ihre Rechte",
         "body": [
           "Im gesetzlichen Umfang können Sie Auskunft, Berichtigung und Löschung Ihrer Daten verlangen. Gegebenenfalls können Sie auch deren Herausgabe oder Übertragung verlangen. Sie können eine Einwilligung für die Zukunft widerrufen und einer Bearbeitung widersprechen. Gesetzliche Pflichten, überwiegende Interessen und Rechte Dritter können diese Ansprüche begrenzen.",
-          "Schreiben Sie Ihr Anliegen an hahn.silvan.work@gmail.com. Damit die Anfrage sicher zugeordnet werden kann, ist möglicherweise ein angemessener Identitätsnachweis nötig. Auskunft wird grundsätzlich innerhalb von 30 Tagen erteilt. Über eine begründete Verzögerung werden Sie informiert. Sie können sich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden."
+          "Schreiben Sie Ihr Anliegen an kontakt@silvandigital.ch. Damit die Anfrage sicher zugeordnet werden kann, ist möglicherweise ein angemessener Identitätsnachweis nötig. Auskunft wird grundsätzlich innerhalb von 30 Tagen erteilt. Über eine begründete Verzögerung werden Sie informiert. Sie können sich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden."
         ],
         "links": [
           {
@@ -251,7 +251,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
       {
         "title": "Who is responsible and what this statement covers",
         "body": [
-          "The controller is Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Switzerland. For privacy enquiries, email hahn.silvan.work@gmail.com.",
+          "The controller is Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Switzerland. For privacy enquiries, email kontakt@silvandigital.ch.",
           "This statement covers silvandigital.ch and the linked SILVAN concept demos Falkenried, Café & Konditorei Vogel and Salon Lumière on their Vercel addresses. The separately hosted Spurwerk demo has its own published privacy information. Agreed client projects may require additional information specific to the project."
         ],
         "links": [{ "label": "Spurwerk demo privacy information (German)", "href": "https://silvan-demo-spurwerk.vercel.app/datenschutz/" }]
@@ -311,7 +311,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
       {
         "title": "Email, telephone, WhatsApp and LinkedIn",
         "body": [
-          "When you get in touch, the data processed may include your name, contact details, business, messages and information about agreed services. The published mailbox uses Google's Gmail service. Google processes messages and technical data under that service's terms. Google has entities in Ireland and the USA; data may be processed in those countries.",
+          "When you get in touch, the data processed may include your name, contact details, business, messages and information about agreed services. The mailbox kontakt@silvandigital.ch is hosted by Infomaniak Network SA in Geneva (Switzerland). Messages may also be handled through a Google Gmail account. Google processes messages and technical data under that service's terms. Google has entities in Ireland and the USA; data may be processed in those countries.",
           "WhatsApp Ireland Limited in Ireland serves WhatsApp users in the European region. The service also uses infrastructure and associated companies in the USA. LinkedIn Ireland Unlimited Company in Ireland serves users in Switzerland. Data may also be processed in the USA. These providers also process data for their own purposes under their respective terms.",
           "You can use email or telephone if you prefer not to use WhatsApp or LinkedIn. Contacting me allows your enquiry to be handled. It is not blanket consent to advertising messages."
         ],
@@ -348,7 +348,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
         "title": "Your rights",
         "body": [
           "To the extent provided by law, you may request access to, correction of or deletion of your data. Where applicable, you may also request a copy or transfer of it. You may withdraw consent for the future and object to processing. Legal duties, overriding interests and third-party rights may limit these rights.",
-          "Email your request to hahn.silvan.work@gmail.com. Reasonable proof of identity may be needed to match the request to you safely. Access requests are generally answered within 30 days. You will be informed of a justified delay. You may also contact the Swiss Federal Data Protection and Information Commissioner (FDPIC)."
+          "Email your request to kontakt@silvandigital.ch. Reasonable proof of identity may be needed to match the request to you safely. Access requests are generally answered within 30 days. You will be informed of a justified delay. You may also contact the Swiss Federal Data Protection and Information Commissioner (FDPIC)."
         ],
         "links": [
           {

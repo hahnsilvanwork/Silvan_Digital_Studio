@@ -34,7 +34,7 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
         id="reviews"
         eyebrow={reviews.eyebrow}
         title={reviews.title}
-        titleFit="8.4cqi"
+        titleFit="7cqi"
         lead={reviews.intro}
         primary={{ href: '#inquiry', label: reviews.ctaLabel }}
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
@@ -42,6 +42,11 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
         visual={<div className={`${heroStyles.visualBody} ${styles.film}`}><NfcMotionHero locale={locale} /></div>}
       />
+
+      <Section id="what-you-get" labelledBy="reviews-benefits-title">
+        <SectionHead id="reviews-benefits-title" title={copy.benefitsTitle} intro={copy.benefitsIntro} />
+        <RuledList items={copy.benefits} />
+      </Section>
 
       <Section id="how-it-works" labelledBy="reviews-how-title">
         <SectionHead id="reviews-how-title" title={copy.howTitle} intro={copy.howIntro} />
@@ -83,6 +88,15 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
       </Section>
 
       <PriceBand
+        id="sets"
+        titleId="reviews-sets-title"
+        title={copy.setsTitle}
+        intro={copy.setsIntro}
+        vat={copy.setsNote}
+        rows={copy.sets.map(set => ({ id: set.id, name: set.name, price: set.price, text: set.text, link: { href: localizePath('/contact?service=reviews', locale), label: copy.setLink } }))}
+      />
+
+      <PriceBand
         id="prices"
         titleId="reviews-prices-title"
         title={copy.pricesTitle}
@@ -93,16 +107,18 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
       />
 
       <Section id="inquiry" labelledBy="reviews-inquiry-title">
-        <div className={styles.support}>
+        <div className={styles.supportHead}>
           <div className={styles.supportIntro}>
             <h2 id="reviews-inquiry-title">{reviews.inquiry.title}</h2>
             <p>{copy.inquiryIntro}</p>
           </div>
-          <div className={styles.supportChannels}><ContactActions locale={locale} compact immediate emphasize includeLinkedIn={false} /></div>
-          <div className={styles.supportSave}><SaveContact locale={locale} /></div>
         </div>
         <InquiryDisclosure locale={locale}><ReviewInquiryConfigurator locale={locale} /></InquiryDisclosure>
         <p className={editorialStyles.note}>{copy.inquiryNote}</p>
+        <div className={styles.supportAfter}>
+          <div className={styles.supportChannels}><ContactActions locale={locale} compact immediate emphasize includeLinkedIn={false} /></div>
+          <div className={styles.supportSave}><SaveContact locale={locale} /></div>
+        </div>
       </Section>
 
       <FaqSection locale={locale} id="questions" title={reviews.faq.title} items={faqItems} />
