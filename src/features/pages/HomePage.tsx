@@ -56,7 +56,7 @@ export function HomePage({ locale }: { readonly locale: Locale }) {
         title={locale === 'de' ? 'Google-Bewertungskarten' : 'Google review cards'}
         intro={locale === 'de' ? 'Kunden halten das Handy hin und schreiben Ihnen eine Bewertung. Fertig eingerichtet, ohne Abo, auch ohne Website.' : 'Customers tap their phone and leave you a review. Ready to use, no subscription, no website needed.'}
         vat={locale === 'de' ? 'Einzelne Karten ab CHF 29, Klebechips ab CHF 15.' : 'Single cards from CHF 29, stickers from CHF 15.'}
-        rows={reviewsPageCopy[locale].sets.map(set => ({ id: set.id, name: set.name, price: set.price }))}
+        rows={reviewsPageCopy[locale].sets.map(set => ({ id: set.id, name: set.name, badge: set.badge, price: set.price, more: set.customPrice ? <>{reviewsPageCopy[locale].customDesignLabel} {set.customPrice}</> : undefined }))}
         link={{ href: localizePath('/reviews', locale), label: locale === 'de' ? 'Alle Karten und Preise' : 'All cards and prices' }}
       />
 

@@ -58,7 +58,7 @@ export function Steps({ steps }: { readonly steps: readonly { readonly title: st
   </li>)}</ol>;
 }
 
-export interface PriceRow { readonly id: string; readonly name: string; readonly price: string; readonly text?: string; readonly more?: ReactNode; readonly link?: { readonly href: string; readonly label: string } }
+export interface PriceRow { readonly id: string; readonly name: string; readonly badge?: string; readonly price: string; readonly text?: string; readonly more?: ReactNode; readonly link?: { readonly href: string; readonly label: string } }
 
 /** Pale band: intro left (sticky on desktop), ruled price lines right. */
 export function PriceBand({ id = 'prices', titleId, title, intro, vat, rows, box, link, after }: {
@@ -76,7 +76,7 @@ export function PriceBand({ id = 'prices', titleId, title, intro, vat, rows, box
       </div>
       <div className={styles.costDetail}>
         <ul className={styles.tiers}>{rows.map((row, index) => <li key={row.id} data-reveal="rise" style={{ '--reveal-index': index } as CSSProperties}>
-          <h3 className={styles.tierName}>{row.name}</h3>
+          <h3 className={styles.tierName}>{row.name}{row.badge ? <span className={styles.tierBadge}>{row.badge}</span> : null}</h3>
           <span className={styles.tierPrice}>{row.price.replaceAll('CHF ', 'CHF ')}</span>
           {row.text ? <span className={styles.tierText}>{row.text}</span> : null}
           {row.more ? <span className={styles.tierMore}>{row.more}</span> : null}

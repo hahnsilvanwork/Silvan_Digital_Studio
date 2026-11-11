@@ -54,7 +54,7 @@ export function ReviewLinkGuidePage() {
         title={copy.readyTitle}
         intro={copy.readyIntro}
         vat={sets.setsNote}
-        rows={sets.sets.map(set => ({ id: set.id, name: set.name, price: set.price, text: set.text }))}
+        rows={sets.sets.map(set => ({ id: set.id, name: set.name, badge: set.badge, price: set.price, text: set.text, more: set.customPrice ? <><strong>{sets.customDesignLabel}</strong> {set.customPrice}</> : undefined }))}
         link={{ href: '/reviews', label: copy.readyLink }}
       />
 

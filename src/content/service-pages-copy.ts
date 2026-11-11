@@ -264,6 +264,16 @@ export const automationPageCopy = {
   },
 } as const satisfies Record<Locale, AutomationPageCopy>;
 
+export interface ReviewSet {
+  readonly id: string;
+  readonly name: string;
+  readonly price: string;
+  /** Price when the cards get a fully custom design instead of the logo template. */
+  readonly customPrice?: string;
+  readonly badge?: string;
+  readonly text: string;
+}
+
 interface ReviewsPageCopy {
   readonly primaryCta: string;
   readonly facts: readonly Fact[];
@@ -283,14 +293,18 @@ interface ReviewsPageCopy {
   readonly setsIntro: string;
   readonly setsNote: string;
   readonly setLink: string;
-  readonly sets: readonly { readonly id: string; readonly name: string; readonly price: string; readonly text: string }[];
+  readonly setsExtraTitle: string;
+  readonly setsExtraText: string;
+  /** Label in front of the custom-design price; the main price is the logo or standard version. */
+  readonly customDesignLabel: string;
+  readonly sets: readonly ReviewSet[];
   readonly deliveryText: string;
   readonly inquiryIntro: string;
   readonly inquiryNote: string;
   readonly stickyEnquiry: string;
 }
 
-export const reviewsPageCopy = {
+export const reviewsPageCopy: Record<Locale, ReviewsPageCopy> = {
   de: {
     primaryCta: 'Karte anfragen',
     facts: [{ value: 'ab CHF 29', label: 'Karte, inkl. Einrichtung' }, { value: 'Einzeln', label: 'bestellbar, auch ohne Website' }],
@@ -313,13 +327,16 @@ export const reviewsPageCopy = {
       { title: 'Nach den Regeln von Google', text: 'Die Karte fragt alle Kunden gleich. Keine gekauften Bewertungen, kein Aussortieren von Kritik.' },
     ],
     setsTitle: 'Bewertungs-Sets',
-    setsIntro: 'Alles, was ein Laden oder Betrieb braucht, in einem Paket. Fertig eingerichtet.',
-    setsNote: 'Einmalig, ohne Abo. Endpreise, es wird keine MWST erhoben.',
+    setsIntro: 'Alles, was Ihr Betrieb für mehr Google-Bewertungen braucht, in einem Paket. Ich suche Ihren Bewertungslink, programmiere und teste alle Teile und zeige Ihnen, wie Sie Kunden um eine Bewertung bitten.',
+    setsNote: 'Einmalig, ohne Abo. Endpreise, es wird keine MWST erhoben. Der Aufsteller ist immer im Standarddesign.',
     setLink: 'Set anfragen',
+    setsExtraTitle: 'Zusätzlich erhältlich',
+    setsExtraText: 'Weitere Karten und Aufsteller zu den Einzelpreisen. NFC-Klebechips ab CHF 15 für Stellen, an denen kein Aufsteller Platz hat, zum Beispiel am Kartenterminal, auf der Speisekarte oder an der Tür.',
+    customDesignLabel: 'Mit eigenem Design statt Logo:',
     sets: [
-      { id: 'set-start', name: 'Bewertungs-Set Start', price: 'CHF 89.–', text: 'Ein Aufsteller für die Theke, zwei NFC-Klebechips für Kasse und Eingang, Link auf Ihr Google-Profil eingerichtet und getestet, dazu ein Kärtchen «So fragen Sie nach einer Bewertung».' },
-      { id: 'set-laden', name: 'Bewertungs-Set Laden', price: 'CHF 149.–', text: 'Ein Aufsteller, zwei Karten mit Ihrem Logo und zwei Klebechips. Ich richte alles bei Ihnen ein und prüfe kurz Ihr Google-Profil.' },
-      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', text: 'Alles aus dem Set Laden, dazu die Einrichtung Ihres Google-Unternehmensprofils mit Öffnungszeiten, Leistungen und Fotos (einzeln ab CHF 249).' },
+      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', text: 'Ein Aufsteller für die Kasse und eine Karte zum Vorzeigen am Tisch oder Platz, beide im Standarddesign. Für einen kleinen Laden, ein Café oder einen Coiffeursalon. Versand per Post oder persönliche Lieferung.' },
+      { id: 'set-logo', name: 'Set mit Logo', badge: 'Empfohlen', price: 'CHF 149.–', customPrice: 'CHF 199.–', text: 'Ein Aufsteller für die Kasse und zwei Karten mit Ihrem Logo und Firmennamen, für Tische, Behandlungsräume oder Ihr Team. Im Raum Zürich und im Furttal richte ich alles bei Ihnen vor Ort ein, sonst auf Anfrage.' },
+      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', text: 'Alles aus dem Set mit Logo, dazu die Einrichtung Ihres Google-Unternehmensprofils mit Öffnungszeiten, Leistungen und Fotos. Für Betriebe, deren Google-Profil fehlt oder veraltet ist.' },
     ],
     inquiryIntro: 'Sie wissen schon, welches Modell Sie möchten? Wählen Sie es unten aus. Sie sind unsicher? Rufen Sie mich an, ich helfe Ihnen bei der Auswahl. Ich antworte innert 24 Stunden.',
     inquiryNote: 'Ihre Anfrage ist unverbindlich. Ich bestätige Ihnen Gesamtpreis und Liefertermin, bevor Sie bezahlen.',
@@ -347,16 +364,19 @@ export const reviewsPageCopy = {
       { title: 'Within Google\u2019s rules', text: 'The card asks every customer the same way. No bought reviews, no filtering out criticism.' },
     ],
     setsTitle: 'Review sets',
-    setsIntro: 'Everything a shop or business needs in one package. Ready to use.',
-    setsNote: 'One-off, no subscription. Final prices, no VAT is charged.',
+    setsIntro: 'Everything your business needs for more Google reviews in one package. I find your review link, program and test every piece, and show you how to ask customers for a review.',
+    setsNote: 'One-off, no subscription. Final prices, no VAT is charged. The stand always comes in the standard design.',
     setLink: 'Enquire about this set',
+    setsExtraTitle: 'Also available',
+    setsExtraText: 'Extra cards and stands at the single-item prices. NFC stickers from CHF 15 for places where a stand does not fit, such as the card terminal, the menu or the door.',
+    customDesignLabel: 'With a custom design instead of your logo:',
     sets: [
-      { id: 'set-start', name: 'Review set Start', price: 'CHF 89.–', text: 'A counter stand, two NFC stickers for the till and entrance, the link to your Google profile set up and tested, plus a card \u201cHow to ask for a review\u201d.' },
-      { id: 'set-laden', name: 'Review set Shop', price: 'CHF 149.–', text: 'A stand, two cards with your logo and two stickers. I set everything up at your premises and briefly check your Google profile.' },
-      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', text: 'Everything in the Shop set, plus setting up your Google Business Profile with opening hours, services and photos (from CHF 249 on its own).' },
+      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', text: 'A stand for the till and a card to show at the table or desk, both in the standard design. For a small shop, a café or a hair salon. Sent by post or delivered in person.' },
+      { id: 'set-logo', name: 'Set with logo', badge: 'Recommended', price: 'CHF 149.–', customPrice: 'CHF 199.–', text: 'A stand for the till and two cards with your logo and business name, for tables, treatment rooms or your team. In the Zurich area and the Furttal I set everything up at your premises; elsewhere on request.' },
+      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', text: 'Everything in the set with logo, plus setting up your Google Business Profile with opening hours, services and photos. For businesses whose Google profile is missing or out of date.' },
     ],
     inquiryIntro: 'Already know which model you want? Choose it below. Not sure? Call me and I will help you choose. I reply within 24 hours.',
     inquiryNote: 'Your enquiry carries no obligation. I confirm the total price and delivery date before you pay.',
     stickyEnquiry: 'Enquire',
   },
-} as const satisfies Record<Locale, ReviewsPageCopy>;
+};

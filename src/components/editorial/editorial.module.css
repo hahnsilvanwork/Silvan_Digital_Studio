@@ -51,6 +51,7 @@
   border-block-end: 1px solid var(--color-line);
 }
 .tierName { grid-area: name; font-size: 1.1875rem; font-weight: 650; letter-spacing: -.015em; }
+.tierBadge { display: inline-block; margin-inline-start: .625rem; padding: .125rem .5rem; vertical-align: .15em; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
 .tierPrice { grid-area: price; font-size: 1.1875rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
 .tierText { grid-area: text; max-inline-size: 58ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
 .running { padding: 1.25rem 1.5rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; }
