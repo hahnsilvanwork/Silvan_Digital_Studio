@@ -105,7 +105,9 @@ describe("sitemap", () => {
 
     const entries = sitemap();
 
-    expect(entries).toHaveLength((ROUTE_COUNT + projects.length) * 2);
+    // Plus the German-only Furttal page and review-link guide.
+    expect(entries).toHaveLength((ROUTE_COUNT + projects.length) * 2 + 2);
+    expect(entries.map((entry) => entry.url)).toContain("https://silvan.ch/webdesign-furttal");
 
     const urls = entries.map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
@@ -118,7 +120,8 @@ describe("sitemap", () => {
 
     for (const entry of entries) {
       expect(entry.url.startsWith("https://silvan.ch")).toBe(true);
-      expect(Object.keys(entry.alternates?.languages ?? {})).toEqual(["de", "en"]);
+      const germanOnly = /\/(webdesign-furttal|ratgeber\/)/.test(entry.url);
+      expect(Object.keys(entry.alternates?.languages ?? {})).toEqual(germanOnly ? [] : ["de", "en"]);
     }
   });
 });

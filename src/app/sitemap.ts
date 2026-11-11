@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { furttalPath, reviewLinkGuidePath } from "../content/local-pages-copy";
 import { projects } from "../content/projects";
 import type { InternalPath } from "../content/types";
 import { SUPPORTED_LOCALES } from "../lib/locales";
@@ -28,7 +29,7 @@ const ROUTES: readonly InternalPath[] = [
  * Record significant content changes per route; never use the build clock.
  */
 const CONTENT_REVISIONS: Readonly<Record<string, string>> = {
-  '/': '2026-10-02', '/websites': '2026-10-02', '/reviews': '2026-09-18',
+  '/': '2026-11-11', '/websites': '2026-10-02', '/reviews': '2026-11-11',
   '/presence': '2026-09-09', '/automation': '2026-09-09', '/work': '2026-10-02',
   '/about': '2026-09-09', '/contact': '2026-10-02', '/privacy': '2026-10-02',
   '/imprint': '2026-10-02', '/work/spurwerk': '2026-10-02',
@@ -48,6 +49,13 @@ const PRIORITY: Partial<Record<string, number>> = {
   "/privacy": 0.2,
 };
 
+/** Local and guide pages exist in German only, so they list no alternates. */
+const GERMAN_ONLY: readonly { path: string; priority: number }[] = [
+  { path: furttalPath, priority: 0.8 },
+  { path: reviewLinkGuidePath, priority: 0.7 },
+];
+const GERMAN_ONLY_REVISION = "2026-11-11";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const { base } = getSiteOrigin();
   // Pinned to the last content revision rather than to the build clock. With
@@ -59,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((project) => createProjectPath(project.slug)),
   ];
 
-  return paths.flatMap((route) =>
+  const localized = paths.flatMap((route) =>
     SUPPORTED_LOCALES.map((locale) => ({
       url: new URL(localizePath(route, locale), base).toString(),
       lastModified: new Date(CONTENT_REVISIONS[route] ?? (route.startsWith('/work/') ? '2026-09-09' : '2026-09-07')),
@@ -77,4 +85,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+
+  const germanOnly = GERMAN_ONLY.map(({ path, priority }) => ({
+    url: new URL(path, base).toString(),
+    lastModified: new Date(GERMAN_ONLY_REVISION),
+    changeFrequency: "monthly" as const,
+    priority,
+  }));
+
+  return [...localized, ...germanOnly];
 }

@@ -6,6 +6,7 @@ import { getContent } from "../../lib/locales";
 import { localizePath } from "../../lib/routes";
 import { localPhone } from "../editorial/icons";
 import styles from "./navigation.module.css";
+import { furttalPath, reviewLinkGuidePath } from "../../content/local-pages-copy";
 
 interface FooterProps {
   readonly locale: Locale;
@@ -47,6 +48,12 @@ export function Footer({ locale }: FooterProps) {
     { title: locale === 'de' ? 'Leistungen' : 'Services', items: content.navigation.primary.filter(item => serviceHrefs.includes(item.href)) },
     { title: 'Studio', items: content.navigation.primary.filter(item => !serviceHrefs.includes(item.href)) },
   ];
+  // German-only pages: linked from every German page so crawlers and visitors
+  // can reach them, and left out of the English footer where they would 404.
+  const germanOnlyLinks = locale === 'de' ? [
+    { href: furttalPath, label: 'Webdesign Furttal' },
+    { href: reviewLinkGuidePath, label: 'Ratgeber: Google-Bewertungslink' },
+  ] : [];
 
   return (
     <footer className={styles.footer}>
@@ -113,6 +120,14 @@ export function Footer({ locale }: FooterProps) {
               ))}
             </ul>
           </div>)}
+          {germanOnlyLinks.length ? <div className={styles.footerNavGroup}>
+            <h2 className={styles.footerHeading}>Region und Ratgeber</h2>
+            <ul className={styles.footerNavList}>
+              {germanOnlyLinks.map(item => <li key={item.href}>
+                <Link className={`${styles.footerNavLink} hoverUnderline`} data-touch-target href={item.href}>{item.label}</Link>
+              </li>)}
+            </ul>
+          </div> : null}
         </nav>
 
         <nav

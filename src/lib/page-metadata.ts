@@ -104,3 +104,28 @@ export function buildPageMetadata({
     description: seo[page].description,
   });
 }
+
+interface GermanOnlyInput {
+  readonly path: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+/**
+ * Local and guide pages exist in German only: nobody searches "Webdesign
+ * Furttal" in English. They must not announce an English alternate that would
+ * lead to a 404, so the language map names German alone.
+ */
+export function buildGermanOnlyMetadata({ path, title, description }: GermanOnlyInput): Metadata {
+  const base = buildMetadata({ locale: "de", route: "/", title, description });
+  const { isCanonical } = getSiteOrigin();
+
+  return {
+    ...base,
+    alternates: {
+      canonical: isCanonical ? path : undefined,
+      languages: { de: path, "x-default": path },
+    },
+    openGraph: { ...base.openGraph, url: path },
+  };
+}
