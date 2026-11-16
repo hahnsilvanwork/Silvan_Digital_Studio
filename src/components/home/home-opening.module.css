@@ -27,8 +27,11 @@
 .landscape svg { display: block; inline-size: 190%; max-inline-size: none; block-size: 100%; margin-inline-start: -88%; }
 
 @media (min-width: 48rem) {
-  .indexRow { grid-template-columns: var(--home-split); column-gap: var(--home-gap); align-items: center; padding-block: 2rem; }
-  .indexRight { grid-template-columns: minmax(0, 1fr) 11rem 1.5rem; column-gap: 2rem; align-items: center; }
+  /* Name, first line of the description, price and arrow share one baseline. */
+  .indexRow { grid-template-columns: var(--home-split); column-gap: var(--home-gap); align-items: baseline; padding-block: 2rem; }
+  .indexRight { grid-template-columns: minmax(0, 1fr) 11rem 1.5rem; column-gap: 2rem; align-items: baseline; }
+  .indexArrow { display: block; font-size: 1.125rem; line-height: 1.5; }
+  .indexArrow svg { display: inline-block; vertical-align: -.3em; }
   .serviceText { grid-column: auto; }
   .servicePrice { text-align: end; }
   .landscape svg { inline-size: 100%; margin-inline-start: 0; }

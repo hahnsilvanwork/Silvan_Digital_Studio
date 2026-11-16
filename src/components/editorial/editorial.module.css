@@ -47,12 +47,13 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: 'name price' 'text text';
   gap: .375rem 1.5rem;
+  align-items: baseline;
   padding-block: 1.125rem;
   border-block-end: 1px solid var(--color-line);
 }
-.tierName { grid-area: name; font-size: 1.1875rem; font-weight: 650; letter-spacing: -.015em; }
+.tierName { grid-area: name; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; letter-spacing: -.015em; }
 .tierBadge { display: inline-block; margin-inline-start: .625rem; padding: .125rem .5rem; vertical-align: .15em; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
-.tierPrice { grid-area: price; font-size: 1.1875rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
+.tierPrice { grid-area: price; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
 .tierText { grid-area: text; max-inline-size: 58ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
 .running { padding: 1.25rem 1.5rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; }
 .running h3 { font-size: 1.125rem; font-weight: 650; letter-spacing: -.01em; }
@@ -82,9 +83,8 @@
 /* ---------- FAQ ---------- */
 .faq { display: grid; gap: 2rem; border-block-start: 1px solid var(--color-line); }
 .faqHead { display: grid; gap: 1rem; align-content: start; }
-.faqHead p { max-inline-size: 30ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.55; }
+.faqHead p { max-inline-size: 36ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.55; }
 .faqHead a { color: var(--color-ink); font-weight: 650; white-space: nowrap; text-underline-offset: .2em; }
-.studioCopy > :last-child { inline-size: min(100%, 11rem); margin-block-start: 1rem; }
 
 /* ---------- Contact ---------- */
 .contact { inline-size: var(--content-width); margin-inline: auto; padding-block: var(--section-space); display: grid; grid-template-areas: 'intro' 'channels' 'save'; gap: 2rem; }
@@ -149,7 +149,11 @@
   .stepNumber { grid-row: auto; }
   .steps p { margin-block-start: 0; }
   .projects { grid-template-columns: var(--home-split); gap: 3rem var(--home-gap); }
-  .studio { grid-template-columns: var(--home-split); column-gap: var(--home-gap); align-items: center; }
+  /* Portrait on the content edge, the text follows directly after it. */
+  .studio { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); column-gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+  .studio .portrait { justify-self: start; }
+  .studio .studioCopy { align-content: start; }
+  .studio .studioCopy h2 { text-box: trim-start cap alphabetic; }
   .portrait { max-inline-size: 22rem; }
   .portrait { inline-size: 100%; }
   .faq { grid-template-columns: var(--home-split); column-gap: var(--home-gap); }
@@ -173,8 +177,9 @@
 }
 .home a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; border-radius: 3px; }
 .pageHead + .section { padding-block-start: clamp(2.5rem, 4vw, 3.5rem); }
-/* The price heading starts on the same text line as the first price row (row padding 1.125rem). */
-@media (min-width: 64rem) { .costIntro { padding-block-start: 1.125rem; } }
+/* The top of the heading's capitals sits exactly on the top rule of the price list.
+   text-box trims the half-leading and ascender space above the capitals. */
+@media (min-width: 64rem) { .costIntro h2 { text-box: trim-start cap alphabetic; } }
 
 /* Content inside a band below the price grid. */
 .bandAfter { inline-size: var(--content-width); margin-inline: auto; padding-block-end: var(--section-space); margin-block-start: calc(-1 * var(--section-space) / 2); }
@@ -195,3 +200,16 @@
 /* Section heading with a single link on the same line (no intro paragraph). */
 .headRow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem 2rem; margin-block-end: clamp(2rem, 3.5vw, 3rem); }
 .studioLine { color: var(--color-ink); font-size: 1.0625rem; font-weight: 550; }
+
+/* ---------- Rhythm (design review 2026-11-16) ----------
+   Separation is either a change of surface or a rule, never both:
+   white sections that follow each other get a rule, a section that follows a
+   pale band does not. Two pale bands in a row get a rule between them. */
+.section + .section { border-block-start: 1px solid var(--color-line); }
+.band + .section, .band + .faq, .band + .studio { border-block-start: 0; }
+.band + .band > :first-child { border-block-start: 1px solid var(--color-line); }
+/* Running text never wider than one column. */
+.note { max-inline-size: min(62ch, 100%); }
+.home p { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+@media (min-width: 48rem) { .note { max-inline-size: min(62ch, calc((100% - var(--home-gap)) / 2)); } }

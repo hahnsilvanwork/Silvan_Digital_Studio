@@ -52,7 +52,7 @@ export function PresencePage({ locale }: { readonly locale: Locale }) {
           name: tier.name,
           price: tier.price,
           text: tier.description,
-          more: <>{tier.features.join(', ')}.</>,
+          more: <>{tier.features.slice(1).join(', ')}.</>,
           link: { href: contactHref, label: copy.packageLink },
         }]}
         box={copy.box}

@@ -9,7 +9,7 @@ export const automationCopy = {
       { title: "Fehlende Angaben erkennen", text: "Fehlt bei einer Aufgabe die zuständige Person, weist der Bericht darauf hin. Sie können den Entwurf erst als geprüft markieren, wenn die Angabe vollständig ist." },
       { title: "Selbst prüfen", text: "Sie prüfen den Entwurf und markieren ihn als geprüft. Das zeigt den Kontrollschritt vor einer möglichen Weitergabe; in diesem Beispiel wird nichts versendet." },
     ],
-    limit: "Für Ihren Betrieb prüfen wir, wo die Aufgaben erfasst werden und ob Ihre Programme die nötigen Daten bereitstellen können. Erst dann lässt sich sagen, wie eine passende Lösung aussieht und ob sich der Aufwand lohnt.",
+    limit: "Für Ihren Betrieb prüfe ich, wo die Aufgaben erfasst werden und ob Ihre Programme die nötigen Daten bereitstellen können. Erst dann lässt sich sagen, wie eine passende Lösung aussieht und ob sich der Aufwand lohnt.",
     agreementTitle: "Das klären wir vor dem Start",
     agreement: [
       { title: "Ihre Daten und Programme", text: "Welche Angaben sind vorhanden, und sind sie vollständig? Können Ihre Programme sie bereitstellen? Wir klären Zugriffe, Regeln und Ausnahmen, bevor ich eine Lösung plane." },

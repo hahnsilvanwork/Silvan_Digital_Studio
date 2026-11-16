@@ -134,7 +134,7 @@ export const de = {
         "id": "custom",
         "name": "Individuelles Projekt",
         "price": "ab CHF 5'000",
-        "description": "Für besondere Funktionen oder Verbindungen zu bestehender Software. Wir klären zuerst, was Ihre Website leisten soll.",
+        "description": "Für besondere Funktionen oder Verbindungen zu bestehender Software. Zuerst klären wir gemeinsam, was Ihre Website leisten soll.",
         "features": [
           "Eigenes Konzept für Ihr Vorhaben",
           "Planung der Technik gemeinsam mit Ihnen",
@@ -386,12 +386,12 @@ export const de = {
       { title: "Google-Bewertungen", description: "Ihre Kunden gelangen direkt zu Ihrer Google-Bewertungsseite." },
       { title: "Digitale Speisekarte", description: "Ihre Gäste öffnen die aktuelle Speise- und Getränkekarte auf ihrem Handy." },
       { title: "Buchungen und Reservationen", description: "Ihre Kunden gelangen direkt zur Terminbuchung oder Tischreservation." },
-      { title: "WLAN-Zugang", description: "NFC oder QR-Code erleichtern den Zugang zu Ihrem Gäste-WLAN. Die Einrichtung und Geräteanforderungen klären wir persönlich." },
+      { title: "WLAN-Zugang", description: "NFC oder QR-Code erleichtern den Zugang zu Ihrem Gäste-WLAN. Die Einrichtung und die Anforderungen an Ihre Geräte bespreche ich persönlich mit Ihnen." },
       { title: "Digitale Visitenkarte", description: "Ihre Kunden öffnen Ihre Kontaktdaten und können sie auf ihrem Handy speichern." },
     ],
     inquiry: {
       title: "Karte anfragen",
-      intro: "Wählen Sie Produkt und Anwendung und geben Sie die Menge an. Der voraussichtliche Produktpreis erscheint unten. Form und Grösse bestätigen wir in der Offerte. Für direkten WLAN-Zugang beschreiben Sie Ihren Wunsch im Nachrichtenfeld. Anschliessend prüfen Sie die Anfrage und wählen WhatsApp oder E-Mail.",
+      intro: "Wählen Sie Produkt und Anwendung und geben Sie die Menge an. Der voraussichtliche Produktpreis erscheint unten. Form und Grösse bestätige ich Ihnen in der Offerte. Für direkten WLAN-Zugang beschreiben Sie Ihren Wunsch im Nachrichtenfeld. Anschliessend prüfen Sie die Anfrage und wählen WhatsApp oder E-Mail.",
       fields: [
         { name: "destination", label: "Wofür möchten Sie das Produkt nutzen?", placeholder: "Anwendung wählen", required: true },
         { name: "product", label: "Produkt", placeholder: "Produkt wählen", required: true },
@@ -509,7 +509,7 @@ export const de = {
       "Leistungen verständlich beschreiben",
       "Übersicht, was geändert wurde"
     ],
-    "processTitle": "So bringen wir Ihren Eintrag auf den neusten Stand",
+    "processTitle": "So bringe ich Ihren Eintrag auf den neusten Stand",
     "process": [
       {
         "id": "consult",
@@ -541,7 +541,7 @@ export const de = {
         },
         {
           "question": "Ich habe schon einen Eintrag. Lohnt sich eine Prüfung?",
-          "answer": "Ja, wenn Angaben fehlen, veraltet sind oder nicht mit Ihrer Website übereinstimmen. Wir vergleichen den Eintrag mit den Angaben, die Sie mir bestätigen."
+          "answer": "Ja, wenn Angaben fehlen, veraltet sind oder nicht mit Ihrer Website übereinstimmen. Ich vergleiche den Eintrag mit den Angaben, die Sie mir bestätigen."
         },
         {
           "question": "Erscheine ich danach weiter oben bei Google?",
@@ -573,7 +573,7 @@ export const de = {
         "id": "custom-automation",
         "name": "Automation nach Ihrem Bedarf",
         "price": "Auf Anfrage",
-        "description": "Wir gehen von einer Arbeit aus, die Sie heute von Hand erledigen. Daraus ergibt sich, was möglich ist und ob es sich lohnt.",
+        "description": "Ich gehe von einer Arbeit aus, die Sie heute von Hand erledigen. Daraus ergibt sich, was möglich ist und ob es sich lohnt.",
         "features": [
           "Prüfen, ob sich die Arbeit vereinfachen lässt",
           "Automation einrichten und mit Ihnen testen",

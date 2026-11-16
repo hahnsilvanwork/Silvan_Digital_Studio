@@ -219,7 +219,7 @@ export const automationPageCopy = {
     more: ['eine Eingangsbestätigung an alle, die Ihr Kontaktformular ausfüllen', 'eine Erinnerung an Sie, wenn eine Offerte seit einer Woche offen ist', 'neue Termine aus dem Kalender in eine Übersicht übernehmen'],
     casesNote: 'Ob das bei Ihnen geht, hängt von Ihren Programmen ab. Das kläre ich, bevor Sie eine Offerte erhalten.',
     demoTitle: 'Probieren Sie es aus: der Wochenbericht',
-    demoIntro: 'Ein Beispiel mit erfundenen Aufgaben. Ändern Sie den Stand einer Aufgabe und klicken Sie auf «Bericht erstellen».',
+    demoIntro: 'So entsteht aus einer Aufgabenliste ein Wochenbericht, den Sie nur noch prüfen und freigeben.',
     demoSteps: [
       { title: 'Aufgaben ändern', description: 'Setzen Sie eine Aufgabe auf «Offen» oder «Erledigt».' },
       { title: 'Bericht erstellen', description: 'Ein Klick zählt, was erledigt und was offen ist, und schreibt den Bericht.' },
@@ -248,7 +248,7 @@ export const automationPageCopy = {
     more: ['a confirmation email to everyone who fills in your contact form', 'a reminder to you when a quote has been open for a week', 'new calendar appointments copied into an overview'],
     casesNote: 'Whether this works for you depends on your software. I check that before you receive a quote.',
     demoTitle: 'Try it: the weekly report',
-    demoIntro: 'An example with made-up tasks. Change the status of a task and click “Create report”.',
+    demoIntro: 'This is how a task list becomes a weekly report that you only check and approve.',
     demoSteps: [
       { title: 'Change tasks', description: 'Set a task to “Open” or “Done”.' },
       { title: 'Create the report', description: 'One click counts what is done and what is open, and writes the report.' },

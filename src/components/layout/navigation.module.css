@@ -645,3 +645,36 @@
   .header .headerPhone:hover { text-decoration: underline; text-underline-offset: .25em; }
   .header .headerPhone svg { inline-size: 1.125rem; block-size: 1.125rem; flex: none; }
 }
+
+/* ---------- Header and footer alignment (design review 2026-11-16) ----------
+   The logo SVG carries ~3.4% empty space on its left, so the visible letters
+   started 7px (header) and 11px (footer) right of the content edge. */
+.headerLogo, .footerLogo { transform: translateX(-3.4%); }
+
+@media (min-width: 72rem) {
+  /* One active marker for every entry: a text underline at the same offset.
+     The absolute ::after line sat at the bottom of the 44px target, far below
+     the text, and differed from the "Leistungen" underline. */
+  .header .primaryLink::after { display: none; }
+  .header .primaryLink[aria-current="page"],
+  .header .serviceSummary[data-active] { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+  .header .primaryLink:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; text-decoration-color: var(--color-line); }
+  .header .primaryLink[aria-current="page"]:hover { text-decoration-color: currentColor; }
+  /* Kontakt is a call to action, not the current page: arrow, no permanent underline. */
+  .header .contactLink { text-decoration: none; font-weight: 550; }
+  .header .contactLink[aria-current="page"] { color: var(--color-ink); text-decoration: underline; }
+  /* Equal space on both sides of every divider (Kontakt | phone | DE/EN). */
+  .header .bar { --nav-gap: clamp(1.25rem, 2vw, 2rem); gap: var(--nav-gap); }
+  .header .primaryList { gap: var(--nav-gap); }
+  .header .contactLink { padding-inline: var(--nav-gap) 0; }
+  .header .actions { gap: 0; }
+  .header .headerPhone { padding-inline: var(--nav-gap); }
+  .header .desktopLanguages { padding-inline-start: var(--nav-gap); }
+  /* DE/EN on the same text line and size as the menu. */
+  .header .language { font-size: 1.125rem; letter-spacing: .02em; line-height: normal; }
+  /* DE starts one gap after the divider and EN ends on the content edge; the pair
+     sits tight around the slash (targets stay 44px high and over 24px wide). */
+  .header .language { min-inline-size: 0; justify-content: flex-start; }
+  .header .languages { gap: .5rem; }
+  .header .language + .language::before { margin-inline-end: .5rem; }
+}

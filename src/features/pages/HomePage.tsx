@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import { BrandSignature } from '../../components/brand/BrandSignature';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, ProjectCards, Section, Steps, TextLink, editorialStyles as styles } from '../../components/editorial/Sections';
 import { HomeOpening } from '../../components/home/HomeOpening';
@@ -71,7 +70,6 @@ export function HomePage({ locale }: { readonly locale: Locale }) {
           <p>{copy.studioCopy}</p>
           <p className={styles.studioLine}>{copy.studioPoints.join(' · ')}</p>
           <TextLink href={localizePath('/about', locale)}>{copy.studioCta}</TextLink>
-          <BrandSignature />
         </div>
       </section>
 

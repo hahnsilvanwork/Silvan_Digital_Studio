@@ -92,12 +92,12 @@ export function PriceBand({ id = 'prices', titleId, title, intro, vat, rows, box
 
 export function FaqSection({ locale, id = 'faq', title, items }: { readonly locale: Locale; readonly id?: string; readonly title: string; readonly items: readonly FaqItem[] }) {
   const { phoneDisplay, phoneHref } = getContent(locale).contact.details;
-  const hint = locale === 'de' ? 'Ihre Frage ist nicht dabei? Rufen Sie mich an:' : 'Your question is not listed? Call me:';
+  const [question, call] = locale === 'de' ? ['Ihre Frage ist nicht dabei?', 'Rufen Sie mich an:'] : ['Your question is not listed?', 'Call me:'];
   return <section id={id} className={`${styles.section} ${styles.faq}`} aria-labelledby={`${id}-title`}>
     <FaqSchema items={items} />
     <div className={styles.faqHead} data-reveal="rise">
       <h2 id={`${id}-title`}>{title}</h2>
-      <p>{hint} <a href={phoneHref}>{localPhone(phoneDisplay, locale)}</a></p>
+      <p>{question} <span className={styles.nowrap}>{call} <a href={phoneHref}>{localPhone(phoneDisplay, locale)}</a></span></p>
     </div>
     <FaqList items={items} locale={locale} />
   </section>;

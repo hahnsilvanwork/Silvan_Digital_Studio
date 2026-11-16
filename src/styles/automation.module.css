@@ -14,3 +14,6 @@
 @media (min-width: 48rem) {
   .cases { grid-template-columns: var(--home-split); column-gap: var(--home-gap); }
 }
+
+/* Running text stays inside one column (design review 2026-11-16). */
+@media (min-width: 48rem) { .more { max-inline-size: min(62ch, calc((100% - 3rem) / 2)); } }
