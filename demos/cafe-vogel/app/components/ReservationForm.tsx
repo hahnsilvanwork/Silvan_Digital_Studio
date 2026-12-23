@@ -10,6 +10,7 @@ import {
   validateReservation,
   zurichClock,
 } from "../data/reservation";
+import { forgetWish, pendingWish, wishText } from "../data/torte";
 import type { Reservation, ReservationErrors } from "../data/reservation";
 
 const subscribeToReadiness = () => () => {};
@@ -27,14 +28,19 @@ export default function ReservationForm() {
     clientReady,
     serverReady,
   );
-  const [form, setForm] = useState<Reservation>({ ...emptyReservation });
+  // Coming from the cake planner, the form already knows what it is about.
+  const [cake, setCake] = useState(() => pendingWish());
+  const [form, setForm] = useState<Reservation>(() => cake
+    ? { ...emptyReservation, persons: cake.people > 8 ? "more" : String(cake.people), message: wishText(cake) }
+    : { ...emptyReservation });
+  useEffect(() => forgetWish, []);
   const [errors, setErrors] = useState<ReservationErrors>({});
   const [review, setReview] = useState(false);
   const focusFirst = useRef(false);
   const firstRef = useRef<HTMLSelectElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const today = ready ? zurichClock().date : "";
-  const quickDays = ready ? nextDays(4) : [];
+  const quickDays = ready ? nextDays(4, cake ? new Date(new Date().getTime() + 3 * 86_400_000) : undefined) : [];
   const times = ready ? availableTimes(form.date) : [];
 
   useEffect(() => {
@@ -80,7 +86,7 @@ export default function ReservationForm() {
     setErrors((previous) => ({ ...previous, date: undefined, time: undefined }));
   };
   const returnToForm = (clear = false) => {
-    if (clear) setForm({ ...emptyReservation });
+    if (clear) { setForm({ ...emptyReservation }); setCake(null); }
     setErrors({});
     focusFirst.current = true;
     setReview(false);
@@ -113,7 +119,7 @@ export default function ReservationForm() {
           {form.phone ? <div><dt>Telefon</dt><dd>{form.phone}</dd></div> : null}
           {form.message ? <div><dt>Wünsche</dt><dd className="summary-message">{form.message}</dd></div> : null}
         </dl>
-        <p role="status">Hier endet die Demo. Nichts wurde versendet oder gespeichert, kein Tisch ist reserviert.</p>
+        <p role="status">Hier endet die Demo. Nichts wurde versendet oder gespeichert, {cake ? "keine Torte ist bestellt." : "kein Tisch ist reserviert."}</p>
         <div className="actions">
           <button type="button" className="cafe-button" onClick={() => returnToForm()}>Angaben ändern</button>
           <button type="button" className="cafe-link" onClick={() => returnToForm(true)}>Angaben löschen</button>
@@ -123,14 +129,14 @@ export default function ReservationForm() {
 
   return (
     <form className="reservation-form" onSubmit={submit} noValidate aria-describedby="demo-note">
-      <h1>Tisch anfragen</h1>
+      <h1>{cake ? "Torte anfragen" : "Tisch anfragen"}</h1>
       <noscript><p>Zum Ausprobieren muss JavaScript in Ihrem Browser eingeschaltet sein.</p></noscript>
-      <fieldset disabled={!ready} aria-label="Tischanfrage">
+      <fieldset disabled={!ready} aria-label={cake ? "Tortenanfrage" : "Tischanfrage"}>
         {Object.keys(errors).some((key) => errors[key as keyof Reservation]) && (
           <p className="field-error" role="alert">Bitte prüfen Sie die markierten Angaben.</p>
         )}
         <div className="field">
-          <label htmlFor="persons">Wie viele sind Sie?</label>
+          <label htmlFor="persons">{cake ? "Für wie viele Personen?" : "Wie viele sind Sie?"}</label>
           <select ref={firstRef} id="persons" name="persons" value={form.persons} onChange={change} required aria-invalid={Boolean(errors.persons)} aria-describedby={describedBy("persons")}>
             <option value="">Anzahl wählen</option>
             {[1, 2, 3, 4, 5, 6, 7, 8].map((number) => <option value={number} key={number}>{people(String(number))}</option>)}
@@ -139,7 +145,7 @@ export default function ReservationForm() {
           {error("persons")}
         </div>
         <div className="field">
-          <label htmlFor="date">Wann kommen Sie?</label>
+          <label htmlFor="date">{cake ? "Wann holen Sie die Torte ab?" : "Wann kommen Sie?"}</label>
           <div className="days" role="group" aria-label="Nächste Tage">
             {quickDays.map((day) => (
               <button type="button" key={day} aria-pressed={form.date === day} onClick={() => pickDay(day)}>

@@ -10,7 +10,7 @@ const links = [
   ["/kontakt", "Tisch anfragen"],
 ];
 
-// Shop sign on top, below it three wide doors into the café. Nothing hides behind a menu button.
+// Logo, the three ways in, and what every guest wants to know first: is it open?
 export default function Navbar() {
   const path = usePathname().replace(/\/$/, "") || "/";
   const status = useStatus();
@@ -18,13 +18,11 @@ export default function Navbar() {
     <header className="site-header">
       <div className="wrap sign">
         <Link prefetch={false} className="brand" href="/" aria-label="Café Vogel: Startseite"><Bird asleep={status ? !status.open : false} /><span>Vogel</span></Link>
+        <nav className="main-navigation" aria-label="Hauptnavigation">
+          {links.map(([href, label]) => <Link prefetch={false} key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>)}
+        </nav>
         <p className="sign-info"><span className="sign-status" data-open={status?.open}>{status ? status.title : "Täglich geöffnet"}</span><span className="sign-address">Beispielgasse 7, Zürich</span></p>
       </div>
-      <nav className="main-navigation" aria-label="Hauptnavigation">
-        <div className="wrap">
-          {links.map(([href, label]) => <Link prefetch={false} key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>)}
-        </div>
-      </nav>
     </header>
   );
 }

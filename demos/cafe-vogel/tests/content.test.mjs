@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { featuredMenu, formatPrice, menuSections } from '../app/data/menu.ts';
+import { cakePrice, smallest, wishText } from '../app/data/torte.ts';
 
 test('every homepage specialty retains the same name, description and price on the full menu', () => {
   const fullMenu = menuSections.flatMap((section) => section.items);
@@ -17,4 +18,10 @@ test('all prices share one spelling', () => {
   assert.equal(formatPrice('ab 55.00'), 'ab CHF 55.00');
   assert.equal(formatPrice('auf Anfrage'), 'auf Anfrage');
   for (const { price } of menuSections.flatMap((section) => section.items)) assert.match(formatPrice(price), /^(ab )?CHF \d+\.\d{2}$|^auf Anfrage$/);
+});
+
+test('the cake planner starts at the price on the menu', () => {
+  assert.equal(`ab ${cakePrice(smallest)}`, formatPrice(menuSections.flatMap((section) => section.items).find((item) => item.name === 'Geburtstagstorte').price));
+  assert.equal(cakePrice(12), 'CHF 100.00');
+  assert.equal(wishText({ people: 12, flavour: 'himbeer', text: ' Hallo ' }), 'Torte: Himbeer, für 12 Personen, Durchmesser 24 cm. Aufschrift: «Hallo».');
 });

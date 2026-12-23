@@ -123,6 +123,34 @@ for (const [engine, type] of Object.entries(
       await c.close();
     }
   });
+  await check(`${engine} counter: the bird lands on the chosen pastry`, async () => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(base + "/");
+    for (const [name, text] of [["Pralinés", "CHF 14.00"], ["Sauerteigbrot", "CHF 5.80"]]) {
+      const button = page.locator(".goods").getByRole("button", { name });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".counter-sign")).toContainText(text);
+      await expect.poll(async () => {
+        const bird = await page.locator(".counter-bird .bird").boundingBox(), item = await button.locator("img").boundingBox();
+        const feet = bird.y + bird.height, middle = bird.x + bird.width / 2;
+        return middle > item.x && middle < item.x + item.width && Math.abs(feet - item.y) < 25;
+      }).toBe(true);
+    }
+  });
+  await check(`${engine} cake planner fills the request`, async () => {
+    await page.goto(base + "/");
+    await page.getByLabel(/^Für/).fill("18");
+    await page.locator(".flavours").getByText("Schokolade").click();
+    await page.getByLabel("Was soll darauf stehen?").fill("Für Mia");
+    await expect(page.locator(".cake-result")).toContainText("CHF 145.00");
+    await page.getByRole("link", { name: "Diese Torte anfragen" }).click();
+    await expect(page.locator("h1")).toHaveText("Torte anfragen");
+    await expect(page.locator("#message")).toHaveValue("Torte: Schokolade, für 18 Personen, Durchmesser 28 cm. Aufschrift: «Für Mia».");
+    await expect(page.locator("#persons")).toHaveValue("more");
+    await page.reload();
+    await expect(page.locator("h1")).toHaveText("Tisch anfragen");
+  });
   await check(`${engine} menu categories`, async () => {
     await page.goto(base + "/speisekarte/");
     for (const link of await page

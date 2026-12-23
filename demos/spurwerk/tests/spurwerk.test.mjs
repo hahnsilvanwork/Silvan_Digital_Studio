@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ARBEITEN, ausAdresse, rechnen } from "../lib/service.ts";
 import { naechsteTage, pruefen } from "../lib/anmeldung.ts";
+import { stand } from "../lib/offen.ts";
 import { franken, passt, VELOS } from "../lib/velos.ts";
 
 test("Summe und Dauer stimmen", () => {
@@ -32,4 +33,10 @@ test("Formular verlangt das Nötige", () => {
 test("Velos", () => {
   assert.equal(franken(2450), "CHF 2’450"); assert.equal(franken(690), "CHF 690");
   assert.ok(passt(VELOS[0], null) && passt(VELOS[0], 160) && !passt(VELOS[0], 190));
+});
+test("Offen oder zu", () => {
+  assert.deepEqual(stand(3, 600), { offen: true, text: "Jetzt offen bis 18.30 Uhr" });
+  assert.equal(stand(6, 960).text, "Wieder offen am Dienstag ab 8 Uhr");
+  assert.equal(stand(1, 600).text, "Wieder offen morgen ab 8 Uhr");
+  assert.equal(stand(6, 400).text, "Heute ab 9 Uhr offen");
 });

@@ -10,7 +10,7 @@ const LEISTE = [
   ["/anmelden/", "Anmelden", "M5 4h14v17H5zM9 2.5v3m6-3v3M12 10v7m-3.5-3.5h7"],
 ] as const;
 const Marke = () => (
-  <svg viewBox="0 0 150 30" height="30" width="150" aria-hidden="true"><circle cx="13" cy="15" r="10.5" fill="none" stroke="currentColor" strokeWidth="4" /><path d="M13 15 20.5 7.5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /><text x="32" y="24.5" fill="currentColor" fontFamily="Barlow Condensed" fontWeight="600" fontSize="29">Spurwerk</text></svg>
+  <svg viewBox="0 0 150 30" height="30" width="150" aria-hidden="true"><circle cx="13" cy="15" r="10.5" fill="none" stroke="currentColor" strokeWidth="3.2" /><path d="M13 15 20 8" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" /><text x="32" y="24" fill="currentColor" fontFamily="Barlow" fontWeight="600" fontSize="26">Spurwerk</text></svg>
 );
 
 export function Kopf() {
@@ -27,7 +27,7 @@ export function Kopf() {
           {WEGE.map(([zu, name]) => <Link prefetch={false} key={zu} href={zu} aria-current={hier(zu)}>{name}</Link>)}
           <Link prefetch={false} href="/anmelden/" className="knopf" aria-current={hier("/anmelden/")}>Velo anmelden</Link>
         </nav>
-        <p className="kopf-info"><a href="/#laden">Di bis Fr 8 bis 18.30 Uhr<br />Sa 9 bis 16 Uhr</a><a className="kopf-tel" href="tel:+41440000000">044 000 00 00</a></p>
+        <p className="kopf-info"><a className="kopf-tel" href="tel:+41440000000">044 000 00 00</a></p>
       </header>
       <nav className="tabs" aria-label="Schnellwahl">
         {LEISTE.map(([zu, name, d]) => <Link prefetch={false} key={zu} href={zu} aria-current={hier(zu)}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d} /></svg>{name}</Link>)}

@@ -7,8 +7,7 @@ Alle Fotos: Unsplash, kostenlose Unsplash-Lizenz, geladen am 2026-12-23, zugesch
 | `blau` | https://unsplash.com/photos/UaHV4WzVArk |
 | `gravel` | https://unsplash.com/photos/1QGSVSUg-Ec |
 | `himmel` | https://unsplash.com/photos/esSiC2-7IaU |
-| `minze` | https://unsplash.com/photos/al1WtD988uE |
-| `petrol` | https://unsplash.com/photos/bFDdb5Yl_-w |
 | `rennvelo` | https://unsplash.com/photos/sw9Vozf6j_4 |
-| `werkbank` | https://unsplash.com/photos/v-LAxH7JSzI |
-| `werkstatt` | https://unsplash.com/photos/yymfmaDXm3I |
+| `minze`, `check`, `check-hoch` | https://unsplash.com/photos/al1WtD988uE (für `check` Wand nach links und oben verlängert) |
+| `creme` | https://unsplash.com/photos/d7wWUTGWAtY |
+| `laden` | https://unsplash.com/photos/-cxC8iFx6V4 |

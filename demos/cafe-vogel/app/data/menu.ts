@@ -146,11 +146,11 @@ export function formatPrice(price: string): string {
 
 export const featuredMenu = [
   "Gipfeli",
-  "Nussgipfel",
-  "Linzer Torte",
   "Sauerteigbrot",
+  "Cappuccino",
+  "Schwarzwälder Kirschtorte",
   "Pralinés (6 Stück)",
-  "Éclair au Chocolat",
+  "Käsekuchen",
 ].map((name) => {
   const item = menuSections
     .flatMap((section) => section.items)

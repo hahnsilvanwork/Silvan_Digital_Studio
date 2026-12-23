@@ -20,9 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de-CH">
       <head>
         <link rel="preload" href="/demos/cafe/fonts/bree-serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <noscript>
-          <style>{`.menu-toggle{display:none!important}.main-navigation{display:flex!important;position:static!important;flex-wrap:wrap}`}</style>
-        </noscript>
       </head>
       <body>
         <a className="skip-link" href="#main-content">Zum Inhalt</a>

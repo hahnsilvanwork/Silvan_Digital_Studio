@@ -1,13 +1,13 @@
 /** Werkstattpreise als Beispiel, inklusive Arbeit. `minuten` bestimmt, wann das Velo fertig ist. */
 export const ARBEITEN = [
-  { id: "platten-vorne", name: "Platten vorne", zusatz: "mit neuem Schlauch", preis: 35, minuten: 20 },
-  { id: "platten-hinten", name: "Platten hinten", zusatz: "mit neuem Schlauch", preis: 45, minuten: 30 },
-  { id: "bremsen", name: "Bremsen quietschen oder ziehen nicht", zusatz: "neue Beläge, eingestellt", preis: 55, minuten: 40 },
-  { id: "schaltung", name: "Gänge springen", zusatz: "Schaltung eingestellt", preis: 40, minuten: 30, imService: true },
-  { id: "kette", name: "Kette ist rostig oder ausgeleiert", zusatz: "neue Kette", preis: 65, minuten: 30 },
-  { id: "licht", name: "Licht geht nicht", zusatz: "Kabel und Lampe geprüft", preis: 40, minuten: 30, imService: true },
-  { id: "rad", name: "Rad eiert", zusatz: "zentriert", preis: 45, minuten: 40, imService: true },
-  { id: "service", name: "Einmal alles", zusatz: "geputzt, geölt, geprüft und eingestellt", preis: 149, minuten: 120 },
+  { id: "platten-vorne", kurz: "Platten", name: "Platten vorne", zusatz: "mit neuem Schlauch", preis: 35, minuten: 20 },
+  { id: "platten-hinten", kurz: "Platten", name: "Platten hinten", zusatz: "mit neuem Schlauch", preis: 45, minuten: 30 },
+  { id: "bremsen", kurz: "Bremsen", name: "Bremsen quietschen oder ziehen nicht", zusatz: "neue Beläge, eingestellt", preis: 55, minuten: 40 },
+  { id: "schaltung", kurz: "Gänge", name: "Gänge springen", zusatz: "Schaltung eingestellt", preis: 40, minuten: 30, imService: true },
+  { id: "kette", kurz: "Kette", name: "Kette ist rostig oder ausgeleiert", zusatz: "neue Kette", preis: 65, minuten: 30 },
+  { id: "licht", kurz: "Licht", name: "Licht geht nicht", zusatz: "Kabel und Lampe geprüft", preis: 40, minuten: 30, imService: true },
+  { id: "rad", kurz: "Rad eiert", name: "Rad eiert", zusatz: "zentriert", preis: 45, minuten: 40, imService: true },
+  { id: "service", kurz: "Alles", name: "Einmal alles", zusatz: "geputzt, geölt, geprüft und eingestellt", preis: 149, minuten: 120 },
 ] as const;
 export type Arbeit = (typeof ARBEITEN)[number]["id"];
 

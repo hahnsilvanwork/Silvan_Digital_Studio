@@ -23,7 +23,7 @@ export default async function Veloseite({ params }: P) {
           <h1>{v.name}</h1>
           <p>{v.satz}</p>
           <p className="gross">{franken(v.preis)}</p>
-          <Link prefetch={false} className="knopf dunkel" href={`/anmelden/?velo=${v.id}`}>Probefahrt abmachen</Link>
+          <Link prefetch={false} className="knopf" href={`/anmelden/?velo=${v.id}`}>Probefahrt abmachen</Link>
         </div>
       </section>
       <section className="breit velo-mehr">
