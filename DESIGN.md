@@ -2,7 +2,10 @@
 Owner: must not look AI-made; pictures matter most. Kept: Geist, navy/white/gold, village horizon, 4:5 portrait, hero headline.
 
 - Openings: `PageHero photo` with `HeroPhoto`. One photoreal picture bleeds to the top and right edge on desktop and sits below the text on phones. No browser frames, no floating screenshots.
-- Product pictures come from Blender (`scripts/product-images/README.md`): wood table, window light, real screens of the example sites. Never draw products in the browser.
+- Hero, service and card pictures are real photographs with real screens set into them (`scripts/product-images/README.md`). Blender is used only for the NFC story and the set pictures. Laptops stand fully open, nothing is cut off by the frame.
+- Google views are rebuilt closely (colours, Google Sans, search field) and always labelled as rebuilt.
+- Card designs differ by purpose: review white, menu green, booking wine, Wi-Fi light blue. Every price of the studio is on `/prices`; amounts come from the service content.
+- Every example website has a navigation and layout of its own.
 - NFC page order: opening, story (109 rendered frames), card designer with six designs, sets, voice, catalogue, price table, enquiry, questions. The phone never touches the card.
 - The stand is only ever shown in the two finished designs, black or white. Logos go on cards.
 - Automation: four rows with text and one drawn workflow each, then the weekly-report demo, a list, the time calculator. Workflows play when seen and rest in their final state.

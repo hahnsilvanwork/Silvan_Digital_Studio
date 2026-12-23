@@ -38,7 +38,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
       {
         "title": "Beispielprojekte und Demos",
         "body": [
-          "Falkenried, Café & Konditorei Vogel, Spurwerk Veloatelier und Salon Lumière sind selbst entwickelte Beispielprojekte für fiktive Unternehmen. Sie zeigen Gestaltung und Funktionen. Sie belegen keine Kundenbeziehung, Kundenempfehlung oder Geschäftsergebnisse.",
+          "Schreinerei Holzrain, Café & Konditorei Vogel, Spurwerk Veloatelier und Salon Lumière sind selbst entwickelte Beispielprojekte für fiktive Unternehmen. Sie zeigen Gestaltung und Funktionen. Sie belegen keine Kundenbeziehung, Kundenempfehlung oder Geschäftsergebnisse.",
           "Die Demoformulare sind nur zum Ausprobieren mit Testdaten gedacht. Sie nehmen keine Bestellungen, Reservationen oder tatsächlichen Projektanfragen entgegen. Für Anfragen an Silvan Hahn nutzen Sie die Kontaktwege dieser Website."
         ]
       },
@@ -93,7 +93,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
       {
         "title": "Example projects and demos",
         "body": [
-          "Falkenried, Café & Konditorei Vogel, Spurwerk Veloatelier and Salon Lumière are self-initiated example projects for fictional businesses. They demonstrate design and functionality. They do not represent client relationships, endorsements or business results.",
+          "Schreinerei Holzrain, Café & Konditorei Vogel, Spurwerk Veloatelier and Salon Lumière are self-initiated example projects for fictional businesses. They demonstrate design and functionality. They do not represent client relationships, endorsements or business results.",
           "Demo forms are only for trying out the website with test data. They do not accept orders, reservations or actual project enquiries. To contact Silvan Hahn, use this website's contact channels."
         ]
       },
@@ -127,9 +127,8 @@ export const privacyContent: Record<Locale, LegalContent> = {
         "title": "Verantwortlicher und Geltungsbereich",
         "body": [
           "Verantwortlich ist Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Schweiz. Für Datenschutzanliegen schreiben Sie an kontakt@silvandigital.ch.",
-          "Diese Erklärung gilt für silvandigital.ch und die hier verlinkten SILVAN-Konzept-Demos Schreinerei Holzrain, Café & Konditorei Vogel und Salon Lumière auf ihren Vercel-Adressen. Für die separat betriebene Spurwerk-Demo gelten die dort veröffentlichten Datenschutzhinweise. Für später vereinbarte Kundenprojekte können zusätzliche Informationen zum jeweiligen Projekt erforderlich sein."
-        ],
-        "links": [{ "label": "Datenschutz der Spurwerk-Demo", "href": "https://silvan-demo-spurwerk.vercel.app/datenschutz/" }]
+          "Diese Erklärung gilt für silvandigital.ch und die hier verlinkten SILVAN-Konzept-Demos Schreinerei Holzrain, Café & Konditorei Vogel, Salon Lumière und Spurwerk Veloatelier auf ihren Vercel-Adressen. Für später vereinbarte Kundenprojekte können zusätzliche Informationen zum jeweiligen Projekt erforderlich sein."
+        ]
       },
       {
         "title": "Wofür Daten benötigt werden",
@@ -253,9 +252,8 @@ export const privacyContent: Record<Locale, LegalContent> = {
         "title": "Who is responsible and what this statement covers",
         "body": [
           "The controller is Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Switzerland. For privacy enquiries, email kontakt@silvandigital.ch.",
-          "This statement covers silvandigital.ch and the linked SILVAN concept demos Schreinerei Holzrain, Café & Konditorei Vogel and Salon Lumière on their Vercel addresses. The separately hosted Spurwerk demo has its own published privacy information. Agreed client projects may require additional information specific to the project."
-        ],
-        "links": [{ "label": "Spurwerk demo privacy information (German)", "href": "https://silvan-demo-spurwerk.vercel.app/datenschutz/" }]
+          "This statement covers silvandigital.ch and the linked SILVAN concept demos Schreinerei Holzrain, Café & Konditorei Vogel, Salon Lumière and Spurwerk Veloatelier on their Vercel addresses. Agreed client projects may require additional information specific to the project."
+        ]
       },
       {
         "title": "Why data is needed",
