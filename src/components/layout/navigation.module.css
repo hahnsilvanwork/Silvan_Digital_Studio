@@ -700,3 +700,7 @@
   .footerNav { grid-column: 3; }
   .footerContactLink { min-block-size: 2.75rem; }
 }
+
+/* On short phones the menu fits without scrolling when the explanations are left out. */
+.panel .menuDescription { display: none; }
+@media (min-height: 46rem) { .panel .menuDescription { display: block; } }
