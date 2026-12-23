@@ -125,20 +125,20 @@ for (const [engine, browserType] of Object.entries(live ? { chromium } : { chrom
       assert.deepEqual(violations, []);
     });
 
-    await check(`${engine} colour tone and quick day travel into the request`, async () => {
+    await check(`${engine} chosen look and quick day travel into the request`, async () => {
       await page.goto(base, { waitUntil: 'networkidle' });
-      await page.getByRole('radio', { name:'Kastanie' }).check();
-      await page.locator('#quick-service').selectOption('volltonfarbe');
-      await page.locator('.hero').getByRole('link', { name:'Termin anfragen' }).click();
+      await page.getByRole('button', { name:'Kupfer von Ansatz bis Spitze zeigen' }).click();
+      await expect(page.locator('.look-text')).toContainText('ab CHF 120');
+      await page.getByRole('link', { name:'Diesen Look anfragen' }).click();
       await expect(page.locator('#service')).toHaveValue('volltonfarbe');
-      await expect(page.locator('.tone-line')).toContainText('Kastanie');
+      await expect(page.locator('.tone-line')).toContainText('Kupfer');
       await page.locator('.days button').first().click();
       assert.notEqual(await page.locator('#desiredDate').inputValue(), '');
       await page.locator('#desiredTime').selectOption({ index: 1 });
       await page.locator('#name').fill('Anna Beispiel');
       await page.locator('#email').fill('anna@example.com');
       await page.getByRole('button', { name:'Angaben prüfen' }).click();
-      await expect(page.getByTestId('inquiry-summary')).toContainText('Wunschton Kastanie');
+      await expect(page.getByTestId('inquiry-summary')).toContainText('Wunschton Kupfer');
     });
 
     await check(`${engine} 200 percent text on all pages`, async () => {

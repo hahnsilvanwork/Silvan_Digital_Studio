@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
+import Foto from "@/components/Foto";
 import Visit from "@/components/Visit";
 import { requestHref } from "@/content/services";
 
@@ -22,7 +22,7 @@ export default function UeberUns() {
         <h1>Ein Salon, der sich nach dem Fenster richtet</h1>
         <p className="lead">Alle Plätze stehen quer zum Licht. So sehen Sie im Spiegel dieselbe Farbe, die später draussen zu sehen ist.</p>
       </section>
-      <figure className="photo"><Image src="/demos/salon/raum.webp" width={625} height={411} alt="Salonraum mit Fensterfront, Ledersofa, schwarzen Stühlen und runden Spiegeln" loading="eager" /></figure>
+      <figure className="photo"><Foto name="salon" eager alt="Salonraum mit einer Reihe schwarzer Stühle, Fenstern und Pflegeprodukten" /></figure>
       </div>
       <section className="shell team" aria-labelledby="team-titel">
         <h2 id="team-titel">Das Team</h2>
@@ -37,7 +37,10 @@ export default function UeberUns() {
           ))}
         </ul>
       </section>
-      <section className="shell visit-section"><Visit /></section>
+      <section className="shell visit-section">
+        <figure className="photo"><Foto name="empfang" alt="Empfang des Salons mit weisser Theke und Rundbogen" hint="(min-width: 1000px) 55vw, 100vw" /></figure>
+        <Visit />
+      </section>
     </>
   );
 }

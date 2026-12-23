@@ -15,6 +15,7 @@ export default function Footer() {
           <a href="https://silvandigital.ch/work/cafe-vogel">Zurück zum Projekt bei SILVAN Digital Studio</a>
           <a href="https://silvandigital.ch/privacy">Datenschutz</a>
         </nav>
+        <p className="photo-note">Symbolbilder: Fotos von Unsplash.</p>
       </div>
     </footer>
   );

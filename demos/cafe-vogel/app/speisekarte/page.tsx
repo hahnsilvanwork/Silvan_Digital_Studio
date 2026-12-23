@@ -3,6 +3,14 @@ import Link from "next/link";
 import { menuSections } from "../data/menu";
 import MenuItem from "../components/MenuItem";
 import MenuNav from "../components/MenuNav";
+import Foto from "../components/Foto";
+
+const photos: Record<string, [string, string]> = {
+  fruehstueck: ["gipfeli", "Gipfeli und Kaffee auf einem hellen Tisch"],
+  backwaren: ["brot", "Frisches Gebäck auf Blechen"],
+  torten: ["torte", "Ein Stück Kuchen mit Beeren"],
+  kaffee: ["cappuccino", "Cappuccino mit Milchschaum auf einem Holztisch"],
+};
 
 export const metadata: Metadata = {
   title: "Speisekarte",
@@ -19,13 +27,16 @@ export default function Menu() {
       </section>
       <MenuNav />
       {menuSections.map((section) => (
-        <section key={section.id} id={section.id} className={`menu-section tone-${section.id}`} aria-labelledby={`${section.id}-titel`}>
-          <div className="wrap">
+        <section key={section.id} id={section.id} className="menu-section" aria-labelledby={`${section.id}-titel`}>
+          <div className="wrap menu-section-grid">
+            <figure className="photo"><Foto name={photos[section.id][0]} alt={photos[section.id][1]} sizes="(min-width: 900px) 34vw, 100vw" /></figure>
+            <div>
             <div className="menu-section-heading">
               <h2 id={`${section.id}-titel`}>{section.title}</h2>
               <p>{section.subtitle}</p>
             </div>
             <div className="menu-list">{section.items.map((item) => <MenuItem key={item.name} item={item} />)}</div>
+            </div>
           </div>
         </section>
       ))}

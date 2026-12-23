@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     "Ein fiktives Café in Zürich: Speisekarte mit Preisen, Öffnungszeiten und eine Tischanfrage zum Ausprobieren. Nichts wird versendet oder reserviert.",
 };
-export const viewport: Viewport = { themeColor: "#14274a", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#1f4b3a", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de-CH">
       <head>
-        <link rel="preload" href="/demos/cafe/fonts/gabarito.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/demos/cafe/fonts/bree-serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <noscript>
           <style>{`.menu-toggle{display:none!important}.main-navigation{display:flex!important;position:static!important;flex-wrap:wrap}`}</style>
         </noscript>

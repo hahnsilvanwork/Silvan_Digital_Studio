@@ -3,11 +3,7 @@ import Link from "@/components/Weg";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const WEGE = [["/#planer", "Möbelplaner"], ["/leistungen/", "Leistungen"], ["/holz/", "Holz"], ["/#anfrage", "Kontakt"]] as const;
-
-const Zeichen = () => (
-  <svg className="zeichen" viewBox="0 0 32 32" aria-hidden="true"><path d="M0 0h32v14h-7l-3 7H10l-3-7H0z" /><path d="M0 18h4.6l3 7h16.8l3-7H32v14H0z" /></svg>
-);
+const WEGE = [["/leistungen/", "Leistungen"], ["/holz/", "Holz"], ["/planer/", "Möbelplaner"], ["/#anfrage", "Kontakt"]] as const;
 
 export function Kopf() {
   const [auf, setAuf] = useState(false);
@@ -20,12 +16,12 @@ export function Kopf() {
   }, [auf]);
   return (
     <>
-      <div className="beispiel-leiste">
+      <aside className="beispiel-leiste" aria-label="Hinweis zu diesem Beispiel">
         <p>Beispiel von SILVAN Digital Studio. Diesen Betrieb gibt es nicht.</p>{" "}
         <a href="https://silvandigital.ch/contact?service=websites">So eine Website anfragen</a>
-      </div>
+      </aside>
       <header className="kopf">
-        <Link href="/" className="marke" onClick={() => setAuf(false)}><Zeichen /><span>Schreinerei Holzrain</span></Link>
+        <Link href="/" className="marke" onClick={() => setAuf(false)}>Holzrain <span>Schreinerei</span></Link>
         <button id="menue-knopf" type="button" className="menue-knopf" aria-expanded={auf} aria-controls="menue" onClick={() => setAuf(!auf)}>{auf ? "Schliessen" : "Menü"}</button>
         <nav id="menue" aria-label="Hauptmenü" className={auf ? "auf" : ""}>
           {WEGE.map(([zu, name]) => <Link key={zu} href={zu} aria-current={hier.replace(/\/?$/, "/") === zu ? "page" : undefined} onClick={() => setAuf(false)}>{name}</Link>)}
@@ -41,7 +37,7 @@ export function Fuss() {
       <div className="fuss-innen">
         <div>
           <p className="fuss-name">Schreinerei Holzrain</p>
-          <p>Erfundener Betrieb im Zürcher Unterland. Texte, Preise und Kontaktangaben sind Beispiele, alle Bilder sind 3D-Visualisierungen.</p>
+          <p>Erfundener Betrieb im Zürcher Unterland. Texte, Preise und Kontaktangaben sind Beispiele. Symbolbilder: Fotos von Unsplash.</p>
         </div>
         <ul>
           {WEGE.map(([zu, name]) => <li key={zu}><Link href={zu}>{name}</Link></li>)}

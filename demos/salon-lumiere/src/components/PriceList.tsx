@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { services, requestHref } from "@/content/services";
-import Arrow from "./Arrow";
 
 export default function PriceList({ detailed = false }: { detailed?: boolean }) {
+  const Titel = detailed ? "h2" : "h3";
   return (
     <div className={detailed ? "prices prices-detailed" : "prices"}>
       {services.map(({ category, slug, items }) => (
         <section key={category} id={detailed ? slug : undefined} className="price-group" aria-labelledby={`${slug}-titel`}>
-          <h3 id={`${slug}-titel`}>{category}</h3>
+          <Titel id={`${slug}-titel`}>{category}</Titel>
           <ul>
             {items.map(({ id, name, description, price, duration }) => (
               <li key={id} id={detailed ? id : undefined}>
@@ -15,7 +15,6 @@ export default function PriceList({ detailed = false }: { detailed?: boolean }) 
                   <span className="price-name">{name}</span>
                   <span className="price-value">{price}</span>
                   <span className="price-more">{detailed ? <>{description}<br /></> : null}{duration.replace("min", "Minuten")}</span>
-                  <Arrow />
                 </Link>
               </li>
             ))}

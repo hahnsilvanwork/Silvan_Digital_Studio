@@ -6,17 +6,17 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: "Salon Lumière: Schnitt und Farbe bei Tageslicht",
+  title: "Salon Lumière: Coiffeur in Zürich",
   description:
     "Ein fiktiver Coiffeursalon in Zürich mit zwölf Leistungen, Preisen und einer Terminanfrage zum Ausprobieren. Nichts wird versendet oder gebucht.",
 };
-export const viewport: Viewport = { themeColor: "#22101d", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#1d1a1b", viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="de-CH">
       <head>
-        <link rel="preload" href="/demos/salon/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/demos/salon/fonts/jost.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <a className="skip" href="#main">Zum Inhalt</a>
