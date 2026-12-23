@@ -30,6 +30,7 @@ export const serviceCommon = {
 } as const satisfies Record<Locale, Record<string, string>>;
 
 interface WebsitesPageCopy {
+  readonly heroAlt: string;
   readonly facts: readonly Fact[];
   readonly includedTitle: string;
   readonly includedIntro: string;
@@ -50,6 +51,7 @@ interface WebsitesPageCopy {
 
 export const websitesPageCopy = {
   de: {
+    heroAlt: 'Laptop und Handy auf einem Holztisch, beide zeigen die Website eines Cafés',
     facts: [{ value: 'ab CHF 300', label: 'einmalig, Endpreis' }, { value: '2–4 Wochen', label: 'für eine kompakte Website, sobald Texte und Bilder bereit sind' }],
     includedTitle: 'Das ist bei jeder Website dabei',
     includedIntro: 'Egal welches Paket: Diese vier Dinge sind immer Teil der Arbeit.',
@@ -78,6 +80,7 @@ export const websitesPageCopy = {
     contactTitle: 'Sprechen wir über Ihre Website',
   },
   en: {
+    heroAlt: 'Laptop and phone on a wooden table, both showing the website of a café',
     facts: [{ value: 'from CHF 300', label: 'one-off, final price' }, { value: '2–4 weeks', label: 'for a compact website, once text and images are ready' }],
     includedTitle: 'Included with every website',
     includedIntro: 'Whichever package you choose, these four things are always part of the work.',

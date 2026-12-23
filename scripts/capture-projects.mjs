@@ -86,17 +86,6 @@ async function capture(slug) {
   await write(desktop, {}, `public/images/projects/${slug}-retina.webp`, 88);
   await desktop.context().close();
 
-  if (slug === 'spurwerk') {
-    const scroll = await open(1440, 1000, 1);
-    await scroll.goto(`${base}/`, { waitUntil: 'networkidle' });
-    for (let y = 0; y < await scroll.evaluate(() => document.body.scrollHeight); y += 700) { await scroll.evaluate(top => scrollTo({ top, behavior: 'instant' }), y); await scroll.waitForTimeout(350); }
-    await scroll.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    await settle(scroll);
-    const height = Math.min(4600, await scroll.evaluate(() => document.body.scrollHeight));
-    await write(scroll, { fullPage: true, clip: { x: 0, y: 0, width: 1440, height } }, `public/images/home/${slug}-start.webp`, 86, 1440);
-    await scroll.context().close();
-  }
-
   const record = (kind, size) => {
     const index = manifest.findIndex(item => item.project === slug && item.kind === kind);
     const entry = { project: slug, kind, locale: 'de', src: `/images/projects/evidence/${slug}-${kind}-de.webp`, ...size, sourceUrl: `https://${demo.project}.vercel.app/` };

@@ -26,8 +26,7 @@
     "demos:screenshots": "node scripts/capture-projects.mjs",
     "demos:prepare-vercel": "node scripts/prepare-vercel-demos.mjs",
     "demos:serve-standalone": "node scripts/serve-vercel-demos.mjs",
-    "demos:verify-standalone": "node scripts/verify-standalone-demos.mjs",
-    "products:stills": "node scripts/nfc-images/render.mjs"
+    "demos:verify-standalone": "node scripts/verify-standalone-demos.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

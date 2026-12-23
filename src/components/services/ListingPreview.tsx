@@ -4,12 +4,12 @@ import styles from './live-examples.module.css';
 
 const copy = {
   de: {
-    before: 'Vorher', after: 'Nachher', name: 'Spurwerk Veloatelier', kind: 'Velowerkstatt', photoAlt: 'Theke und Werkstatt mit Velos an der Wand',
+    before: 'Vorher', after: 'Nachher', name: 'Spurwerk Veloatelier', kind: 'Velowerkstatt', photoAlt: 'Person mit Schürze arbeitet an der Werkbank',
     rows: [['Fotos', 'keine', 'vom Laden und vom Team'], ['Samstag', '9 bis 16 Uhr, stimmt nicht mehr', '9 bis 12 Uhr'], ['Telefon', 'fehlt', 'direkt anrufen'], ['Leistungen', 'fehlen', 'Reparatur, Service, Occasionen'], ['Website', 'fehlt', 'verlinkt']],
     caption: 'Vereinfachtes Beispiel mit einem erfundenen Betrieb.',
   },
   en: {
-    before: 'Before', after: 'After', name: 'Spurwerk Veloatelier', kind: 'Bicycle workshop', photoAlt: 'Counter and workshop with bicycles on the wall',
+    before: 'Before', after: 'After', name: 'Spurwerk Veloatelier', kind: 'Bicycle workshop', photoAlt: 'Person in an apron working at the bench',
     rows: [['Photos', 'none', 'of the shop and the team'], ['Saturday', '9 am to 4 pm, out of date', '9 am to noon'], ['Phone', 'missing', 'call directly'], ['Services', 'missing', 'Repairs, service, used bikes'], ['Website', 'missing', 'linked']],
     caption: 'Simplified example with an invented business.',
   },

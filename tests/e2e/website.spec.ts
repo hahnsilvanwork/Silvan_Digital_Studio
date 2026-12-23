@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { waitForHydration } from './support';
 
 // The journeys that matter for a visitor of the site as rebuilt in December 2026.
@@ -10,6 +10,12 @@ const drafts = async (page: Page, scope: string) => {
   expect(mail).toBe(whatsapp);
   return mail ?? '';
 };
+
+/** Number of different tones along one row of a canvas: 1 means it is still empty. */
+const inked = (canvas: Locator, at = .5) => canvas.evaluate((element: HTMLCanvasElement, at) => {
+  const row = element.getContext('2d')!.getImageData(0, Math.round(element.height * at), element.width, 1).data;
+  return new Set(Array.from({ length: element.width }, (_, x) => row.slice(x * 4, x * 4 + 4).join())).size;
+}, at);
 
 for (const [prefix, words] of [
   ['', { set: 'Set mit Logo', review: 'Anfrage prüfen', change: 'Auswahl ändern', group: 'Anfrage weitergeben', copy: 'Anfragetext kopieren', after: 'Nachher', before: 'Vorher', confirm: 'Termin bestätigen', card: 'Diese Karte anfragen' }],
@@ -52,7 +58,7 @@ for (const [prefix, words] of [
   test(`${name}: the card tried in 3D keeps its name in the enquiry`, async ({ page }) => {
     await page.goto(`${prefix}/reviews`);
     await waitForHydration(page);
-    await page.locator('main section').first().locator('input[type=text], input:not([type])').first().fill('Bäckerei Muster');
+    await page.locator('#card-name').fill('Bäckerei Muster');
     await page.getByRole('link', { name: new RegExp(words.card) }).click();
     await expect(page.locator('[name=businessName]')).toHaveValue('Bäckerei Muster');
     await expect(page.locator('#inquiry')).toBeInViewport();
@@ -61,11 +67,23 @@ for (const [prefix, words] of [
   test(`${name}: the live examples answer to a tap`, async ({ page }) => {
     await page.goto(`${prefix}/presence`);
     await waitForHydration(page);
-    const listing = page.locator('[data-still=presence]');
-    await page.getByRole('button', { name: words.before, exact: true }).click();
-    await expect(listing).toHaveAttribute('data-state', 'before');
-    await page.getByRole('button', { name: words.after, exact: true }).click();
-    await expect(listing).toHaveAttribute('data-state', 'after');
+    // Before and after stand side by side, so nobody has to find a switch first.
+    for (const state of [words.before, words.after]) await expect(page.locator('#example').getByRole('heading', { name: state, exact: true })).toBeVisible();
+    const photo = page.locator('#example img');
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+    // The last step of the card story shows what the card can open.
+    await page.goto(`${prefix}/reviews`);
+    await waitForHydration(page);
+    const endings = page.locator('#how-it-works [role=group] button');
+    await endings.first().scrollIntoViewIfNeeded();
+    await expect(endings.first()).toHaveAttribute('aria-pressed', 'true');
+    const canvas = page.locator('#how-it-works canvas');
+    await expect.poll(() => inked(canvas), { timeout: 15_000 }).toBeGreaterThan(20);
+    const first = await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+    await endings.nth(1).click();
+    await expect(endings.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())) === first).toBe(false);
     await page.goto(`${prefix}/automation`);
     await waitForHydration(page);
     const flow = page.locator('[data-still=automation]');
@@ -96,7 +114,9 @@ test('without WebGL and with reduced motion the card page shows pictures instead
   await page.goto('/reviews');
   await expect(page.locator('main img[src*="titel-de"]').first()).toBeVisible();
   await page.locator('#how-it-works').scrollIntoViewIfNeeded();
-  await expect(page.locator('#how-it-works img').first()).toBeVisible();
+  await expect.poll(() => inked(page.locator('#how-it-works canvas')), { timeout: 15_000 }).toBeGreaterThan(20);
+  await page.locator('#card-name').scrollIntoViewIfNeeded();
+  await expect.poll(() => inked(page.locator('#design canvas').last(), .7)).toBeGreaterThan(5);
   expect(errors).toEqual([]);
 });
 

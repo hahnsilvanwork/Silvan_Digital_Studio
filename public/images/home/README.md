@@ -1,9 +1,6 @@
-# Homepage images
+# Bilder der Startseite und der Angebote
 
-All pictures show Silvan's own work and are generated, never drawn by hand:
+- `start-*`, `websites`, `google-*`, `service-*`: berechnete Produktbilder, siehe `scripts/product-images/README.md`. Auf den Bildschirmen sind echte Aufnahmen der Beispielseiten.
+- `teig.webp`, `laden.webp`: Fotos von Unsplash (Unsplash-Lizenz, freie kommerzielle Nutzung).
 
-- `*-start.webp`: full home pages of the example websites, `npm run demos:screenshots`
-- `service-*.webp`: the four services, `node scripts/capture-service-pictures.mjs <address>`
-- `listing-photo.webp`: bicycle from the Spurwerk example, used in the Google listing example
-
-Give a changed picture a new file name, otherwise image caches may keep serving the old one.
+Ein geändertes Bild bekommt einen neuen Dateinamen oder eine neue Version, sonst zeigen Zwischenspeicher das alte.

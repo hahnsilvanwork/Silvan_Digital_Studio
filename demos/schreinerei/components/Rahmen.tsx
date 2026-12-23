@@ -43,7 +43,7 @@ export function Fuss() {
           {WEGE.map(([zu, name]) => <li key={zu}><Link href={zu}>{name}</Link></li>)}
         </ul>
         <ul>
-          <li><a href="https://silvandigital.ch/work/schreinerei">Zurück zu SILVAN Digital Studio</a></li>
+          <li><a href="https://silvandigital.ch/work">Zurück zu SILVAN Digital Studio</a></li>
           <li><a href="https://silvandigital.ch/contact?service=websites">So eine Website anfragen</a></li>
           <li><a href="https://silvandigital.ch/privacy">Datenschutz</a></li>
         </ul>

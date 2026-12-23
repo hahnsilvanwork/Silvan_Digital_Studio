@@ -5,6 +5,7 @@ const demos = [
   ['schreinerei', 'schreinerei'],
   ['cafe-vogel', 'cafe'],
   ['salon-lumiere', 'salon'],
+  ['spurwerk', 'spurwerk'],
 ];
 
 test('bundled concept projects lead to working static demos', async ({ page }) => {

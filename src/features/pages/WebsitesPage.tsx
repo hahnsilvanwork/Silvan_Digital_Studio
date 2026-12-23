@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { localPhone } from '../../components/editorial/icons';
-import { BrowserFrame, HeroCaption, PageHero, heroStyles } from '../../components/editorial/PageHero';
+import { HeroCaption, HeroPhoto, PageHero, heroStyles } from '../../components/editorial/PageHero';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, ProjectCards, RuledList, Section, SectionHead, Steps, TextLink, editorialStyles } from '../../components/editorial/Sections';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { SiteShell } from '../../components/layout/SiteShell';
@@ -34,11 +33,9 @@ export function WebsitesPage({ locale }: { readonly locale: Locale }) {
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
+        photo
         visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${heroProject.slug}`, locale)} aria-labelledby="websites-demo-name websites-demo-action" aria-describedby="websites-demo-label">
-          <span className={heroStyles.screens}>
-            <BrowserFrame src="/images/home/cafe-vogel-start.webp" width={960} height={1900} host={new URL(heroProject.demoUrl).host} alt={heroProject.copy[locale].imageAlt} />
-            <span className={heroStyles.mobilePreview}><Image src="/images/projects/evidence/cafe-vogel-mobile-de.webp" width={780} height={1560} quality={90} sizes="(min-width: 1024px) 150px, 22vw" alt="" /></span>
-          </span>
+          <HeroPhoto src="/images/home/websites.webp" width={1600} height={1200} position="78% 50%" alt={copy.heroAlt} />
           <HeroCaption id="websites-demo" name={heroProject.name} label={content.work.conceptLabel} action={common.exampleAction} />
         </Link>}
       />

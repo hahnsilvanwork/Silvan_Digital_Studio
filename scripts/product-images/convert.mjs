@@ -23,6 +23,7 @@ if (only !== 'story') {
     for (const name of ['vogel', 'lumiere', 'spurwerk', 'holzrain', 'wlan', 'insta']) still(`d_${name}-${l}`, `nfc/beispiel-${name}-${l}`, 1200, 84);
   }
   still('web-de', 'home/service-website', 1200);
+  still('web-de', 'home/websites', 1600);
   still('top-de', 'nfc/tisch', 1800, 80);
   still('dorf-de', 'eigene/dorfkarte-geraete', 1800, 88);
   still('rival-de', 'eigene/rival-geraete', 1800, 88);

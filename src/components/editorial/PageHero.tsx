@@ -85,19 +85,3 @@ export function HeroPhoto({ src, width, height, alt, position, children }: { rea
 }
 
 export const heroStyles = styles;
-
-/**
- * A light browser window showing a real page that scrolls once from top to
- * bottom and back. The scroll distance comes from the capture's proportions,
- * so any full-page screenshot works.
- */
-export function BrowserFrame({ src, width, height, host, alt }: { readonly src: string; readonly width: number; readonly height: number; readonly host: string; readonly alt: string }) {
-  // The window is 16:10, so it shows 0.625 of the page width in height.
-  const end = -(1 - (0.625 * width) / height) * 100;
-  return <span className={`${styles.previewStage} ${styles.browser}`} style={{ '--scroll-end': end.toFixed(1) } as CSSProperties}>
-    <span className={styles.browserBar} aria-hidden="true"><span className={styles.browserDots}><i /><i /><i /></span><span className={styles.browserUrl}>{host}</span></span>
-    <span className={styles.browserView}>
-      <Image className={styles.browserPage} src={src} width={width} height={height} quality={85} preload sizes="(min-width: 1600px) 620px, (min-width: 1024px) 42vw, (min-width: 768px) 560px, 84vw" alt={alt} />
-    </span>
-  </span>;
-}
