@@ -7,6 +7,7 @@
 .table th, .table td { text-align: start; white-space: nowrap; }
 .table tbody th { white-space: normal; }
 .table thead th { padding-block-end: .625rem; color: var(--color-ink-muted); font-size: 1rem; font-weight: 500; }
+.table td[colspan] { grid-column: span 2; white-space: normal; }
 .table td { color: var(--color-ink-muted); }
 .table td:first-of-type { color: var(--color-ink); font-weight: 650; }
 @media (min-width: 48rem) {

@@ -9,6 +9,7 @@ const demos = [
 ];
 
 test('bundled concept projects lead to working static demos', async ({ page }) => {
+  test.slow(); // four sites, every link
   await page.goto('/work');
   for (const [project, demo] of demos) {
     await expect(page.locator(`a[href="/work/${project}"]`)).toBeVisible();
