@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
       { source: `/work/${oldSlug}`, destination: `/work/${slug}`, permanent: true },
       { source: `/en/work/${oldSlug}`, destination: `/en/work/${slug}`, permanent: true },
     ]),
+      { source: "/preise", destination: "/prices", permanent: true },
       { source: "/demos/handwerk/:path*", destination: "https://silvan-demo-spurwerk.vercel.app/", permanent: true },
       { source: "/demos/falkenried/:path*", destination: "/work/schreinerei", permanent: true },
       // The project's own vercel.app address must not compete with the real domain in search engines.
@@ -49,7 +50,7 @@ const nextConfig: NextConfig = {
       // query strings remain disallowed.
       ...["schreinerei", "cafe-vogel", "salon-lumiere", "spurwerk"].map(project => ({
         pathname: `/images/projects/${project}-retina.webp`,
-        search: "?v=20261223b",
+        search: "?v=20261223c",
       })),
     ],
     qualities: [75, 90],

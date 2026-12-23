@@ -43,18 +43,19 @@
 .costDetail { display: grid; gap: 2rem; align-content: start; min-inline-size: 0; }
 .tiers { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-ink); }
 .tiers > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'name price' 'text text';
+  display: flex;
+  flex-wrap: wrap;
   gap: .375rem 1.5rem;
   align-items: baseline;
   padding-block: 1.125rem;
   border-block-end: 1px solid var(--color-line);
 }
-.tierName { grid-area: name; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; letter-spacing: -.015em; }
-.tierBadge { grid-column: 1 / -1; justify-self: start; padding-inline-start: .75rem; border-inline-start: 2px solid #dda055; font-size: 1rem; font-weight: 550; line-height: 1.5; }
-.tierPrice { grid-area: price; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
-.tierText { grid-area: text; max-inline-size: 58ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
+/* Only takes effect when one word is wider than its column, for example with very large text. */
+.section, .band, .cost, .faq, .pageHead { overflow-wrap: break-word; }
+.tierName { flex: 1 1 7rem; min-inline-size: 0; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; letter-spacing: -.015em; }
+.tierBadge { padding-inline-start: .75rem; border-inline-start: 2px solid #dda055; font-size: 1rem; font-weight: 550; line-height: 1.5; }
+.tierPrice { margin-inline-start: auto; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
+.tierText { flex: 0 1 100%; max-inline-size: 58ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
 .running { padding: 1.25rem 1.5rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; }
 .running h3 { font-size: 1.125rem; font-weight: 650; letter-spacing: -.01em; }
 .running p { margin-block-start: .5rem; max-inline-size: 62ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; }
@@ -84,7 +85,7 @@
 .studioCopy > .textLink { justify-self: start; }
 
 /* ---------- FAQ ---------- */
-.faq { display: grid; gap: 2rem; border-block-start: 1px solid var(--color-line); }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; border-block-start: 1px solid var(--color-line); }
 .faqHead { display: grid; gap: 1rem; align-content: start; }
 .faqHead p { max-inline-size: 36ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.55; }
 .faqHead a { color: var(--color-ink); font-weight: 650; white-space: nowrap; text-underline-offset: .2em; }
@@ -115,9 +116,9 @@
 .after { margin-block-start: 2rem; }
 
 /* Extra rows inside a price line. */
-.tierMore { grid-column: 1 / -1; max-inline-size: 60ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
+.tierMore { flex: 0 1 100%; max-inline-size: 60ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
 .tierMore strong { color: var(--color-ink); font-weight: 600; }
-.tierLink { grid-column: 1 / -1; justify-self: start; }
+.tierLink { flex: 0 1 auto; min-inline-size: 0; }
 
 /* ---------- Phone shortcut bar (steps aside once the footer is on screen) ---------- */
 .stickyBar {
@@ -211,5 +212,5 @@
 /* Running text never wider than one column. */
 .note { max-inline-size: min(62ch, 100%); }
 .home p { text-wrap: pretty; }
-.nowrap { white-space: nowrap; }
+.nowrap { display: inline-block; }
 @media (min-width: 48rem) { .note { max-inline-size: min(62ch, calc((100% - var(--home-gap)) / 2)); } }

@@ -48,7 +48,7 @@
 .heroItemLink svg { flex: none; opacity: .55; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
 .heroItemLink:hover strong { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .heroItemLink:hover svg, .heroItemLink:focus-visible svg { opacity: 1; }
-.actions { display: grid; gap: .75rem; }
+.actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .primary, .call {
   display: inline-flex;
   align-items: center;
@@ -60,6 +60,7 @@
   font-size: 1.0625rem;
   font-weight: 550;
   text-decoration: none;
+  hyphens: auto;
 }
 .primary { background: #fff; color: var(--color-ink); }
 .primary:hover { background: #e7edf5; }
@@ -178,7 +179,7 @@
 }
 @media (min-width: 72rem) {
   .heroPhoto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: clamp(2rem, 3vw, 3.5rem); }
-  .heroPhoto .actions { flex-wrap: nowrap; }
+  .heroPhoto .actions { flex-wrap: wrap; }
   .heroPhoto .primary, .heroPhoto .call { padding-inline: 1.125rem; white-space: nowrap; }
   .heroPhoto .intro { justify-content: center; gap: 2.5rem; padding-block-end: clamp(1rem, 2.5vw, 2.5rem); }
   .heroPhoto .title { margin-block-start: 1.25rem; }

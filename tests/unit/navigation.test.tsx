@@ -70,7 +70,7 @@ describe("Navigation", () => {
       "/reviews",
       "/automation",
       "/work",
-      "/#prices",
+      "/prices",
       "/about",
       "/contact",
     ]);
@@ -98,7 +98,7 @@ describe("Navigation", () => {
       "/en/reviews",
       "/en/automation",
       "/en/work",
-      "/en#prices",
+      "/en/prices",
       "/en/about",
       "/en/contact",
     ]);
@@ -283,7 +283,7 @@ describe("MobileMenu", () => {
       "/reviews",
       "/automation",
       "/work",
-      "/#prices",
+      "/prices",
       "/about",
       "/contact",
       "/presence",
@@ -440,7 +440,7 @@ describe("Footer", () => {
       "/en/reviews",
       "/en/automation",
       "/en/work",
-      "/en#prices",
+      "/en/prices",
       "/en/about",
       "/en/contact",
     ]);

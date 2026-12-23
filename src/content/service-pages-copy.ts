@@ -51,7 +51,7 @@ interface WebsitesPageCopy {
 
 export const websitesPageCopy = {
   de: {
-    heroAlt: 'Laptop und Handy auf einem Holztisch, beide zeigen die Website eines Cafés',
+    heroAlt: 'Laptop mit der Website des Cafés Vogel auf einem Holztisch, dahinter Kuchen und ein Eiskaffee',
     facts: [{ value: 'ab CHF 300', label: 'einmalig, Endpreis' }, { value: '2–4 Wochen', label: 'für eine kompakte Website, sobald Texte und Bilder bereit sind' }],
     includedTitle: 'Das ist bei jeder Website dabei',
     includedIntro: 'Egal welches Paket: Diese vier Dinge sind immer Teil der Arbeit.',
@@ -80,7 +80,7 @@ export const websitesPageCopy = {
     contactTitle: 'Sprechen wir über Ihre Website',
   },
   en: {
-    heroAlt: 'Laptop and phone on a wooden table, both showing the website of a café',
+    heroAlt: 'Laptop with the Café Vogel website on a wooden table, with cake and an iced coffee behind it',
     facts: [{ value: 'from CHF 300', label: 'one-off, final price' }, { value: '2–4 weeks', label: 'for a compact website, once text and images are ready' }],
     includedTitle: 'Included with every website',
     includedIntro: 'Whichever package you choose, these four things are always part of the work.',
@@ -129,7 +129,7 @@ interface PresencePageCopy {
 export const presencePageCopy = {
   de: {
     facts: [{ value: 'ab CHF 249', label: 'für meine Arbeit, Endpreis' }, { value: 'Kostenlos', label: 'ist das Profil selbst bei Google' }],
-    heroAlt: 'Handy auf einem Holztisch mit einem vollständigen Google-Eintrag: Foto, Öffnungszeiten, Adresse und Leistungen',
+    heroAlt: 'Hand hält ein Handy mit dem Google-Eintrag eines Cafés: Fotos, Öffnungszeiten, Adresse, Telefon und Website',
     exampleTitle: 'Der gleiche Betrieb, zweimal auf Google',
     exampleIntro: 'Vorher weiss niemand, ob offen ist. Nachher rufen Kunden direkt an.',
     packagesTitle: 'Was ich für Sie mache',
@@ -150,7 +150,7 @@ export const presencePageCopy = {
   },
   en: {
     facts: [{ value: 'from CHF 249', label: 'for my work, final price' }, { value: 'Free', label: 'is the profile itself on Google' }],
-    heroAlt: 'Phone on a wooden table showing a complete Google listing: photo, opening hours, address and services',
+    heroAlt: 'Hand holding a phone with the Google listing of a café: photos, opening hours, address, phone and website',
     exampleTitle: 'The same business on Google, twice',
     exampleIntro: 'First nobody knows whether it is open. Then customers call straight away.',
     packagesTitle: 'What I do for you',
@@ -171,11 +171,11 @@ export const presencePageCopy = {
   },
 } as const satisfies Record<Locale, PresencePageCopy>;
 
-interface AutomationCase { readonly title: string; readonly today: string; readonly automated: string }
+interface AutomationCase { readonly title: string; readonly today: string; readonly automated: string; readonly yours: string }
 interface AutomationPageCopy {
   readonly facts: readonly Fact[];
   readonly casesIntro: string;
-  readonly todayLabel: string;
+  readonly todayLabel: string; readonly yoursLabel: string;
   readonly automatedLabel: string;
   readonly cases: readonly AutomationCase[];
   readonly moreTitle: string;
@@ -197,12 +197,13 @@ export const automationPageCopy = {
     facts: [{ value: 'Kostenlos', label: 'ist das Erstgespräch' }, { value: 'Fixpreis', label: 'in der schriftlichen Offerte' }],
     casesIntro: 'So sieht eine Automation im Alltag aus.',
     todayLabel: 'Heute',
-    automatedLabel: 'Mit Automation',
+    automatedLabel: 'Danach',
+    yoursLabel: 'Sie machen noch',
     cases: [
-      { title: 'Anfragen landen von selbst in Ihrer Liste', today: 'Sie kopieren Name, Telefon und Anliegen von Hand aus jeder E-Mail.', automated: 'Jede Anfrage steht als neue Zeile in Ihrer Liste. Sie sehen sofort, wer noch auf Antwort wartet.' },
-      { title: 'Termin bestätigen mit einem Tippen', today: 'Sie schreiben zurück, tragen den Termin ein und hoffen, dass der Kunde daran denkt.', automated: 'Sie bestätigen einmal. Antwort, Kalendereintrag und Erinnerung gehen von selbst raus. Probieren Sie es aus.' },
-      { title: 'Offene Offerten gehen nicht vergessen', today: 'Sie merken erst Wochen später, dass sich ein Kunde auf Ihre Offerte nie gemeldet hat.', automated: 'Ist eine Offerte seit einer Woche offen, erhalten Sie eine Erinnerung mit Name und Telefonnummer.' },
-      { title: 'Rechnungsangaben nur einmal tippen', today: 'Sie übertragen Adresse und Positionen aus der Offerte von Hand in die Rechnung.', automated: 'Aus der angenommenen Offerte entsteht der Entwurf der Rechnung. Sie prüfen ihn und senden ihn ab.' },
+      { title: 'Anfragen landen von selbst in Ihrer Liste', today: 'Sie kopieren Name, Telefon und Anliegen von Hand aus jeder E-Mail.', automated: 'Jede Anfrage steht als neue Zeile in Ihrer Liste. Sie sehen sofort, wer noch auf Antwort wartet.', yours: 'Zurückrufen oder antworten.' },
+      { title: 'Termin bestätigen mit einem Tippen', today: 'Sie schreiben zurück, tragen den Termin ein und hoffen, dass der Kunde daran denkt.', automated: 'Antwort, Kalendereintrag und Erinnerung entstehen von selbst.', yours: 'Einmal auf «Termin bestätigen» tippen. Probieren Sie es aus.' },
+      { title: 'Offene Offerten gehen nicht vergessen', today: 'Sie merken erst Wochen später, dass sich ein Kunde auf Ihre Offerte nie gemeldet hat.', automated: 'Ist eine Offerte seit einer Woche offen, erhalten Sie Bescheid. Die Nachfrage liegt schon als Entwurf bereit.', yours: 'Kurz lesen und senden, oder gleich anrufen.' },
+      { title: 'Rechnungsangaben nur einmal tippen', today: 'Sie übertragen Adresse und Positionen aus der Offerte von Hand in die Rechnung.', automated: 'Aus der angenommenen Offerte entsteht die Rechnung mit QR-Zahlteil als Entwurf.', yours: 'Prüfen und absenden.' },
     ],
     moreTitle: 'Was sich sonst noch abnehmen lässt',
     more: [
@@ -232,12 +233,13 @@ export const automationPageCopy = {
     facts: [{ value: 'Free', label: 'first consultation' }, { value: 'Fixed price', label: 'in a written quote' }],
     casesIntro: 'This is what an automation looks like day to day.',
     todayLabel: 'Today',
-    automatedLabel: 'With an automation',
+    automatedLabel: 'Afterwards',
+    yoursLabel: 'What you still do',
     cases: [
-      { title: 'Enquiries go into your list on their own', today: 'You copy the name, phone number and request from every enquiry into a list by hand.', automated: 'Every new enquiry from your form appears as a new row in your list. You see at a glance who is still waiting for a reply.' },
-      { title: 'Confirm a booking with one tap', today: 'You write back, add the booking to your calendar and hope the customer remembers it.', automated: 'You confirm once. Reply, calendar entry and reminder go out on their own. Try it.' },
-      { title: 'Open quotes are not forgotten', today: 'You notice weeks later that a customer never replied to your quote.', automated: 'When a quote has been open for a week, you get a reminder with the name and phone number.' },
-      { title: 'Invoice details typed only once', today: 'You copy the address and items from the quote into the invoice by hand.', automated: 'The accepted quote turns into a draft invoice. You check it and send it.' },
+      { title: 'Enquiries go into your list on their own', today: 'You copy the name, phone number and request from every enquiry into a list by hand.', automated: 'Every new enquiry from your form appears as a new row in your list. You see at a glance who is still waiting for a reply.', yours: 'Call back or reply.' },
+      { title: 'Confirm a booking with one tap', today: 'You write back, add the booking to your calendar and hope the customer remembers it.', automated: 'Reply, calendar entry and reminder are created on their own.', yours: 'Tap “Confirm appointment” once. Try it.' },
+      { title: 'Open quotes are not forgotten', today: 'You notice weeks later that a customer never replied to your quote.', automated: 'When a quote has been open for a week, you are told. The follow-up is already waiting as a draft.', yours: 'Read it and send it, or simply call.' },
+      { title: 'Invoice details typed only once', today: 'You copy the address and items from the quote into the invoice by hand.', automated: 'The accepted quote becomes a draft invoice with a Swiss QR payment slip.', yours: 'Check it and send it.' },
     ],
     moreTitle: 'What else can be taken off your hands',
     more: [

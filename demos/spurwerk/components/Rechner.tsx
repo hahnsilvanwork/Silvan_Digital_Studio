@@ -29,7 +29,7 @@ export function Rechner() {
           <p className="summe-zahl"><span className="nur-vorlesen">Zusammen </span>CHF {preis}</p>
           <p>{fertig || "Tippe an, was nicht mehr geht."}</p>
         </div>
-        <Link prefetch={false} className="knopf dunkel" href={wahl.length ? `/anmelden/?arbeiten=${ARBEITEN.filter((a) => wahl.includes(a.id)).map((a) => a.id).join(",")}` : "/anmelden/"}>{wahl.length ? "Damit anmelden" : "Ohne Liste anmelden"}</Link>
+        <Link prefetch={false} className="knopf" href={wahl.length ? `/anmelden/?arbeiten=${ARBEITEN.filter((a) => wahl.includes(a.id)).map((a) => a.id).join(",")}` : "/anmelden/"}>{wahl.length ? "Damit anmelden" : "Ohne Liste anmelden"}</Link>
       </div>
     </div>
   );

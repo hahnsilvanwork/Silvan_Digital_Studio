@@ -6,13 +6,14 @@
 .table tbody th { grid-column: 1 / -1; margin-block-end: .25rem; font-size: 1.1875rem; font-weight: 650; letter-spacing: -.015em; }
 .table th, .table td { text-align: start; white-space: nowrap; }
 .table tbody th { white-space: normal; }
-.table thead th { padding-block-end: .625rem; color: var(--color-ink-muted); font-size: 1rem; font-weight: 500; }
+.table thead th { white-space: normal; padding-block-end: .625rem; color: var(--color-ink-muted); font-size: 1rem; font-weight: 500; }
 .table td[colspan] { grid-column: span 2; white-space: normal; }
 .table td { color: var(--color-ink-muted); }
 .table td:first-of-type { color: var(--color-ink); font-weight: 650; }
 @media (min-width: 48rem) {
   .table thead tr, .table tbody tr { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); align-items: baseline; }
-  .table thead th:first-child { position: static; inline-size: auto; block-size: auto; clip-path: none; }
+  .table thead th { padding-inline-start: .5rem; }
+  .table thead th:first-child { padding-inline-start: 0; position: static; inline-size: auto; block-size: auto; clip-path: none; }
   .table tbody th { grid-column: auto; margin: 0; padding-inline-end: 1rem; }
   .table :is(td, thead th:not(:first-child)) { text-align: end; }
 }

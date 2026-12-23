@@ -12,7 +12,7 @@ import { getSiteOrigin } from "../../src/lib/site-url";
  * `/hello` is not counted: it is the destination of a handed-over NFC card and
  * carries robots noindex, so it is deliberately kept out of the sitemap.
  */
-const ROUTE_COUNT = 10;
+const ROUTE_COUNT = 11;
 
 function clearOrigin() {
   vi.stubEnv("VERCEL_ENV", "");

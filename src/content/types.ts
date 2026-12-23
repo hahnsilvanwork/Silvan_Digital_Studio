@@ -6,6 +6,7 @@ export type PageKey =
   | "reviews"
   | "presence"
   | "automation"
+  | "prices"
   | "work"
   | "about"
   | "contact"
@@ -19,6 +20,7 @@ export type RouteKey =
   | "/reviews"
   | "/presence"
   | "/automation"
+  | "/prices"
   | "/work"
   | "/about"
   | "/contact"
@@ -48,7 +50,7 @@ export type DeepReadonly<T> = T extends Primitive
 
 export interface NavigationItem {
   readonly label: string;
-  readonly href: RouteKey | "/#prices";
+  readonly href: RouteKey;
 }
 
 export interface Navigation {

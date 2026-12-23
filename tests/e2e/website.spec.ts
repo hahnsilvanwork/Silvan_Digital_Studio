@@ -69,7 +69,7 @@ for (const [prefix, words] of [
     await waitForHydration(page);
     // Before and after stand side by side, so nobody has to find a switch first.
     for (const state of [words.before, words.after]) await expect(page.locator('#example').getByRole('heading', { name: state, exact: true })).toBeVisible();
-    const photo = page.locator('#example img');
+    const photo = page.locator('#example img[sizes]');
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
     // The last step of the card story shows what the card can open.
@@ -116,7 +116,7 @@ test('without WebGL and with reduced motion the card page shows pictures instead
   await page.locator('#how-it-works').scrollIntoViewIfNeeded();
   await expect.poll(() => inked(page.locator('#how-it-works canvas')), { timeout: 15_000 }).toBeGreaterThan(20);
   await page.locator('#card-name').scrollIntoViewIfNeeded();
-  await expect.poll(() => inked(page.locator('#design canvas').last(), .7)).toBeGreaterThan(5);
+  await expect.poll(() => inked(page.locator('#design canvas').last(), .6)).toBeGreaterThan(5);
   expect(errors).toEqual([]);
 });
 

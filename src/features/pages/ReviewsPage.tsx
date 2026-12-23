@@ -40,7 +40,7 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
-        visual={<HeroPhoto src={`/images/nfc/titel-${locale}.webp`} width={2000} height={1700} alt={locale === 'de' ? 'NFC-Karten für Café, Velowerkstatt, Salon und WLAN und ein schwarzer Aufsteller auf einem Holztisch' : 'NFC cards for a café, a bicycle workshop, a salon and Wi-Fi with a black counter stand on a wooden table'} />}
+        visual={<HeroPhoto src={`/images/nfc/titel-${locale}.webp`} width={2200} height={1760} alt={locale === 'de' ? 'Runde NFC-Karte eines Cafés auf einem Holztisch, daneben ein Handy mit dem geöffneten Bewertungsformular von Google' : 'Round NFC card of a café on a wooden table, next to a phone showing the Google review form'} />}
       />
       <CardStory locale={locale} />
       <Section id="design" labelledBy="reviews-design-title">

@@ -96,34 +96,16 @@ for (const [engine, type] of Object.entries(
             await page.screenshot({ path: `${out}/hero-${width}.png` });
         }
       });
-  await check(`${engine} mobile navigation and desktop reset`, async () => {
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.goto(base);
-    const t = page.locator(".menu-toggle");
-    await t.click();
-    await expect(t).toHaveAttribute("aria-expanded", "true");
-    await page.keyboard.press("Escape");
-    await expect(t).toBeFocused();
-    await expect(t).toHaveAttribute("aria-expanded", "false");
-    await t.click();
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(t).toHaveAttribute("aria-expanded", "false");
-    await page.setViewportSize({ width: 390, height: 900 });
-    await expect(page.locator(".main-navigation")).toBeHidden();
-    await t.click();
-    await page
-      .getByRole("navigation", { name: "Hauptnavigation" })
-      .getByRole("link", { name: "Speisekarte", exact: true })
-      .click();
+  await check(`${engine} navigation is always visible`, async () => {
+    const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(base);
+      for (const link of await nav.getByRole("link").all()) await expect(link).toBeVisible();
+    }
+    await nav.getByRole("link", { name: "Speisekarte", exact: true }).click();
     await expect(page).toHaveURL(/speisekarte/);
-    await expect(t).toHaveAttribute("aria-expanded", "false");
-    await t.click();
-    await expect(
-      page
-        .getByRole("navigation", { name: "Hauptnavigation" })
-        .getByRole("link", { name: "Speisekarte", exact: true }),
-    ).toHaveAttribute("aria-current", "page");
-    await t.click();
+    await expect(nav.getByRole("link", { name: "Speisekarte", exact: true })).toHaveAttribute("aria-current", "page");
   });
   await check(`${engine} door sign and bird follow the clock`, async () => {
     for (const [iso, text, asleep] of [
@@ -135,8 +117,9 @@ for (const [engine, type] of Object.entries(
       const p = await c.newPage();
       await p.clock.setFixedTime(new Date(iso));
       await p.goto(base);
-      await expect(p.locator(".door")).toContainText(text);
-      await expect(p.locator(".perch .bird-asleep")).toHaveCount(asleep);
+      await expect(p.locator(".site-header")).toContainText(asleep ? "Jetzt geschlossen" : text);
+      if (asleep) await expect(p.locator(".door")).toContainText(text);
+      await expect(p.locator(".site-header .bird-asleep")).toHaveCount(asleep);
       await c.close();
     }
   });
@@ -259,14 +242,6 @@ for (const [engine, type] of Object.entries(
         ),
         false,
         route,
-      );
-      await page.locator(".menu-toggle").click();
-      assert.equal(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth > innerWidth + 1,
-        ),
-        false,
-        route + " menu",
       );
     }
   });

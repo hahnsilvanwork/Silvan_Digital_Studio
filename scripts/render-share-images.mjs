@@ -9,7 +9,7 @@ const out = 'public/images/teilen/';
 await mkdir(out, { recursive: true });
 const pages = {
   start: ['/', 'start-$'], websites: ['/websites', 'service-website'], presence: ['/presence', 'service-presence-$'],
-  reviews: ['/reviews', 'service-reviews-$'], automation: ['/automation', 'service-automation-$'], work: ['/work', 'service-website'],
+  reviews: ['/reviews', 'service-reviews-$'], automation: ['/automation', 'service-automation-$'], work: ['/work', 'service-website'], prices: ['/prices', 'service-website'],
   about: ['/about', 'portrait'], contact: ['/contact', 'portrait'],
   furttal: ['/webdesign-furttal', 'start-$', 'de'], ratgeber: ['/ratgeber/google-bewertungslink-erstellen', 'service-reviews-$', 'de'],
 };

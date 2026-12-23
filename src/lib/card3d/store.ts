@@ -4,7 +4,7 @@ import type { CardColour, CardPurpose, CardShape } from './card-art';
 /** The visitor's card. Shared by the preview, the story and the enquiry; it never leaves the browser. */
 export interface CardChoice { readonly name: string; readonly colour: CardColour; readonly shape: CardShape; readonly purpose: CardPurpose; readonly logo?: ImageBitmap; readonly logoName?: string }
 
-const initial: CardChoice = { name: '', colour: 'black', shape: 'round', purpose: 'review' };
+const initial: CardChoice = { name: '', colour: 'white', shape: 'round', purpose: 'review' };
 let choice = initial;
 const listeners = new Set<() => void>();
 const subscribe = (notify: () => void) => { listeners.add(notify); return () => { listeners.delete(notify); }; };

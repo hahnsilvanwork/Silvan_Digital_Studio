@@ -43,7 +43,7 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       byline={{ href: localizePath('/about', locale), name: copy.byline, role: copy.bylineRole }}
       photo
       visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${featuredProject.slug}`, locale)} aria-labelledby="home-demo-name home-demo-action" aria-describedby="home-demo-label">
-        <HeroPhoto src={`/images/home/start-${locale}.webp`} width={2000} height={1700} position="46% 50%" alt={copy.heroAlt} />
+        <HeroPhoto src={`/images/home/start-${locale}.webp`} width={2400} height={1920} alt={copy.heroAlt} />
         <HeroCaption id="home-demo" name={featuredProject.name} label={copy.demoLabel} action={copy.exampleCta} />
       </Link>}
     />

@@ -55,13 +55,17 @@ button, summary { touch-action: manipulation; }
 .menue-knopf { min-height: 44px; padding: 0 4px; font-weight: 500; }
 .kopf nav { display: none; width: 100%; border-top: 1px solid var(--linie); margin-top: 8px; }
 .kopf nav.auf { display: grid; }
-.kopf nav a { padding: 14px 0; font-size: 1.25rem; text-decoration: none; border-bottom: 1px solid var(--linie); }
+.kopf nav a { padding: 12px 0; font-size: 1.1875rem; line-height: 1.35; text-decoration: none; border-bottom: 1px solid var(--linie); }
+.kopf nav strong { display: block; font-weight: 600; } .kopf nav span { font-size: 1rem; color: var(--grau, #566065); }
 @media (min-width: 860px) {
-  .kopf { padding-block: 18px; }
+  .kopf { align-items: stretch; flex-wrap: nowrap; gap: 24px; padding-block: 0; }
+  .marke { display: grid; align-content: center; gap: 0; line-height: 1.25; }
   .menue-knopf { display: none; }
-  .kopf nav, .kopf nav.auf { display: flex; gap: 36px; width: auto; border: 0; margin: 0; }
-  .kopf nav a { border: 0; font-size: 1.0625rem; padding: 10px 0; }
-  .kopf nav a:hover, .kopf nav a[aria-current] { text-decoration: underline; text-underline-offset: .5em; }
+  .kopf nav, .kopf nav.auf { display: grid; grid-template-columns: repeat(4, auto); width: auto; border: 0; margin: 0; }
+  .kopf nav a { position: relative; display: grid; align-content: center; min-height: 92px; padding: 0 clamp(14px, 2vw, 30px); border: 0; border-left: 1px solid var(--linie); font-size: 1.0625rem; }
+  .kopf nav a:last-child { border-right: 1px solid var(--linie); }
+  .kopf nav a:hover strong { text-decoration: underline; text-underline-offset: .3em; }
+  .kopf nav a[aria-current]::after { content: ""; position: absolute; inset: auto -1px 0; height: 4px; background: var(--graphit); }
 }
 
 /* Hero: ein Raum, drei Stücke zum Antippen */

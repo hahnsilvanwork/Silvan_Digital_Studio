@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { featuredMenu, formatPrice } from "./data/menu";
-import Counter from "./components/Counter";
 import Door from "./components/Door";
 import Foto from "./components/Foto";
 import Hours from "./components/Hours";
-import MenuItem from "./components/MenuItem";
 
 const favourites = [
   { photo: "gipfeli", name: "Zwei Gipfeli und ein Kaffee", text: "Der beste Grund, etwas früher aufzustehen.", alt: "Zwei goldbraune Gipfeli auf Tellern, daneben eine Tasse Kaffee" },
@@ -16,18 +14,15 @@ export default function Home() {
   return (
     <>
       <section className="opening" aria-labelledby="start-titel">
+        <figure className="opening-photo"><Foto name="theke" eager sizes="(min-width: 900px) 60vw, 100vw" alt="Heller Verkaufsraum mit weiss-grün gekachelter Theke, Kaffeemaschine und Holzregalen" /></figure>
         <div className="opening-text">
           <h1 id="start-titel">Frisch gebacken, mitten in&nbsp;Zürich</h1>
-          <p>Café und Konditorei an der Beispielgasse. Gipfeli ab sieben, Torten, solange es hat.</p>
           <Door />
-          <div className="actions">
-            <Link prefetch={false} href="/speisekarte" className="cafe-button">Speisekarte ansehen</Link>
-            <Link prefetch={false} href="/kontakt" className="cafe-link">Tisch anfragen</Link>
-          </div>
+          <h2>Heute in der Vitrine</h2>
+          <ul className="card">{featuredMenu.map((item) => <li key={item.name}><span>{item.name}</span><span>{formatPrice(item.price)}</span></li>)}</ul>
+          <Link prefetch={false} href="/speisekarte" className="cafe-button">Ganze Speisekarte</Link>
         </div>
-        <figure className="opening-photo"><Foto name="theke" eager sizes="(min-width: 900px) 62vw, 100vw" alt="Heller Verkaufsraum mit weiss-grün gekachelter Theke, Kaffeemaschine und Holzregalen" /></figure>
       </section>
-      <Counter />
       <section className="wrap favourites" aria-labelledby="lieblinge">
         <h2 id="lieblinge">Dafür kommen unsere Gäste</h2>
         <div className="favourite-list">
@@ -37,16 +32,6 @@ export default function Home() {
               <figcaption><strong>{item.name}</strong>{item.text}</figcaption>
             </figure>
           ))}
-        </div>
-      </section>
-      <section className="today" aria-labelledby="theke-titel">
-        <div className="wrap today-grid">
-          <div>
-            <h2 id="theke-titel">Heute in der Vitrine</h2>
-            <div className="menu-list">{featuredMenu.map((item) => <MenuItem key={item.name} item={item} />)}</div>
-            <Link prefetch={false} href="/speisekarte" className="cafe-link">Ganze Speisekarte</Link>
-          </div>
-          <figure className="photo"><Foto name="brot" alt="Blech mit frisch gebackenen Broten und Gebäck auf der Theke einer Bäckerei" sizes="(min-width: 900px) 50vw, 100vw" /></figure>
         </div>
       </section>
       <section className="wrap order" aria-labelledby="torte-titel">

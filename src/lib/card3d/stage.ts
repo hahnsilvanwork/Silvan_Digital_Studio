@@ -77,7 +77,7 @@ export class CardStage {
     this.scene.environment = pmrem.fromScene(studio(), 0.035).texture;
     pmrem.dispose();
     this.scene.add(new AmbientLight('#ffffff', 1.1));
-    const key = new DirectionalLight('#fff4e4', 1.7);
+    const key = new DirectionalLight('#fffdfa', 1.7);
     key.position.set(-6, 9, 12);
     this.scene.add(key);
 

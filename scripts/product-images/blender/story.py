@@ -23,7 +23,7 @@ for i in range(st+1):
 tube(pts,.052,.6); tube([pts[-1],(0,-1.55,0)],.052,.6); tube([(pts[0][0]+.28,pts[0][1],.09),(.28,-1.55,.09)],.05,.6)
 c=plate('chip','sq',.8,.8,.12,.06,mat('ch','#15171c',.25,coat=.4),mat('ch2','#15171c',.3),.02,parent=L['inlay']); c.location=(.1,-1.3,.05)
 pd=plate('pad','sq',1.15,1.05,.04,.08,cop,cop,0,parent=L['inlay']); pd.location=(.1,-1.3,.032)
-plate('p','round',8,8,.1,1,mat('print',image=ART+f'logo-black-{l}.png',rough=.4,coat=.35),mat('pe','#141519',.3,coat=.4),.03,parent=L['print'])
+plate('p','round',8,8,.1,1,mat('print',image=ART+f'vogelg-{l}.png',rough=.4,coat=.35),mat('pe','#f0f0ee',.3,coat=.4),.03,parent=L['print'])
 gl=mat('cover','#bcd6f3',.05,coat=1); next(n for n in gl.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Alpha'].default_value=.3; cov=plate('c','round',8,8,.05,1,gl,gl,.015,parent=L['cover'])
 ph=phone(ART+f'sl-{l}-0.png'); scr=bpy.data.objects[ph['screen']].data.materials[0].node_tree; tex=next(n for n in scr.nodes if n.type=='TEX_IMAGE')
 imgs=[bpy.data.images.load(ART+f'sl-{l}-{i}.png') for i in range(25)]
@@ -32,7 +32,7 @@ cam=camera((0,-46,34),(0,0,0),70)
 K=[dict(x=0,y=0,rz=10,o=0, px=26,py=-16,pz=12,prx=20,pry=0,prz=52, s=0, d=27,tx=0,ty=0,tz=.1),
    dict(x=-1.6,y=0,rz=-6,o=1, px=26,py=-16,pz=12,prx=20,pry=0,prz=52, s=0, d=39,tx=.2,ty=0,tz=5.6),
    dict(x=-3.2,y=2.6,rz=8,o=0, px=3.9,py=-2.9,pz=3.1,prx=9,pry=-4,prz=36, s=0, d=42,tx=1.7,ty=-1.1,tz=1.4),
-   dict(x=-5.6,y=1.4,rz=4,o=0, px=2.0,py=-.5,pz=8.4,prx=52,pry=0,prz=-10, s=24, d=41,tx=-1.0,ty=0,tz=6.6)]
+   dict(x=-5.6,y=1.4,rz=4,o=0, px=2.0,py=-.5,pz=8.4,prx=52,pry=0,prz=-10, s=24, d=46,tx=-1.0,ty=0,tz=6.9)]
 sm=lambda t:t*t*t*(t*(t*6-15)+10)
 dirv=Vector((0,-46,34)).normalized(); lab={}; clear=99
 lab_o={}
@@ -70,5 +70,7 @@ print('kleinster Abstand Handy-Karte',round(clear,2),'cm'); json.dump(lab,open(o
 if rng is None: rng=[f for f,o in lab_o.items() if .003<o<.43]; print('weich',rng)
 for f in rng: pose(f); render(f'{out}/f{f:03d}.png')
 if frames=='all':
+    pt=next(n for n in bpy.data.materials['print'].node_tree.nodes if n.type=='TEX_IMAGE')
     for n in ('menu','book'):
+        pt.image=bpy.data.images.load(ART+('vogel' if n=='menu' else 'lumiere')+f'-{l}.png')
         pose(3*N); tex.image=bpy.data.images.load(ART+f's-{n}-{l}.png'); render(f'{out}/e-{n}.png')

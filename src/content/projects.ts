@@ -17,8 +17,8 @@ export const projects: readonly Project[] = [
     "name": "Schreinerei Holzrain",
     "year": "2026",
     "image": {
-      "de": "/images/projects/schreinerei-retina.webp?v=20261223b",
-      "en": "/images/projects/schreinerei-retina.webp?v=20261223b"
+      "de": "/images/projects/schreinerei-retina.webp?v=20261223c",
+      "en": "/images/projects/schreinerei-retina.webp?v=20261223c"
     },
     "demoUrl": "https://silvan-demo-schreinerei.vercel.app",
     "status": "demo-concept",
@@ -50,8 +50,8 @@ export const projects: readonly Project[] = [
     "name": "Café & Konditorei Vogel",
     "year": "2026",
     "image": {
-      "de": "/images/projects/cafe-vogel-retina.webp?v=20261223b",
-      "en": "/images/projects/cafe-vogel-retina.webp?v=20261223b"
+      "de": "/images/projects/cafe-vogel-retina.webp?v=20261223c",
+      "en": "/images/projects/cafe-vogel-retina.webp?v=20261223c"
     },
     "demoUrl": "https://silvan-demo-cafe-vogel.vercel.app",
     "status": "demo-concept",
@@ -83,8 +83,8 @@ export const projects: readonly Project[] = [
     "name": "Salon Lumière",
     "year": "2026",
     "image": {
-      "de": "/images/projects/salon-lumiere-retina.webp?v=20261223b",
-      "en": "/images/projects/salon-lumiere-retina.webp?v=20261223b"
+      "de": "/images/projects/salon-lumiere-retina.webp?v=20261223c",
+      "en": "/images/projects/salon-lumiere-retina.webp?v=20261223c"
     },
     "demoUrl": "https://silvan-demo-salon-lumiere.vercel.app",
     "status": "demo-concept",
@@ -116,8 +116,8 @@ export const projects: readonly Project[] = [
     "name": "Spurwerk Veloatelier",
     "year": "2026",
     "image": {
-      "de": "/images/projects/spurwerk-retina.webp?v=20261223b",
-      "en": "/images/projects/spurwerk-retina.webp?v=20261223b"
+      "de": "/images/projects/spurwerk-retina.webp?v=20261223c",
+      "en": "/images/projects/spurwerk-retina.webp?v=20261223c"
     },
     "demoUrl": "https://silvan-demo-spurwerk.vercel.app/",
     "status": "demo-concept",

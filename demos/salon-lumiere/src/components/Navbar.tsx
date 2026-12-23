@@ -55,17 +55,17 @@ export default function Navbar() {
   return (
     <header className="header" ref={header}>
       <div className="shell header-inner">
-        <Link prefetch={false} href="/" className="brand" ref={brand} aria-label="Salon Lumière: Startseite" onClick={() => setOpen(false)}><Brand /></Link>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
           {links.slice(1).map(({ href, label }) => <Link prefetch={false} key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>)}
-          <Link prefetch={false} href="/kontakt" className="button" aria-current={pathname === "/kontakt" ? "page" : undefined}>Termin anfragen</Link>
         </nav>
         <button ref={trigger} type="button" className="menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menü schliessen" : "Menü öffnen"}>
-          <span>{open ? "Schliessen" : "Menü"}</span>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             {open ? <path d="m4 4 14 14M4 18 18 4" /> : <path d="M2 7h18M2 15h18" />}
           </svg>
+          <span>{open ? "Zu" : "Menü"}</span>
         </button>
+        <Link prefetch={false} href="/" className="brand" ref={brand} aria-label="Salon Lumière: Startseite" onClick={() => setOpen(false)}><Brand /></Link>
+        <Link prefetch={false} href="/kontakt" className="header-book" aria-label="Termin anfragen" aria-current={pathname === "/kontakt" ? "page" : undefined}>Termin<span> anfragen</span></Link>
       </div>
       <nav id="mobile-menu" className="mobile-nav" aria-label="Mobile Navigation" hidden={!open}>
         <div className="shell">

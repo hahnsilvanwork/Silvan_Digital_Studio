@@ -13,6 +13,7 @@ const ROUTES: readonly InternalPath[] = [
   "/reviews",
   "/presence",
   "/automation",
+  "/prices",
   "/work",
   "/about",
   "/contact",
@@ -30,7 +31,7 @@ const ROUTES: readonly InternalPath[] = [
  */
 const CONTENT_REVISIONS: Readonly<Record<string, string>> = {
   '/': '2026-12-23', '/websites': '2026-12-23', '/reviews': '2026-12-23',
-  '/presence': '2026-12-23', '/automation': '2026-12-23', '/work': '2026-12-23',
+  '/presence': '2026-12-23', '/automation': '2026-12-23', '/prices': '2026-12-23', '/work': '2026-12-23',
   '/about': '2026-12-23', '/contact': '2026-12-23', '/privacy': '2026-12-23',
   '/imprint': '2026-10-02',
 };
@@ -42,6 +43,7 @@ const PRIORITY: Partial<Record<string, number>> = {
   "/reviews": 0.9,
   "/presence": 0.8,
   "/automation": 0.8,
+  "/prices": 0.8,
   "/work": 0.7,
   "/about": 0.6,
   "/contact": 0.6,

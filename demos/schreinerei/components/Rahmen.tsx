@@ -3,7 +3,7 @@ import Link from "@/components/Weg";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const WEGE = [["/leistungen/", "Leistungen"], ["/holz/", "Holz"], ["/planer/", "Möbelplaner"], ["/#anfrage", "Kontakt"]] as const;
+const WEGE = [["/leistungen/", "Leistungen", "Küchen, Schränke, Tische"], ["/holz/", "Holz", "Vier Arten im Vergleich"], ["/planer/", "Möbelplaner", "Regal selbst zeichnen"], ["/#anfrage", "Kontakt", "044 000 00 00"]] as const;
 
 export function Kopf() {
   const [auf, setAuf] = useState(false);
@@ -24,7 +24,7 @@ export function Kopf() {
         <Link href="/" className="marke" onClick={() => setAuf(false)}>Holzrain <span>Schreinerei</span></Link>
         <button id="menue-knopf" type="button" className="menue-knopf" aria-expanded={auf} aria-controls="menue" onClick={() => setAuf(!auf)}>{auf ? "Schliessen" : "Menü"}</button>
         <nav id="menue" aria-label="Hauptmenü" className={auf ? "auf" : ""}>
-          {WEGE.map(([zu, name]) => <Link key={zu} href={zu} aria-current={hier.replace(/\/?$/, "/") === zu ? "page" : undefined} onClick={() => setAuf(false)}>{name}</Link>)}
+          {WEGE.map(([zu, name, dazu]) => <Link key={zu} href={zu} aria-current={hier.replace(/\/?$/, "/") === zu ? "page" : undefined} onClick={() => setAuf(false)}><strong>{name}</strong><span>{dazu}</span></Link>)}
         </nav>
       </header>
     </>

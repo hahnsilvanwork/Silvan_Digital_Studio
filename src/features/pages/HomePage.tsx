@@ -48,7 +48,7 @@ export function HomePage({ locale }: { readonly locale: Locale }) {
         intro={copy.costIntro}
         vat={copy.costVat}
         rows={content.websites.priceTiers.map(tier => ({ id: tier.id, name: tier.name, price: tier.price }))}
-        link={{ href: localizePath('/websites', locale), label: copy.costCta }}
+        link={{ href: localizePath('/prices', locale), label: copy.costCta }}
         after={<div id="process" aria-label={copy.processTitle}><Steps steps={copy.steps} /></div>}
       />
 

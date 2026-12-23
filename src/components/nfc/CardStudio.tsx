@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type PointerEvent } from 'react';
 import { cardCopy } from '../../content/card-copy';
 import type { Locale } from '../../content/types';
-import { cardColours, cardPurposes, cardShapes, drawCard, NAME_LIMIT, palette, type CardDesign } from '../../lib/card3d/card-art';
+import { cardColours, cardPurposes, cardShapes, drawCard, NAME_LIMIT, palette, purposeColour, type CardDesign } from '../../lib/card3d/card-art';
 import { CARD_DESIGN_EVENT, setCardChoice, useCardChoice, type CardDesignRequest } from '../../lib/card3d/store';
 import { Arrow } from '../editorial/icons';
 import styles from './card.module.css';
@@ -38,6 +38,8 @@ export function CardStudio({ locale }: { readonly locale: Locale }) {
   const file = useRef<HTMLInputElement>(null);
   const drag = useRef<{ x: number; tilt: number } | null>(null);
   const [start, setStart] = useState(false);
+  // Every purpose shows its own colour until the visitor chooses one.
+  const [ownPick, setOwnPick] = useState(false);
   const [logoError, setLogoError] = useState(false);
   // Black and white are existing designs; any other colour is an individual design.
   const ownColour = choice.colour !== 'black' && choice.colour !== 'white';
@@ -88,7 +90,7 @@ export function CardStudio({ locale }: { readonly locale: Locale }) {
   return <div className={styles.studio} role="group" aria-label={copy.studioLabel}>
     <div className={styles.stage} data-status={status} onPointerMove={move} onPointerLeave={release} onPointerCancel={release} onPointerUp={release}
       onPointerDown={event => { if (event.pointerType !== 'mouse') { drag.current = { x: event.clientX, tilt: 0 }; event.currentTarget.setPointerCapture(event.pointerId); } }}>
-      <Image className={styles.table} src="/images/nfc/tisch.webp" width={1800} height={1500} quality={80} sizes="(min-width: 64rem) 55vw, 100vw" alt="" />
+      <Image className={styles.table} src="/images/nfc/tisch.webp" width={1800} height={1350} quality={80} sizes="(min-width: 64rem) 55vw, 100vw" alt="" />
       <span className={styles.cardShadow} data-shape={choice.shape} aria-hidden="true" />
       <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
       {status !== 'live' ? <canvas ref={flat} className={styles.flat} data-shape={choice.shape} aria-hidden="true" /> : null}
@@ -97,7 +99,7 @@ export function CardStudio({ locale }: { readonly locale: Locale }) {
       <fieldset className={styles.purposes}>
         <legend>{copy.purpose}</legend>
         {cardPurposes.map(purpose => <label key={purpose}>
-          <input type="radio" name="card-purpose" value={purpose} checked={choice.purpose === purpose} onChange={() => setCardChoice({ purpose })} />
+          <input type="radio" name="card-purpose" value={purpose} checked={choice.purpose === purpose} onChange={() => setCardChoice(ownPick ? { purpose } : { purpose, colour: purposeColour[purpose] })} />
           <span>{copy.purposes[purpose]}</span>
         </label>)}
       </fieldset>
@@ -116,9 +118,10 @@ export function CardStudio({ locale }: { readonly locale: Locale }) {
         <fieldset className={styles.swatches}>
           <legend>{copy.colour}</legend>
           {cardColours.map(colour => <label key={colour} className={styles.swatch} title={copy.colours[colour]}>
-            <input type="radio" name="card-colour" value={colour} checked={choice.colour === colour} onChange={() => setCardChoice({ colour })} />
+            <input type="radio" name="card-colour" value={colour} checked={choice.colour === colour} onChange={() => { setOwnPick(true); setCardChoice({ colour }); }} />
             <span style={{ background: palette[colour].paper }} aria-hidden="true" /><span className="visually-hidden">{copy.colours[colour]}</span>
           </label>)}
+          <p className={styles.colourNote}>{copy.colourNote}</p>
         </fieldset>
         <fieldset className={styles.shapes}>
           <legend>{copy.shape}</legend>

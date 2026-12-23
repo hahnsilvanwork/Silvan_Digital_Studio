@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { projects } from '../../src/content/projects';
 
-const routes = ['', '/websites', '/reviews', '/presence', '/automation', '/work', ...projects.map(project => `/work/${project.slug}`), '/about', '/contact', '/hello', '/imprint', '/privacy'];
+const routes = ['', '/websites', '/reviews', '/presence', '/automation', '/prices', '/work', ...projects.map(project => `/work/${project.slug}`), '/about', '/contact', '/hello', '/imprint', '/privacy'];
 
 for (const width of [320, 390, 768, 1280]) {
   test(`all public pages fit and their local links resolve at ${width}px`, async ({ page, request }) => {

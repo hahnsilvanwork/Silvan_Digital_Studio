@@ -109,112 +109,161 @@ function fitText(c: Ctx, text: string, font: string, weight: number, max: number
   return size;
 }
 
-const request: Record<CardPurpose, Record<Locale, readonly [string, string]>> = {
-  review: { de: ['Bewerten Sie uns', 'auf Google'], en: ['Review us', 'on Google'] },
-  menu: { de: ['Unsere', 'Speisekarte'], en: ['See our', 'menu'] },
-  booking: { de: ['Termin', 'buchen'], en: ['Book an', 'appointment'] },
-  wifi: { de: ['WLAN', 'für Gäste'], en: ['Guest', 'Wi-Fi'] },
-};
+const wording = {
+  review: { de: ['Wie war es bei uns?', 'Bewerten Sie uns auf Google'], en: ['How did we do?', 'Review us on Google'] },
+  menu: { de: ['Speisekarte'], en: ['Menu'] },
+  booking: { de: ['Termin buchen'], en: ['Book a visit'] },
+  wifi: { de: ['WLAN für Gäste'], en: ['Guest Wi-Fi'] },
+} as const satisfies Record<CardPurpose, Record<Locale, readonly string[]>>;
 
-/** Plain line marks for menu, booking and Wi-Fi, drawn on a 24 unit grid. */
-function purposeMark(c: Ctx, purpose: Exclude<CardPurpose, 'review'>, x: number, y: number, size: number, ink: string) {
-  const marks = {
-    menu: 'M7 2.5v7a2.5 2.5 0 0 0 5 0v-7M9.5 2.5v19M17.5 21.5v-19c-2 1-3 4-3 7.500s1 4 3 4',
-    booking: 'M4 5.500h16v15H4zM4 10.500h16M8.500 3v4.500M15.500 3v4.500M8.500 15l2.500 2.500 4.500-4.500',
-    wifi: 'M2.500 9.500a13.500 13.500 0 0 1 19 0M6 13.200a8.500 8.500 0 0 1 12 0M9.400 16.700a3.700 3.700 0 0 1 5.200 0M12 19.900v.1',
-  } as const;
-  c.save();
-  c.translate(x, y); c.scale(size / 24, size / 24);
-  c.strokeStyle = ink; c.lineWidth = 1.7; c.lineCap = 'round'; c.lineJoin = 'round';
-  c.stroke(new Path2D(marks[purpose]));
-  c.restore();
-}
+/** Each purpose starts in a colour of its own; the visitor can change it. */
+export const purposeColour: Record<CardPurpose, CardColour> = { review: 'white', menu: 'green', booking: 'wine', wifi: 'sky' };
+
+/** Knife and fork on a 24 unit grid. */
+const CUTLERY = 'M5.5 2.5v5.5a2.75 2.75 0 0 0 5.5 0V2.5M8.25 2.5v19M17.5 21.5v-19c-2.3 1.2-3.2 4.5-3.2 8 0 2 1.2 3.5 3.2 3.5';
 
 export const ART = 2048;
+const MID = ART / 2;
+
+/** The customer's name or logo, as large as the given box allows. */
+function owner(c: Ctx, design: CardDesign, y: number, width: number, height: number, ink: string) {
+  if (design.logo) {
+    const k = Math.min(width / design.logo.width, height / design.logo.height);
+    const w = design.logo.width * k, h = design.logo.height * k;
+    c.drawImage(design.logo, MID - w / 2, y - h / 2, w, h);
+    return;
+  }
+  const font = siteFont(), name = design.name.trim(), words = name.split(/\s+/);
+  c.fillStyle = ink;
+  c.textAlign = 'center';
+  c.letterSpacing = '-3px';
+  // Long names break into two balanced lines instead of shrinking.
+  if (name.length > 15 && words.length > 1) {
+    let cut = 1, best = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+      if (d < best) { best = d; cut = i; }
+    }
+    const lines = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
+    const size = Math.min(...lines.map(line => fitText(c, line, font, 700, height * 0.5, width, 60)));
+    c.font = `700 ${size}px ${font}`;
+    c.fillText(lines[0], MID, y - size * 0.18);
+    c.fillText(lines[1], MID, y + size * 0.9);
+  } else {
+    const size = fitText(c, name, font, 700, height * 0.68, width, 60);
+    c.fillText(name, MID, y + size * 0.36);
+  }
+  c.letterSpacing = '0px';
+}
+
+/** Tap on the left, scan on the right: the same on every card, so everyone finds it. */
+function actions(c: Ctx, design: CardDesign, y: number, size: number, ink: string) {
+  const de = design.locale === 'de';
+  tapSymbol(c, MID - size * 0.82, y + size / 2, size, ink);
+  qrCode(c, MID + size * 0.32, y, size);
+  c.fillStyle = ink;
+  c.textAlign = 'center';
+  c.font = `600 72px ${siteFont()}`;
+  c.fillText(de ? 'antippen' : 'tap', MID - size * 0.82, y + size + 94);
+  c.fillText(de ? 'scannen' : 'scan', MID + size * 0.82, y + size + 94);
+}
+
+function outline(c: Ctx, shape: CardShape, inset: number, width: number, ink: string) {
+  c.strokeStyle = ink;
+  c.lineWidth = width;
+  c.beginPath();
+  if (shape === 'round') c.arc(MID, MID, MID - inset, 0, Math.PI * 2);
+  else c.roundRect(inset, inset, ART - inset * 2, ART - inset * 2, 190);
+  c.stroke();
+}
+
+function reviewCard(c: Ctx, design: CardDesign, p: (typeof palette)[CardColour]) {
+  const font = siteFont(), [title, line] = wording.review[design.locale];
+  owner(c, design, 385, 1060, 250, p.ink);
+  googleMark(c, MID - 150, 575, 300);
+  c.fillStyle = p.star;
+  for (let i = 0; i < 5; i++) { star(c, MID + (i - 2) * 186, 1015, 84); c.fill(); }
+  c.fillStyle = p.ink;
+  c.textAlign = 'center';
+  c.font = `700 ${fitText(c, title, font, 700, 128, 1400, 60)}px ${font}`;
+  c.fillText(title, MID, 1245);
+  c.font = `500 86px ${font}`;
+  c.fillText(line, MID, 1360);
+  actions(c, design, 1450, 290, p.ink);
+}
+
+function menuCard(c: Ctx, design: CardDesign, p: (typeof palette)[CardColour]) {
+  const font = siteFont(), [title] = wording.menu[design.locale];
+  outline(c, design.shape, 92, 9, p.ink);
+  outline(c, design.shape, 122, 3, p.ink);
+  c.save();
+  c.translate(MID - 150, 250);
+  c.scale(300 / 24, 300 / 24);
+  c.strokeStyle = p.ink; c.lineWidth = 1.5; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.stroke(new Path2D(CUTLERY));
+  c.restore();
+  c.fillStyle = p.ink;
+  c.textAlign = 'center';
+  c.letterSpacing = '-6px';
+  c.font = `700 ${fitText(c, title, font, 700, 300, 1420, 100)}px ${font}`;
+  c.fillText(title, MID, 850);
+  c.letterSpacing = '0px';
+  owner(c, design, 1030, 1200, 190, p.quiet);
+  actions(c, design, 1250, 340, p.ink);
+}
+
+function bookingCard(c: Ctx, design: CardDesign, p: (typeof palette)[CardColour]) {
+  const font = siteFont(), [title] = wording.booking[design.locale];
+  // A calendar sheet with one chosen day.
+  const x = MID - 330, y = 270, w = 660, h = 560;
+  c.fillStyle = p.ink;
+  c.beginPath(); c.roundRect(x, y, w, h, 56); c.fill();
+  for (const side of [x + 150, x + w - 150]) { c.beginPath(); c.roundRect(side - 22, y - 62, 44, 128, 22); c.fill(); }
+  c.fillStyle = p.paper;
+  c.fillRect(x + 44, y + 138, w - 88, 9);
+  for (let row = 0; row < 3; row++) for (let col = 0; col < 5; col++) {
+    if (row === 1 && col === 3) continue;
+    c.beginPath(); c.arc(x + 106 + col * 112, y + 232 + row * 114, 21, 0, Math.PI * 2); c.fill();
+  }
+  const dx = x + 106 + 3 * 112, dy = y + 346;
+  c.beginPath(); c.arc(dx, dy, 66, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = p.ink; c.lineWidth = 17; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(dx - 28, dy + 2); c.lineTo(dx - 7, dy + 24); c.lineTo(dx + 30, dy - 20); c.stroke();
+  c.fillStyle = p.ink;
+  c.textAlign = 'center';
+  c.letterSpacing = '-5px';
+  c.font = `700 ${fitText(c, title, font, 700, 220, 1460, 100)}px ${font}`;
+  c.fillText(title, MID, 1050);
+  c.letterSpacing = '0px';
+  owner(c, design, 1200, 1300, 170, p.quiet);
+  actions(c, design, 1385, 310, p.ink);
+}
+
+function wifiCard(c: Ctx, design: CardDesign, p: (typeof palette)[CardColour]) {
+  const font = siteFont(), [title] = wording.wifi[design.locale];
+  c.strokeStyle = p.ink; c.lineWidth = 92; c.lineCap = 'round';
+  for (const r of [230, 410, 590]) { c.beginPath(); c.arc(MID, 850, r, Math.PI * 1.25, Math.PI * 1.75); c.stroke(); }
+  c.fillStyle = p.ink;
+  c.beginPath(); c.arc(MID, 826, 74, 0, Math.PI * 2); c.fill();
+  c.textAlign = 'center';
+  c.letterSpacing = '-5px';
+  c.font = `700 ${fitText(c, title, font, 700, 206, 1560, 100)}px ${font}`;
+  c.fillText(title, MID, 1110);
+  c.letterSpacing = '0px';
+  owner(c, design, 1240, 1300, 160, p.quiet);
+  actions(c, design, 1395, 310, p.ink);
+}
+
+const layouts: Record<CardPurpose, (c: Ctx, design: CardDesign, p: (typeof palette)[CardColour]) => void> = { review: reviewCard, menu: menuCard, booking: bookingCard, wifi: wifiCard };
 
 export function drawCard(canvas: HTMLCanvasElement, design: CardDesign, resolution = ART) {
   canvas.width = canvas.height = resolution;
   const c = canvas.getContext('2d')!;
-  const font = siteFont();
-  const de = design.locale === 'de';
   const p = palette[design.colour];
   c.scale(resolution / ART, resolution / ART);
   c.fillStyle = p.paper;
   c.fillRect(0, 0, ART, ART);
-  c.textAlign = 'center';
   c.textBaseline = 'alphabetic';
-  const mid = ART / 2;
-
-  // The customer's own mark is the largest thing on the card.
-  const name = design.name.trim();
-  if (design.logo) {
-    const box = { w: 960, h: 300 };
-    const k = Math.min(box.w / design.logo.width, box.h / design.logo.height);
-    const w = design.logo.width * k, h = design.logo.height * k;
-    c.drawImage(design.logo, mid - w / 2, 395 - h / 2, w, h);
-  } else {
-    c.fillStyle = p.ink;
-    c.letterSpacing = '-4px';
-    const words = name.split(/\s+/);
-    // Long names break into two balanced lines instead of shrinking.
-    if (name.length > 13 && words.length > 1) {
-      let cut = 1, best = Infinity;
-      for (let i = 1; i < words.length; i++) {
-        const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
-        if (d < best) { best = d; cut = i; }
-      }
-      const lines = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
-      const size = Math.min(fitText(c, lines[0], font, 700, 158, 940, 60), fitText(c, lines[1], font, 700, 158, 1180, 60));
-      c.font = `700 ${size}px ${font}`;
-      c.fillText(lines[0], mid, 395 - size * 0.12);
-      c.fillText(lines[1], mid, 395 + size * 0.9);
-    } else {
-      const size = fitText(c, name, font, 700, 200, 1080, 60);
-      c.fillText(name, mid, 395 + size * 0.36);
-    }
-    c.letterSpacing = '0px';
-  }
-
-  c.strokeStyle = p.quiet;
-  c.globalAlpha = 0.35;
-  c.lineWidth = 4;
-  c.beginPath();
-  c.moveTo(mid - 620, 640);
-  c.lineTo(mid + 620, 640);
-  c.stroke();
-  c.globalAlpha = 1;
-
-  // What opens: a mark on the left, two short lines next to it.
-  const lines = request[design.purpose][design.locale];
-  c.font = `600 112px ${font}`;
-  c.letterSpacing = '-2px';
-  const textWidth = Math.max(...lines.map(line => c.measureText(line).width));
-  const review = design.purpose === 'review';
-  const mark = 230, gap = 72, left = mid - (mark + gap + textWidth) / 2, top = review ? 735 : 800;
-  if (review) googleMark(c, left, top, mark - 10); else purposeMark(c, design.purpose, left, top, mark, p.ink);
-  c.textAlign = 'left';
-  c.fillStyle = p.ink;
-  c.fillText(lines[0], left + mark + gap, top + 95);
-  c.fillText(lines[1], left + mark + gap, top + 220);
-  c.letterSpacing = '0px';
-  if (review) {
-    c.fillStyle = p.star;
-    for (let i = 0; i < 5; i++) { star(c, mid + (i - 2) * 124, 1090, 50); c.fill(); }
-  }
-
-  // Tap on the left, scan on the right.
-  c.textAlign = 'center';
-  tapSymbol(c, mid - 330, 1420, 400, p.ink);
-  qrCode(c, mid + 330 - 200, 1220, 400);
-  c.globalAlpha = 0.35;
-  c.beginPath();
-  c.moveTo(mid, 1235);
-  c.lineTo(mid, 1605);
-  c.stroke();
-  c.globalAlpha = 1;
-  c.fillStyle = p.ink;
-  c.font = `600 82px ${font}`;
-  c.fillText(de ? 'antippen' : 'tap', mid - 330, 1735);
-  c.fillText(de ? 'scannen' : 'scan', mid + 330, 1735);
+  layouts[design.purpose](c, design, p);
   return canvas;
 }

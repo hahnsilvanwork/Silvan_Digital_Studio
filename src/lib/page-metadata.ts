@@ -22,7 +22,7 @@ interface PageMetadataInput {
 /** Pages with a share picture of their own (scripts/render-share-images.mjs); the rest use the general card. */
 const SHARE_IMAGES: Readonly<Record<string, string>> = {
   '/': 'start', '/websites': 'websites', '/presence': 'presence', '/reviews': 'reviews',
-  '/automation': 'automation', '/work': 'work', '/about': 'about', '/contact': 'contact',
+  '/automation': 'automation', '/prices': 'prices', '/work': 'work', '/about': 'about', '/contact': 'contact',
   '/webdesign-furttal': 'furttal', '/ratgeber/google-bewertungslink-erstellen': 'ratgeber',
 };
 const shareImage = (route: string, locale: Locale) => SHARE_IMAGES[route] ? `/images/teilen/${SHARE_IMAGES[route]}-${locale}.jpg` : `/og/${locale}`;
