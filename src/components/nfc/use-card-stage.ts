@@ -33,6 +33,8 @@ export function useCardStage(canvas: RefObject<HTMLCanvasElement | null>, { mode
     (async () => {
       try {
         const [{ CardStage: Stage }] = await Promise.all([import('../../lib/card3d/stage'), document.fonts?.ready]);
+        // Let the page breathe between loading the library and building the scene.
+        await new Promise(resolve => setTimeout(resolve, 60));
         if (cancelled) return;
         const instance = new Stage(element, {
           mode, design: latest.current,
@@ -41,6 +43,8 @@ export function useCardStage(canvas: RefObject<HTMLCanvasElement | null>, { mode
         });
         stage.current = instance;
         element.addEventListener('webglcontextlost', lost);
+        await instance.prepare();
+        if (cancelled) return;
         observer = new IntersectionObserver(([entry]) => instance.setVisible(entry.isIntersecting), { rootMargin: '80px' });
         observer.observe(element);
         // Two frames: the first compiles the shaders, the second is on screen.

@@ -43,7 +43,7 @@ export function CardStory({ locale }: { readonly locale: Locale }) {
 
   useEffect(() => {
     if (!root.current) return;
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); observer.disconnect(); } }, { rootMargin: '700px 0px' });
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); observer.disconnect(); } }, { rootMargin: '300px 0px' });
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);

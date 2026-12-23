@@ -45,11 +45,17 @@ export function CardStudio({ locale }: { readonly locale: Locale }) {
   const { stage, status } = useCardStage(canvas, { mode: 'tilt', design, start });
 
   useEffect(() => {
-    // The picture is there from the first paint; the live card follows when the page is idle.
+    // The picture is there from the first paint. The live card follows once the page has
+    // loaded and the card is on screen, so phones do not pay for it before it is seen.
     let timer = 0;
-    const begin = () => { timer = window.setTimeout(() => setStart(true), 350); };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      timer = window.setTimeout(() => setStart(true), 200);
+    }, { threshold: .35 });
+    const begin = () => { if (canvas.current) observer.observe(canvas.current); };
     if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin, { once: true });
-    return () => { window.clearTimeout(timer); window.removeEventListener('load', begin); };
+    return () => { observer.disconnect(); window.clearTimeout(timer); window.removeEventListener('load', begin); };
   }, []);
   useEffect(() => { if (status === 'flat' && flat.current) drawCard(flat.current, design, 1024); }, [status, design]);
 

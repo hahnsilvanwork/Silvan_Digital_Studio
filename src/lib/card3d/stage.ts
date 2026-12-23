@@ -96,7 +96,8 @@ export class CardStage {
   private coverMaterial: MeshPhysicalMaterial;
   private backMaterial: MeshStandardMaterial;
   private frame = 0;
-  private visible = true;
+  // Drawing starts with setVisible(true), after prepare().
+  private visible = false;
   private disposed = false;
   private last = 0;
   private time = 0;
@@ -142,6 +143,9 @@ export class CardStage {
     this.observer.observe(canvas.parentElement ?? canvas);
     this.resize();
   }
+
+  /** Compiles the shaders in the background, so the first frame does not hold up scrolling. */
+  async prepare() { await this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined); }
 
   private texture(canvas: HTMLCanvasElement) {
     const t = new CanvasTexture(canvas);
