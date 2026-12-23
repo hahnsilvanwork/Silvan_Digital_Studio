@@ -70,7 +70,7 @@ export const homeCopy = {
     services: [
       { href: '/websites', name: 'Websites', text: 'Ihr Betrieb klar im Netz, gemacht fürs Handy.', action: 'Pakete und Preise' },
       { href: '/presence', name: 'Google-Unternehmensprofil', text: 'Richtige Öffnungszeiten, Adresse und Fotos auf Google und Maps.', action: 'Mehr zu Google' },
-      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Handy hinhalten, Google-Bewertung schreiben. Auch ohne Website.', action: 'Karten ansehen', price: 'ab CHF 15' },
+      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Handy hinhalten, Google-Bewertung schreiben. Auch ohne Website.', action: 'Karten ansehen', price: 'Karten ab CHF 29 · NFC-Klebechips ab CHF 15' },
       { href: '/automation', name: 'Automationen', text: 'Wiederkehrende Büroarbeit läuft von selbst.', action: 'Beispiele für Automationen' },
     ],
     processTitle: 'So läuft die Zusammenarbeit ab',
@@ -131,7 +131,7 @@ export const homeCopy = {
     services: [
       { href: '/websites', name: 'Websites', text: 'Your business clearly online, made for phones.', action: 'Packages and prices' },
       { href: '/presence', name: 'Google Business Profile', text: 'Correct opening hours, address and photos on Google and Maps.', action: 'More about Google' },
-      { href: '/reviews', name: 'NFC and QR cards', text: 'Tap the card, leave a Google review. No website needed.', action: 'View the cards', price: 'from CHF 15' },
+      { href: '/reviews', name: 'NFC and QR cards', text: 'Tap the card, leave a Google review. No website needed.', action: 'View the cards', price: 'Cards from CHF 29 · NFC stickers from CHF 15' },
       { href: '/automation', name: 'Automations', text: 'Repetitive office work runs on its own.', action: 'Automation examples' },
     ],
     processTitle: 'How we work together',

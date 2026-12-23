@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getServiceReason, getWebsiteTier } from "../../lib/contact-inquiry";
+import { getReviewSet, getServiceReason, getWebsiteTier } from "../../lib/contact-inquiry";
 
 const subscribe = (notify: () => void) => {
   window.addEventListener("popstate", notify);
@@ -17,4 +17,9 @@ export function useServiceReason() {
 const tierSnapshot = () => getWebsiteTier(new URLSearchParams(window.location.search));
 export function useWebsiteTier() {
   return useSyncExternalStore(subscribe, tierSnapshot, serverSnapshot);
+}
+
+const reviewSetSnapshot = () => getReviewSet(new URLSearchParams(window.location.search));
+export function useReviewSet() {
+  return useSyncExternalStore(subscribe, reviewSetSnapshot, serverSnapshot);
 }

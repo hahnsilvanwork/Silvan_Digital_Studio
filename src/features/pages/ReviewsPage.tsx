@@ -93,7 +93,7 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
         title={copy.setsTitle}
         intro={copy.setsIntro}
         vat={copy.setsNote}
-        rows={copy.sets.map(set => ({ id: set.id, name: set.name, badge: set.badge, price: set.price, text: set.text, more: set.customPrice ? <><strong>{copy.customDesignLabel}</strong> {set.customPrice}</> : undefined, link: { href: localizePath('/contact?service=reviews', locale), label: copy.setLink } }))}
+        rows={copy.sets.map(set => ({ id: set.id, name: set.name, badge: set.badge, price: set.price, text: set.text, more: set.customPrice ? <><strong>{copy.customDesignLabel}</strong> {set.customPrice}</> : undefined, link: { href: localizePath(`/contact?service=reviews&set=${set.id}`, locale), label: copy.setLink } }))}
         box={{ title: copy.setsExtraTitle, text: copy.setsExtraText }}
       />
 

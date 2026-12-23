@@ -778,7 +778,7 @@ export const de = {
   seo: {
     home: {"title":"Websites, Google-Profil, NFC-Karten und Automationen | SILVAN","description":"Mehr Kunden, weniger Büroarbeit: Websites, Google-Unternehmensprofil, NFC- und QR-Karten und Automationen für kleine Betriebe. Fixpreis, Antwort innert 24 Stunden."},
     websites: {"title":"Website erstellen lassen | ab CHF 300 | SILVAN","description":"Eine Website passend zu Ihrem Betrieb, gut lesbar auf Handy und Computer. Ab CHF 300. Leistungen und Preis vorab in einer schriftlichen Offerte."},
-    reviews: {"title":"Google-Bewertungskarte mit NFC und QR, ab CHF 15 | SILVAN","description":"Karten, Klebechips und Aufsteller für Google-Bewertungen, Speisekarten und Buchungen. Fertig eingerichtet, Sets ab CHF 89, Versand in der ganzen Schweiz."},
+    reviews: {"title":"NFC- und QR-Bewertungskarten ab CHF 29 | SILVAN","description":"Karten, Klebechips und Aufsteller für Google-Bewertungen, Speisekarten und Buchungen. Fertig eingerichtet, Sets ab CHF 89, Versand in der ganzen Schweiz."},
     presence: {"title":"Google-Unternehmensprofil einrichten | ab CHF 249","description":"Kunden finden Ihre Öffnungszeiten, Adresse und Leistungen auf Google und Google Maps. Prüfung und Einrichtung ab CHF 249. Das Google-Profil selbst ist kostenlos."},
     automation: {"title":"Automationen für kleine Betriebe | SILVAN","description":"Weniger wiederkehrende Büroarbeit: Anfragen landen von selbst in Ihrer Liste, der Wochenbericht entsteht von selbst. Kostenloses Erstgespräch, Fixpreis in der Offerte."},
     work: {"title":"Website-Beispiele zum Ausprobieren | SILVAN","description":"Vier Beispiel-Websites für fiktive Betriebe: Café, Salon, Veloatelier und Unternehmensgruppe. Ansehen und Anfragen ausprobieren."},

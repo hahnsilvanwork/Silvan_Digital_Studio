@@ -38,7 +38,7 @@ export const furttalCopy = {
   moreIntro: 'Für Betriebe, die vor Ort Kunden haben, lohnt sich oft auch das.',
   more: [
     { href: '/presence', label: 'Google-Unternehmensprofil einrichten, ab CHF 249' },
-    { href: '/reviews', label: 'NFC- und QR-Karten für Google-Bewertungen, ab CHF 15' },
+    { href: '/reviews', label: 'NFC- und QR-Karten für Google-Bewertungen, Karten ab CHF 29' },
   ],
   faqTitle: 'Häufige Fragen aus dem Furttal',
   faq: [
@@ -70,12 +70,12 @@ export const reviewLinkGuideCopy = {
     { title: 'Link kopieren und testen', description: 'Kopieren Sie den Link. Er beginnt meist mit g.page/r/. Öffnen Sie ihn zum Test in einem privaten Browserfenster: Es sollte sich direkt das Formular zum Bewerten öffnen.' },
   ],
   useTitle: 'Wo Sie den Link einsetzen',
-  useIntro: 'Am besten dort, wo Kunden gerade zufrieden sind: an der Kasse, nach dem Termin, mit der Rechnung.',
+  useIntro: 'Teilen Sie den Link dort, wo Ihre Kunden ihn leicht finden: an der Kasse, nach dem Termin oder auf der Rechnung. Ob und wann sie eine Bewertung schreiben, entscheiden sie selbst.',
   uses: [
-    { title: 'QR-Code an der Kasse', text: 'Erstellen Sie aus dem Link einen QR-Code und stellen Sie ihn gut sichtbar auf. Kunden scannen ihn mit der Handykamera.' },
+    { title: 'QR-Code an der Kasse', text: 'Im Google-Unternehmensprofil können Sie am Computer einen QR-Code herunterladen. Stellen Sie ihn zum Beispiel gut sichtbar an der Kasse auf, damit Kunden ihn bei Interesse mit dem Handy scannen können.' },
     { title: 'NFC-Karte oder Aufsteller', text: 'Kunden halten das Handy kurz an die Karte, und das Formular öffnet sich. Das geht schneller als Scannen und wirkt im Laden professionell.' },
     { title: 'WhatsApp oder SMS nach dem Termin', text: 'Ein kurzer Dank mit dem Link, zum Beispiel am Abend nach dem Termin. Persönlich geschrieben, nicht als Massenversand.' },
-    { title: 'E-Mail-Signatur und Rechnung', text: 'Ein Satz wie «Waren Sie zufrieden? Hier können Sie uns auf Google bewerten» mit dem Link darunter.' },
+    { title: 'E-Mail-Signatur und Rechnung', text: 'Ein Satz wie «Danke für Ihren Besuch. Wenn Sie möchten, teilen Sie Ihre Erfahrung auf Google.» mit dem Link darunter.' },
   ],
   rulesTitle: 'Was Google erlaubt und was nicht',
   rulesIntro: 'Bewertungen müssen echte Erfahrungen zeigen. Wer gegen die Regeln verstösst, riskiert, dass Google Bewertungen löscht.',

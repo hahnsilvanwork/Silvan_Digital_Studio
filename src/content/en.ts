@@ -734,7 +734,7 @@ export const en = {
   seo: {
     home: {"title":"Websites, Google Profiles, NFC Cards and Automations | SILVAN","description":"More customers, less office work: websites, Google Business Profiles, NFC and QR cards and automations for small businesses. Fixed price, reply within 24 hours."},
     websites: {"title":"Websites for Your Business | From CHF 300 | SILVAN","description":"A website designed around your business, easy to use on phones and computers. From CHF 300, with the work and price agreed in a written quote."},
-    reviews: {"title":"Google Review Cards with NFC and QR, from CHF 15 | SILVAN","description":"Cards, stickers and stands for Google reviews, menus and bookings. Ready to use, sets from CHF 89, shipped across Switzerland."},
+    reviews: {"title":"NFC and QR Review Cards from CHF 29 | SILVAN","description":"Cards, stickers and stands for Google reviews, menus and bookings. Ready to use, sets from CHF 89, shipped across Switzerland."},
     presence: {"title":"Google Business Profile Setup | From CHF 249","description":"Help customers find your hours, address and services on Google and Google Maps. Review and setup from CHF 249. The Google profile itself is free."},
     automation: {"title":"Automations for Small Businesses | SILVAN","description":"Less repetitive office work: enquiries go into your list on their own and the weekly report writes itself. Free first consultation, fixed price in your quote."},
     work: {"title":"Demo Websites to Explore | SILVAN Digital Studio","description":"Four example websites for fictional businesses: a café, a salon, a bicycle shop and a company group. View them and try preparing an enquiry."},

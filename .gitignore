@@ -39,3 +39,8 @@ coverage/
 
 # Local visual verification captures.
 .artifacts/
+
+# Local agent settings, scratch renders and design source material.
+.claude/
+.tmp/
+/design-assets/

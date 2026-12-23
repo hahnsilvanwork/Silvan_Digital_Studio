@@ -19,6 +19,16 @@ export function getServiceReason(params: URLSearchParams): ServiceReason | null 
     : null;
 }
 
+export const reviewSetIds = ["set-start", "set-logo", "set-plus"] as const;
+export type ReviewSetId = (typeof reviewSetIds)[number];
+
+export function getReviewSet(params: URLSearchParams): ReviewSetId | null {
+  const values = params.getAll("set");
+  return getServiceReason(params) === "reviews" && values.length === 1
+    ? reviewSetIds.find(id => id === values[0]) ?? null
+    : null;
+}
+
 export function createContactVCard(contact: SiteContent["contact"]): string {
   const escape = (value: string) => value.replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
   return ["BEGIN:VCARD", "VERSION:4.0", `FN:${escape(contact.address[0])}`, `TEL;VALUE=uri:${contact.details.phoneHref}`, `EMAIL:${escape(contact.details.email)}`, "END:VCARD", ""].join("\r\n");

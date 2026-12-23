@@ -3,8 +3,9 @@
 import { useState, useSyncExternalStore } from "react";
 import type { Locale } from "../../content/types";
 import { contactCopy } from "../../content/contact-copy";
+import { reviewsPageCopy } from "../../content/service-pages-copy";
 import { getServiceReason, getWebsiteTier, serviceReasons } from "../../lib/contact-inquiry";
-import { useServiceReason, useWebsiteTier } from "./use-service-reason";
+import { useReviewSet, useServiceReason, useWebsiteTier } from "./use-service-reason";
 import { getContent } from '../../lib/locales';
 import { ContactActions } from "./ContactActions";
 import { SaveContact } from './SaveContact';
@@ -18,11 +19,13 @@ const serverSnapshot = () => false;
 export function ContactInquiry({ locale }: { readonly locale: Locale }) {
   const reason = useServiceReason();
   const tier = useWebsiteTier();
+  const reviewSet = useReviewSet();
+  const selectedSet = reviewsPageCopy[locale].sets.find(item => item.id === reviewSet);
   const copy = contactCopy[locale];
   const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const [brief, setBrief] = useState('');
   const [copyResult, setCopyResult] = useState<{ message: string; state: 'copied' | 'fallback' } | null>(null);
-  const message = buildContactMessage(locale, reason ?? undefined, tier ?? undefined, brief);
+  const message = buildContactMessage(locale, reason ?? undefined, tier ?? undefined, brief, reviewSet ?? undefined);
   const copyState = copyResult?.message === message ? copyResult.state : 'idle';
   const selectedTier = reason === 'websites' ? getContent(locale).websites.priceTiers.find(item => item.id === tier) : undefined;
   async function copyMessage() {
@@ -75,7 +78,7 @@ export function ContactInquiry({ locale }: { readonly locale: Locale }) {
       </div>
     </div>
     <div className={styles.copyBlock} role="group" aria-label={copy.handoffTitle}>
-      <p className={styles.selection}>{copy.selected}: {reason ? copy.reasons[reason] : copy.general}{selectedTier ? ` · ${selectedTier.name} · ${selectedTier.price}` : ''}</p>
+      <p className={styles.selection}>{copy.selected}: {reason ? copy.reasons[reason] : copy.general}{selectedTier ? ` · ${selectedTier.name} · ${selectedTier.price}` : ''}{selectedSet ? ` · ${selectedSet.name} · ${selectedSet.price}` : ''}</p>
       <ContactActions locale={locale} reason={reason ?? undefined} message={message} draft compact emphasize immediate />
       <p className={styles.notice}>{copy.handoffHint}</p>
       <button className={styles.copyButton} type="button" onClick={copyMessage}>{copy.copyAction}</button>
