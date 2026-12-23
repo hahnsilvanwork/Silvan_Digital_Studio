@@ -145,12 +145,12 @@ describe("HomePage", () => {
     expect(demo).toHaveAccessibleDescription(copy.demoLabel);
     expect(demo).toContainElement(demoLabel);
     const image = within(demo).getByRole('img');
-    const featured = projects.find(project => project.slug === 'spurwerk')!;
+    const featured = projects.find(project => project.slug === 'schreinerei')!;
     // The preview frame scrolls through a full-page capture of the same demo.
-    expect(decodeURIComponent(image.getAttribute('src')!)).toContain('/images/home/spurwerk-scroll.webp');
+    expect(decodeURIComponent(image.getAttribute('src')!)).toContain('/images/home/schreinerei-start.webp');
     expect(main.querySelectorAll('img[alt="' + featured.copy[locale].imageAlt + '"]')).toHaveLength(1);
     expect(image).toHaveAttribute('width', '960');
-    expect(image).toHaveAttribute('height', '3411');
+    expect(image).toHaveAttribute('height', '3067');
   });
 
   it("keeps the phone shortcut bar hidden until the hero has scrolled away", () => {

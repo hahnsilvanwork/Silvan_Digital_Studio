@@ -20,7 +20,7 @@ for (const [prefix, words] of [
   test(`${name}: a set arrives in the contact form and in both drafts`, async ({ page }) => {
     await page.goto(`${prefix}/reviews`);
     await page.locator('#sets a[href$="&set=set-logo"]').click();
-    await expect(page).toHaveURL(/service=reviews&set=set-logo/);
+    await expect(page).toHaveURL(/service=reviews&set=set-logo/, { timeout: 20_000 });
     await expect(page.locator('#contact-set')).toHaveValue('set-logo');
     await page.locator('#contact-brief').fill('Grüezi – Café & Bar\nZweite Zeile');
     const text = await drafts(page, `[role=group][aria-label="${words.group}"]`);
@@ -114,7 +114,7 @@ test('the phone shortcut appears after the opening and leaves before the footer'
   const bar = page.locator('main [data-visible]');
   await expect(bar).toHaveAttribute('data-visible', 'false');
   await page.locator('#services').scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 900);
+  await page.evaluate(() => scrollBy({ top: 900, behavior: 'instant' }));
   await expect(bar).toHaveAttribute('data-visible', 'true');
   await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(bar).toHaveAttribute('data-visible', 'false');

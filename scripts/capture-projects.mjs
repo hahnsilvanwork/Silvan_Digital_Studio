@@ -99,7 +99,7 @@ async function capture(slug) {
     await scroll.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await settle(scroll);
     const height = Math.min(4600, await scroll.evaluate(() => document.body.scrollHeight));
-    await write(scroll, { fullPage: true, clip: { x: 0, y: 0, width: 1440, height } }, `public/images/home/${slug}-scroll.webp`, 82, 960);
+    await write(scroll, { fullPage: true, clip: { x: 0, y: 0, width: 1440, height } }, `public/images/home/${slug}-start.webp`, 82, 960);
     await scroll.context().close();
   }
 

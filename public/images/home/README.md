@@ -1,7 +1,9 @@
-# Homepage images (2026-10-19)
+# Homepage images
 
-- `spurwerk-scroll.webp`: full-page screenshot of the fictional Spurwerk demo website (https://silvan-demo-spurwerk.vercel.app/), captured with Playwright at 1440px and scaled to 960px. Used for the slow scroll inside the homepage preview frame.
-- `service-presence.webp`: screenshot of the fictional before/after example on /presence (this site).
-- `service-automation.webp`: screenshot of the weekly-report demo on /automation (this site) after "Bericht erstellen".
+All pictures show Silvan's own work and are generated, never drawn by hand:
 
-All images show Silvan's own work; no third-party or invented client material.
+- `*-start.webp`: full home pages of the example websites, `npm run demos:screenshots`
+- `service-*.webp`: the four services, `node scripts/capture-service-pictures.mjs <address>`
+- `listing-photo.webp`: bicycle from the Spurwerk example, used in the Google listing example
+
+Give a changed picture a new file name, otherwise image caches may keep serving the old one.

@@ -201,7 +201,7 @@ export const de = {
   },
   reviews: {
     eyebrow: "Google-Bewertungskarten mit NFC und QR",
-    title: "Handy hinhalten. Google-Bewertung schreiben.",
+    title: "Handy hinhalten. Bewertung schreiben.",
     intro:
       "Ihre Kunden halten das Handy an die Karte oder scannen den Code. Schon ist Ihre Google-Bewertung, Speisekarte oder Buchung offen.",
     priceLabel: "Modelle und Gestaltung inklusive Link-Einrichtung",

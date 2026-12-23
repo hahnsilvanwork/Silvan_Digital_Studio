@@ -36,7 +36,7 @@ export function WebsitesPage({ locale }: { readonly locale: Locale }) {
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
         visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${heroProject.slug}`, locale)} aria-labelledby="websites-demo-name websites-demo-action" aria-describedby="websites-demo-label">
           <span className={heroStyles.screens}>
-            <BrowserFrame src="/images/home/cafe-vogel-scroll.webp" width={960} height={1900} host={new URL(heroProject.demoUrl).host} alt={heroProject.copy[locale].imageAlt} />
+            <BrowserFrame src="/images/home/cafe-vogel-start.webp" width={960} height={1900} host={new URL(heroProject.demoUrl).host} alt={heroProject.copy[locale].imageAlt} />
             <span className={heroStyles.mobilePreview}><Image src="/images/projects/evidence/cafe-vogel-mobile-de.webp" width={780} height={1560} quality={90} sizes="(min-width: 1024px) 150px, 22vw" alt="" /></span>
           </span>
           <HeroCaption id="websites-demo" name={heroProject.name} label={content.work.conceptLabel} action={common.exampleAction} />
