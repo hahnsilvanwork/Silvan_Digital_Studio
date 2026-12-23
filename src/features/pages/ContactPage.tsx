@@ -33,7 +33,7 @@ const copy = {
     byline: 'Silvan Hahn · Boppelsen, near Zurich',
     bylineRole: 'For businesses across Switzerland',
     nextTitle: 'What happens next',
-    nextIntro: 'At every step you know what happens next.',
+    nextIntro: 'You always know where things stand.',
     steps: [
       { title: 'You get in touch', description: 'By phone, WhatsApp, email or with the form above.' },
       { title: 'Free first consultation', description: 'By phone, by video or in person by arrangement. We work out what your business needs.' },

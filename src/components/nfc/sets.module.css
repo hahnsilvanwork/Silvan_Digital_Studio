@@ -6,6 +6,7 @@
 .price { font-size: 1.5rem; font-weight: 650; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .contents { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
 .text { color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.55; }
+.pictured { color: var(--color-ink-muted); font-size: 1rem; line-height: 1.5; }
 .nowrap { white-space: nowrap; }
 .advice { font-size: 1.0625rem; line-height: 1.5; padding-inline-start: 1rem; border-inline-start: 2px solid #dda055; }
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3.25rem; margin-block-start: auto; padding: .75rem 1.125rem; border: 1px solid var(--color-ink); border-radius: 4px; font-size: 1.0625rem; font-weight: 550; text-decoration: none; }
@@ -16,7 +17,7 @@
 @media (min-width: 40rem) { .after { grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
 @media (min-width: 40rem) {
   .sets li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; align-content: start; }
-  .picture { grid-row: 1 / span 6; align-self: start; }
+  .picture { grid-row: 1 / span 8; align-self: start; }
   .sets li > :not(.picture) { grid-column: 2; }
 }
 @media (min-width: 64rem) {

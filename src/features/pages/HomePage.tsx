@@ -15,7 +15,7 @@ import { PORTRAIT } from '../../lib/portrait';
 import { localizePath } from '../../lib/routes';
 
 /** The two concepts closest to the typical visitor: a café and a salon. */
-const HOME_PROJECTS = ['cafe-vogel', 'salon-lumiere'] as const;
+const HOME_PROJECTS = ['schreinerei', 'salon-lumiere'] as const;
 
 /**
  * Homepage order: opening, services, proof (examples), price and process,

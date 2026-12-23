@@ -19,7 +19,7 @@ export const serviceCommon = {
   en: {
     callLabel: 'Call',
     bylineName: 'Silvan Hahn · Boppelsen, near Zurich',
-    bylineRole: 'Personally available, reply within 24 hours',
+    bylineRole: 'You talk to me directly, reply within 24 hours',
     contactIntro: 'Free first consultation, no obligation. Reply within 24 hours.',
     contactLink: 'Send an enquiry',
     stickyCall: 'Call',
@@ -92,7 +92,7 @@ export const websitesPageCopy = {
     ],
     packagesIntro: 'One-off, as a fixed price in your quote. The price from CHF 300 is my introductory price for the first three businesses, because my studio is new.',
     vat: 'Final prices in CHF. No VAT is charged.',
-    fitLabel: 'Suits, for example',
+    fitLabel: 'Good for',
     includesLabel: 'Included',
     fits: {
       simple: 'a café, a hair salon or a self-employed professional.',
@@ -152,7 +152,7 @@ export const presencePageCopy = {
     facts: [{ value: 'from CHF 249', label: 'for my work, final price' }, { value: 'Free', label: 'is the profile itself on Google' }],
     heroAlt: 'Hand holding a phone with the Google listing of a café: photos, opening hours, address, phone and website',
     exampleTitle: 'The same business on Google, twice',
-    exampleIntro: 'First nobody knows whether it is open. Then customers call straight away.',
+    exampleIntro: 'Before, nobody knows whether it is open. After, customers call straight away.',
     packagesTitle: 'What I do for you',
     packagesIntro: 'For a new or an existing listing.',
     vat: 'Fixed price in a written quote. No VAT is charged.',
@@ -274,6 +274,8 @@ export interface ReviewSet {
   /** Price when the cards get a fully custom design instead of the logo template. */
   readonly customPrice?: string; readonly contents: string;
   readonly badge?: string;
+  /** What the cards in the picture are, so nobody expects someone else's design. */
+  readonly pictured?: string;
   readonly text: string;
 }
 
@@ -310,8 +312,8 @@ export const reviewsPageCopy: Record<Locale, ReviewsPageCopy> = {
     customDesignLabel: 'Karten mit ganz eigenem Design:',
     sets: [
       { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', contents: '1 Aufsteller und 1 Karte in Schwarz oder Weiss', text: 'Der einfache Anfang für Laden, Café oder Salon.' },
-      { id: 'set-logo', name: 'Set mit Logo', badge: 'Meine Empfehlung für die meisten Betriebe.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '2 Karten mit Ihrem Logo und 1 Aufsteller in Schwarz oder Weiss', text: 'Für Kasse, Tische oder Ihr Team. Im Raum Zürich richte ich alles vor Ort ein.' },
-      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Alles aus dem Set mit Logo und Ihr Google-Eintrag', text: 'Dazu richte ich Ihr Google-Unternehmensprofil ein: Öffnungszeiten, Leistungen und Fotos.' },
+      { id: 'set-logo', name: 'Set mit Logo', pictured: 'Im Bild: Karten mit eigenem Design für eine erfundene Schreinerei.', badge: 'Meine Empfehlung für die meisten Betriebe.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '2 Karten mit Ihrem Logo und 1 Aufsteller in Schwarz oder Weiss', text: 'Für Kasse, Tische oder Ihr Team. Im Raum Zürich richte ich alles vor Ort ein.' },
+      { id: 'set-plus', name: 'Set Plus', pictured: 'Im Bild: Karten mit eigenem Design für einen erfundenen Coiffeursalon.', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Alles aus dem Set mit Logo und Ihr Google-Eintrag', text: 'Dazu richte ich Ihr Google-Unternehmensprofil ein: Öffnungszeiten, Leistungen und Fotos.' },
     ],
     catalogueTitle: 'Einzelne Karten und Aufsteller',
     catalogueIntro: 'Fertige Designs, eingerichtet mit Ihrem Link.',
@@ -329,7 +331,7 @@ export const reviewsPageCopy: Record<Locale, ReviewsPageCopy> = {
     stickyEnquiry: 'Karte anfragen',
   },
   en: {
-    facts: [{ value: 'from CHF 29', label: 'card, incl. setup' }, { value: 'On their own', label: 'no website needed' }],
+    facts: [{ value: 'from CHF 29', label: 'card, incl. setup' }, { value: 'Sold singly', label: 'no website needed' }],
     setsTitle: 'Three sets, ready to use',
     setsIntro: 'You tell me your business name. I program and test every piece before it reaches you.',
     setsNote: 'Your logo goes on the cards. The stand comes ready designed in black or white. Final prices, no subscription, no VAT is charged.',
@@ -337,9 +339,9 @@ export const reviewsPageCopy: Record<Locale, ReviewsPageCopy> = {
     setsExtraText: 'Need more? Cards and stands are also available on their own, NFC stickers from CHF 15.',
     customDesignLabel: 'Cards with a design of your own:',
     sets: [
-      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', contents: '1 stand and 1 card in black or white', text: 'The simple start for a shop, café or salon.' },
-      { id: 'set-logo', name: 'Set with logo', badge: 'My recommendation for most businesses.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '2 cards with your logo and 1 stand in black or white', text: 'For the till, tables or your team. In the Zurich area I set everything up at your premises.' },
-      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Everything in the set with logo, plus your Google listing', text: 'I also set up your Google Business Profile: opening hours, services and photos.' },
+      { id: 'set-start', name: 'Starter set', price: 'CHF 89.–', contents: '1 stand and 1 card in black or white', text: 'The simple start for a shop, café or salon.' },
+      { id: 'set-logo', name: 'Logo set', pictured: 'Pictured: cards with a custom design for a fictional joinery.', badge: 'My recommendation for most businesses.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '2 cards with your logo and 1 stand in black or white', text: 'For the till, tables or your team. In the Zurich area I set everything up at your premises.' },
+      { id: 'set-plus', name: 'Plus set', pictured: 'Pictured: cards with a custom design for a fictional hair salon.', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Everything in the logo set, plus your Google listing', text: 'I also set up your Google Business Profile: opening hours, services and photos.' },
     ],
     catalogueTitle: 'Single cards and stands',
     catalogueIntro: 'Ready-made designs, set up with your link.',

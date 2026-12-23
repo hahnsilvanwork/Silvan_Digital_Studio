@@ -13,8 +13,8 @@ describe('review set handoff', () => {
 
   it('localizes the selection, keeps the brief, and ignores sets for other services', () => {
     expect(buildContactMessage('de', 'reviews', undefined, '', 'set-logo')).toContain('Set mit Logo (CHF 149');
-    expect(buildContactMessage('en', 'reviews', undefined, 'My brief', 'set-plus')).toMatch(/Selected set: Set Plus \([^\n]+\)\.[\s\S]+My brief/);
-    expect(buildContactMessage('en', 'websites', 'standard', '', 'set-plus')).not.toContain('Set Plus');
+    expect(buildContactMessage('en', 'reviews', undefined, 'My brief', 'set-plus')).toMatch(/Selected set: Plus set \([^\n]+\)\.[\s\S]+My brief/);
+    expect(buildContactMessage('en', 'websites', 'standard', '', 'set-plus')).not.toContain('Plus set');
   });
 });
 

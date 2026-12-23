@@ -406,7 +406,7 @@ export const en = {
         },
         {
           question: "I have no Google listing yet. Does it still work?",
-          answer: "Yes. I set up your Google Business Profile, on its own or as part of Set Plus. Customers can only review you once the listing is confirmed.",
+          answer: "Yes. I set up your Google Business Profile, on its own or in the Plus set. Customers can only review you once the listing is confirmed.",
           link: { label: "Set up a Google Business Profile", href: "/presence" },
         },
         {
@@ -431,7 +431,7 @@ export const en = {
         "features": [
           "Check an existing listing or set up a new one",
           "Check opening hours, address and phone number with you",
-          "Add your services and photos and record the changes"
+          "add your services and photos, and record the changes"
         ]
       }
     ],
@@ -458,8 +458,8 @@ export const en = {
       {
         "id": "update",
         "label": "03",
-        "title": "Update and summary",
-        "description": "With a summary of what changed."
+        "title": "Update and check",
+        "description": "You then get a list of what has changed."
       }
     ],
     "ctaLabel": "Free first consultation",
@@ -473,7 +473,7 @@ export const en = {
         },
         {
           "question": "I already have a listing. Is a check worth it?",
-          "answer": "Yes, if details are missing, out of date or different from your website. We compare the listing with the details you confirm."
+          "answer": "Yes, if details are missing, out of date or different from your website. I compare the listing with the details you confirm."
         },
         {
           "question": "Will I appear higher on Google afterwards?",
@@ -579,7 +579,7 @@ export const en = {
   work: {
     "eyebrow": "Work",
     "title": "See what your website could look like.",
-    "intro": "I built these four websites for fictional businesses. Click through them and try how customers find a service and prepare an enquiry.",
+    "intro": "I built these four websites for fictional businesses. Click through them and see how customers find a service and prepare an enquiry.",
     "conceptLabel": "Fictional example project",
     "projectInfoLabel": "About the project",
     "categoryLabel": "Business type",

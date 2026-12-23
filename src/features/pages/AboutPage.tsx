@@ -62,7 +62,7 @@ const copy = {
       { title: 'Your access stays yours', text: 'I only work with the access you give me. You keep your passwords to yourself.' },
       { title: 'Nothing without your approval', text: 'You review everything at your own pace. Nothing goes live or into use until you approve it.' },
     ],
-    personTitle: 'About me as a person',
+    personTitle: 'Who I am',
     person: [
       { title: 'IT apprentice', text: 'I am training as an IT specialist and attend the TBZ vocational school in Zurich.' },
       { title: 'From Boppelsen', text: 'I am happy to visit you in the Furttal and the Zurich area. Otherwise we work together by phone and video, anywhere in Switzerland.' },

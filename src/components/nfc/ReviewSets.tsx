@@ -20,6 +20,7 @@ export function ReviewSets({ locale }: { readonly locale: Locale }) {
       <p className={styles.contents}>{set.contents}</p>
       <p className={styles.text}>{set.text}</p>
       {set.customPrice ? <p className={styles.text}>{copy.customDesignLabel} <span className={styles.nowrap}>{set.customPrice}</span></p> : null}
+      {set.pictured ? <p className={styles.pictured}>{set.pictured}</p> : null}
       {set.badge ? <p className={styles.advice}>{set.badge}</p> : null}
       <Link className={set.badge ? styles.primary : styles.secondary} href={localizePath(`/contact?service=reviews&set=${set.id}`, locale)} aria-label={`${copy.setLink}: ${set.name}`}>{copy.setLink}<Arrow /></Link>
     </li>)}</ul>

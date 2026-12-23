@@ -34,10 +34,8 @@ const flows = {
     await page.waitForTimeout(3000);
   } },
   'cafe-vogel': { async run(page, base) {
-    await page.goto(`${base}/kontakt/`, { waitUntil: 'networkidle' });
-    await page.locator('#persons').selectOption({ index: 2 });
-    await page.locator('#date').fill(date);
-    await pick(page, '#time');
+    await page.goto(`${base}/#torte`, { waitUntil: 'networkidle' });
+    await page.locator('#torte').evaluate(section => scrollTo({ top: section.getBoundingClientRect().top + scrollY - 40, behavior: 'instant' }));
   } },
   'salon-lumiere': { async run(page, base) {
     await page.goto(`${base}/leistungen/`, { waitUntil: 'networkidle' });
@@ -100,7 +98,7 @@ async function capture(slug) {
   const flow = await open(1100, 860, 1.5);
   await flow.route('**/*', route => ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
   await flows[slug].run(flow, base);
-  if (slug === 'cafe-vogel' || slug === 'salon-lumiere') await flow.locator('form').first().evaluate(form => scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 190), behavior: 'instant' }));
+  if (slug === 'salon-lumiere') await flow.locator('form').first().evaluate(form => scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 190), behavior: 'instant' }));
   await flow.evaluate(() => document.activeElement?.blur());
   await settle(flow);
   record('workflow', await write(flow, {}, `${output}/${slug}-workflow-de.webp`, 84));

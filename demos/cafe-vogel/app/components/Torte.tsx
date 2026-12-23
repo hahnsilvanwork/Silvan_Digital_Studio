@@ -46,7 +46,7 @@ export default function Torte() {
   const [flavour, setFlavour] = useState<Flavour>("himbeer");
   const [text, setText] = useState("Alles Gute!");
   return (
-    <section className="cake-order" aria-labelledby="torte-titel">
+    <section className="cake-order" id="torte" aria-labelledby="torte-titel">
       <div className="wrap cake-grid">
         <Cake people={people} flavour={flavour} text={text} />
         <div className="cake-form">

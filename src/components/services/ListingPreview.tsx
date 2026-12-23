@@ -6,7 +6,7 @@ import styles from './google-listing.module.css';
 const copy = {
   de: {
     before: 'Vorher', after: 'Nachher', query: 'velowerkstatt spurwerk', name: 'Spurwerk Veloatelier', kind: 'Fahrradgeschäft in Musterstadt',
-    addPhotos: 'Fotos hinzufügen', photoAlt: 'Ladenfoto mit Werkbank und zwei Velos im Google-Profil',
+    addPhotos: 'Fotos hinzufügen', photoAlt: 'Drei Fotos im Google-Profil: die Werkstatt und zwei Velos',
     open: 'Geöffnet', closes: 'Schliesst um 18:30', call: 'Anrufen', route: 'Route', website: 'Website', save: 'Speichern',
     address: 'Beispielstrasse 14, 8000 Musterstadt', saturday: 'Samstag', wrong: '09:00–16:00', right: '09:00–12:00', outdated: 'stimmt nicht mehr',
     addPhone: 'Telefonnummer hinzufügen', addSite: 'Website hinzufügen', claim: 'Inhaber dieses Unternehmens?', services: 'Reparatur, Service, Occasionen',
@@ -16,7 +16,7 @@ const copy = {
   },
   en: {
     before: 'Before', after: 'After', query: 'spurwerk bike workshop', name: 'Spurwerk Veloatelier', kind: 'Bicycle shop in Musterstadt',
-    addPhotos: 'Add photos', photoAlt: 'Shop photo with a workbench and two bicycles in the Google profile',
+    addPhotos: 'Add photos', photoAlt: 'Three photos in the Google profile: the workshop and two bicycles',
     open: 'Open', closes: 'Closes 18:30', call: 'Call', route: 'Directions', website: 'Website', save: 'Save',
     address: 'Beispielstrasse 14, 8000 Musterstadt', saturday: 'Saturday', wrong: '09:00–16:00', right: '09:00–12:00', outdated: 'no longer correct',
     addPhone: 'Add phone number', addSite: 'Add website', claim: 'Own this business?', services: 'Repairs, service, used bikes',
@@ -52,12 +52,12 @@ export function ListingPreview({ locale }: { readonly locale: Locale }) {
           <p><Icon name="search" size={20} />{c.query}</p>
         </div>
         {good
-          ? <Image className={styles.photo} src="/images/home/profil-spurwerk.webp" width={1400} height={620} quality={88} sizes="(min-width: 64rem) 560px, 92vw" alt={c.photoAlt} />
+          ? <Image className={styles.photo} src="/images/home/profil-spurwerk.webp" width={1720} height={760} quality={88} sizes="(min-width: 64rem) 560px, 92vw" alt={c.photoAlt} />
           : <p className={styles.noPhoto}><Icon name="photo" size={28} />{c.addPhotos}</p>}
         <div className={styles.head}>
           <strong>{c.name}</strong>
           <span>{c.kind}</span>
-          {good ? <span><b>{c.open}</b> · {c.closes}</span> : null}
+          {good ? <span><b>{c.open}</b> · {c.closes}</span> : <span className={styles.claim}>{c.claim}</span>}
         </div>
         <ul className={styles.actions}>{(good ? ['call', 'route', 'website', 'save'] as const : ['route', 'save'] as const).map(name => <li key={name}><span><Icon name={name} /></span>{c[name]}</li>)}</ul>
         <ul className={styles.rows}>
@@ -65,7 +65,6 @@ export function ListingPreview({ locale }: { readonly locale: Locale }) {
           <Row icon="time">{c.saturday} {good ? c.right : <b>{c.wrong}, {c.outdated}</b>}</Row>
           <Row icon="call" add={!good}>{good ? '044 000 00 00' : c.addPhone}</Row>
           <Row icon={good ? 'tool' : 'website'} add={!good}>{good ? c.services : c.addSite}</Row>
-          {good ? null : <Row icon="save" add>{c.claim}</Row>}
         </ul>
       </div>
       <ul className={styles.points}>{(good ? c.gains : c.problems).map(point => <li key={point}>{point}</li>)}</ul>

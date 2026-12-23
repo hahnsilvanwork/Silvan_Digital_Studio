@@ -10,16 +10,16 @@ const copy = {
   de: {
     title: 'Was ein Kunde zurückmeldet',
     points: [
-      { title: 'Angenehme Zusammenarbeit', text: 'Mit mir zu arbeiten war angenehm.' },
+      { title: 'Angenehme Zusammenarbeit', text: 'Der Kunde beschreibt die Zusammenarbeit als angenehm.' },
       { title: 'Schnelle Antworten', text: 'Die Kommunikation war einfach, Antworten kamen rasch.' },
       { title: 'Gute Qualität', text: 'So beurteilt der Kunde das Ergebnis.' },
     ],
     source: 'Rückmeldung eines Kunden, für den ich NFC-Karten mit eigenem Design gemacht habe. Sinngemäss zusammengefasst, ohne Namen.',
   },
   en: {
-    title: 'What a customer reports back',
+    title: 'What a customer told me',
     points: [
-      { title: 'Pleasant to work with', text: 'I was pleasant to work with.' },
+      { title: 'Pleasant to work with', text: 'The customer describes working with me as pleasant.' },
       { title: 'Quick replies', text: 'Communication was easy and answers came quickly.' },
       { title: 'Good quality', text: 'That is how the customer rates the result.' },
     ],

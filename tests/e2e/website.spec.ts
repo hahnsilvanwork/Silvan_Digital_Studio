@@ -19,7 +19,7 @@ const inked = (canvas: Locator, at = .5) => canvas.evaluate((element: HTMLCanvas
 
 for (const [prefix, words] of [
   ['', { set: 'Set mit Logo', review: 'Anfrage prüfen', change: 'Auswahl ändern', group: 'Anfrage weitergeben', copy: 'Anfragetext kopieren', after: 'Nachher', before: 'Vorher', confirm: 'Termin bestätigen', card: 'Diese Karte anfragen' }],
-  ['/en', { set: 'Set with logo', review: 'Review your enquiry', change: 'Change selection', group: 'Continue with your enquiry', copy: 'Copy enquiry text', after: 'After', before: 'Before', confirm: 'Confirm appointment', card: 'Enquire about this card' }],
+  ['/en', { set: 'Logo set', review: 'Review your enquiry', change: 'Change selection', group: 'Continue with your enquiry', copy: 'Copy enquiry text', after: 'After', before: 'Before', confirm: 'Confirm appointment', card: 'Enquire about this card' }],
 ] as const) {
   const name = prefix || 'de';
 

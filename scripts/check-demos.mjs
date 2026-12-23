@@ -10,7 +10,7 @@ const pages = {
   cafe: ['/', '/speisekarte/', '/ueber-uns/', '/kontakt/'],
   salon: ['/', '/leistungen/', '/ueber-uns/', '/kontakt/'],
   schreinerei: ['/', '/leistungen/', '/holz/', '/planer/'],
-  spurwerk: ['/', '/velos/', '/velos/petrol/', '/velos/rennvelo/', '/velos/himmel/', '/anmelden/'],
+  spurwerk: ['/', '/velos/', '/velos/creme/', '/velos/rennvelo/', '/velos/himmel/', '/anmelden/'],
 };
 const browser = await playwright[engine].launch();
 let bad = 0, count = 0;

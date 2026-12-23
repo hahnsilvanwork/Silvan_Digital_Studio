@@ -37,8 +37,8 @@ main > .breit { padding-top: var(--luft); }
 .marke { display: inline-flex; padding-block: 7px; color: var(--akzent); }
 .seitenwahl { display: none; }
 .kopf-tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
-.tabs { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--linie); }
-.tabs a { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 60px; font-size: .9375rem; line-height: 1.2; font-weight: 600; text-decoration: none; }
+.tabs { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--linie); }
+.tabs a { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 60px; overflow: hidden; text-overflow: clip; font-size: min(.9375rem, 4.4vw); line-height: 1.2; font-weight: 600; text-decoration: none; }
 .tabs a[aria-current] { color: var(--akzent); box-shadow: inset 0 4px 0 var(--akzent); }
 .tabs :focus-visible { outline-offset: -4px; }
 @media (min-width: 1000px) {
@@ -171,7 +171,7 @@ main > .anmeldung { padding-top: clamp(16px, 3vw, 40px); }
 .kurzliste input, .tage input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .kurzliste label:has(:checked), .tage label:has(:checked) { border-color: var(--akzent); background: var(--akzent); color: #fff; } .kurzliste label:has(:focus-visible), .tage label:has(:focus-visible) { outline: 3px solid var(--akzent); outline-offset: 3px; }
 .zwischen { margin-top: 12px; }
-.tage > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; min-height: 66px; margin-top: 10px; }
+.tage > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(8.5rem, calc(50% - 4px)), 1fr)); gap: 8px; min-height: 66px; margin-top: 10px; }
 .tage label { border-radius: var(--rund); position: relative; min-height: 66px; padding: 9px 14px; border: 1px solid #76898c; font-weight: 600; line-height: 1.3; cursor: pointer; } .tage small { display: block; font-size: 1.0625rem; font-weight: 400; }
 .feld { display: grid; gap: 8px; align-content: start; } .paar { display: grid; gap: 24px; }
 .feld input, .feld textarea { width: 100%; min-height: 54px; padding: 12px 14px; border: 1px solid #76898c; border-radius: var(--rund); background: #fff; } .feld ::placeholder { color: #6b7176; opacity: 1; }
@@ -179,7 +179,7 @@ main > .anmeldung { padding-top: clamp(16px, 3vw, 40px); }
 .klein:not(.knopf) { color: var(--grau); font-size: 1.0625rem; } form .knopf { justify-self: start; }
 .gewaehlt { border-radius: var(--rund); padding: 16px 18px; background: var(--hell); }
 .beleg { max-width: 46rem; margin-top: 24px; } .beleg div { display: grid; gap: 2px 20px; padding: 12px 0; border-top: 1px solid var(--linie); } .beleg dt { color: var(--grau); } .beleg dd { font-weight: 600; overflow-wrap: anywhere; } .ende { margin: 20px 0; }
-@media (min-width: 600px) { .paar { grid-template-columns: 1fr 1fr; } .tage > div { grid-template-columns: repeat(5, 1fr); } .tage label { padding-inline: 10px; } .beleg div { grid-template-columns: 9rem 1fr; } }
+@media (min-width: 600px) { .paar { grid-template-columns: 1fr 1fr; } .tage > div { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); } .tage label { padding-inline: 10px; } .beleg div { grid-template-columns: 9rem 1fr; } }
 .fehlt { display: grid; gap: 20px; justify-items: start; align-content: start; min-height: 55svh; }
 
 .fuss { margin-top: var(--luft); padding-block: 48px calc(102px + env(safe-area-inset-bottom)); background: var(--dunkel); color: #fff; } .laden + .fuss, main:has(> .laden:last-child) + .fuss { margin-top: 0; }

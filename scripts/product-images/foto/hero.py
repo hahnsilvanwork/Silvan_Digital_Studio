@@ -1,6 +1,6 @@
 from setz import *
 # Startbild: Laptop im Foto, davor der Aufsteller aus dem 3D-Programm (massstaeblich, gleiche Blickhoehe)
-compose('tisch',B+'scr/spurwerk.png',B+'h0.png',width=4600)
+compose('tisch',B+'s18/holz.png',B+'h0.png',width=4600)
 im=cv2.imread(B+'h0.png').astype(np.float32); s=cv2.imread(B+'../blender/out/steller.png',-1); print(s.shape)
 a=s[...,3]; ys,xs=np.where(a>250); print(xs.min(),xs.max(),ys.min(),ys.max())
 h=860; k=h/(ys.max()-ys.min()); s=cv2.resize(s.astype(np.float32),None,fx=k,fy=k,interpolation=cv2.INTER_AREA); cx=(xs.min()+xs.max())/2*k; by=ys.max()*k

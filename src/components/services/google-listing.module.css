@@ -22,8 +22,14 @@
 .rows li[data-add='true'] { color: #1967d2; }
 .rows li[data-add='true'] svg { color: #80868b; }
 .rows b { color: #b3261e; font-weight: 500; }
-.points { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.45; }
-.points li { padding-block: .375rem; border-block-end: 1px solid #c9d3e2; }
-.listing[data-good='true'] .points { font-weight: 550; }
+.claim { color: #1967d2; }
+.points { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; font-weight: 550; line-height: 1.45; }
+.points li { padding-block: .625rem; border-block-end: 1px solid #c9d3e2; }
 .caption { margin-block-start: 1.5rem; color: #46557a; font-size: 1rem; line-height: 1.45; }
-@media (min-width: 56rem) { .listings { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); } }
+@media (min-width: 56rem) {
+  /* Heading, panel and each of the three points share one row on both sides. */
+  .listings { grid-template-columns: var(--home-split); grid-template-rows: auto auto repeat(3, auto); gap: 0 var(--home-gap); }
+  .listing { grid-row: span 5; grid-template-rows: subgrid; gap: 0; align-content: stretch; }
+  .listing h3, .panel { margin-block-end: 1rem; }
+  .points { grid-row: span 3; grid-template-rows: subgrid; }
+}

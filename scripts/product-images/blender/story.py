@@ -1,5 +1,5 @@
 import sys,os,json; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from lib import *
+from iphone import *
 from bpy_extras.object_utils import world_to_camera_view as wcv
 l=sys.argv[1]; frames=sys.argv[2]; size=int(sys.argv[3]); q=int(sys.argv[4]); out=sys.argv[5]; os.makedirs(out,exist_ok=True)
 N=36
@@ -25,7 +25,7 @@ c=plate('chip','sq',.8,.8,.12,.06,mat('ch','#15171c',.25,coat=.4),mat('ch2','#15
 pd=plate('pad','sq',1.15,1.05,.04,.08,cop,cop,0,parent=L['inlay']); pd.location=(.1,-1.3,.032)
 plate('p','round',8,8,.1,1,mat('print',image=ART+f'vogelg-{l}.png',rough=.4,coat=.35),mat('pe','#f0f0ee',.3,coat=.4),.03,parent=L['print'])
 gl=mat('cover','#bcd6f3',.05,coat=1); next(n for n in gl.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Alpha'].default_value=.3; cov=plate('c','round',8,8,.05,1,gl,gl,.015,parent=L['cover'])
-ph=phone(ART+f'sl-{l}-0.png'); scr=bpy.data.objects[ph['screen']].data.materials[0].node_tree; tex=next(n for n in scr.nodes if n.type=='TEX_IMAGE')
+ph=iphone(ART+f'sl-{l}-0.png',colour='#b7cbe8',gloss=.09); scr=bpy.data.objects[ph['screen']].data.materials[0].node_tree; tex=next(n for n in scr.nodes if n.type=='TEX_IMAGE')
 imgs=[bpy.data.images.load(ART+f'sl-{l}-{i}.png') for i in range(25)]
 cam=camera((0,-46,34),(0,0,0),70)
 # x y rz spread | phone x y z rx ry rz | screen | camera distance, target x y z
@@ -53,11 +53,11 @@ def pose(f):
     for ob in ph.children_recursive: ob.hide_render=v['px']>24
     tg=Vector((v['tx'],v['ty'],v['tz'])); cam.location=tg+dirv*v['d']; cam.rotation_euler=(-dirv).to_track_quat('-Z','Y').to_euler()
     bpy.context.view_layer.update()
-    low=min((ph.matrix_world@Vector((x,y,-.8))).z for x in (-3.6,3.6) for y in (-7.45,7.45)); top=L['cover'].matrix_world.translation.z+.07
+    low=min((ph.matrix_world@Vector((x,y,-1.3))).z for x in (-3.6,3.6) for y in (-7.45,7.45)); top=L['cover'].matrix_world.translation.z+.07
     # overlap in plan view only matters where phone and card share x/y
     near=min(math.hypot(p.x-v['x'],p.y-v['y']) for p in [ph.matrix_world@Vector((a*.36,b*.745,0)) for a in range(-10,11,2) for b in range(-10,11)])
     if near<4.1:
-        gap=min(p.z for p in [ph.matrix_world@Vector((a*.36,b*.745,-.8)) for a in range(-10,11,2) for b in range(-10,11)] if math.hypot(p.x-v['x'],p.y-v['y'])<4.1)-top; clear=min(clear,gap)
+        gap=min(p.z for p in [ph.matrix_world@Vector((a*.36,b*.75,-1.3)) for a in range(-10,11,2) for b in range(-10,11)] if math.hypot(p.x-v['x'],p.y-v['y'])<4.1)-top; clear=min(clear,gap)
         if gap<.25: print('NAH',f,round(gap,2))
     if o>.6:
         r=[]
@@ -73,4 +73,4 @@ if frames=='all':
     pt=next(n for n in bpy.data.materials['print'].node_tree.nodes if n.type=='TEX_IMAGE')
     for n in ('menu','book'):
         pt.image=bpy.data.images.load(ART+('vogel' if n=='menu' else 'lumiere')+f'-{l}.png')
-        pose(3*N); tex.image=bpy.data.images.load(ART+f's-{n}-{l}.png'); render(f'{out}/e-{n}.png')
+        pose(3*N); tex.image=bpy.data.images.load(ART+f's-{n}.png'); render(f'{out}/e-{n}.png')

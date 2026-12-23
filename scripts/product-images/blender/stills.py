@@ -1,16 +1,21 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from lib import *
+from iphone import *
 OUT=B+'/out/'; Q=int(os.environ.get('Q','64')); K=float(os.environ.get('K','.5')); only=[]
 def put(o,x,y,rz=0,z=.0): o.location=(x,y,z); o.rotation_euler[2]=math.radians(rz); return o
 def base(w,h,tex='oak_veneer_01',tile=44,rot=90,bright=1.45,sat=.62,az=128,el=42,sun_s=3.3,env=.8,win=(2,2),gob=True,scale=34):
     reset(int(w*K),int(h*K),Q); world('photo_studio_loft_hall.hdr',env,40); table(tex,tile=tile,rot=rot,bright=bright,sat=sat)
     d=sun(az,el,sun_s,1.8)
     if gob: window_shadow(d,(*win,0),scale)
+def karte(art,shape='round',edge='#141519',S=8.0):
+    # bedruckter Kern unter klarer, gewoelbter Schicht
+    e=bpy.data.objects.new('karte',None); bpy.context.scene.collection.objects.link(e); r=S*.075; sh='round' if shape=='round' else 'sq'
+    plate('kern',sh,S-.1,S-.1,.22,r,mat('druck',image=ART+art+'.png',rough=.45),mat('rand',edge,.35,coat=.4),.03,parent=e)
+    k=mat('klar','#ffffff',.1,trans=1,ior=1.3); d=plate('harz',sh,S,S,.12,r+.02,k,k,.07,parent=e); d.location.z=.205; d.visible_shadow=False; return e
 def ph(screen,x,y,z,rx,rz,ry=0,em=1.0):
-    p=phone(ART+f's-{screen}.png',em); p.location=(x,y,z); p.rotation_euler=(math.radians(rx),math.radians(ry),math.radians(rz)); return p
-def set_start(l): base(1600,1200); put(stand('white'),-4.6,2.2,13); put(card(f'plain-black-{l}'),5.0,-1.2,-8); camera((0,-52,36),(-.1,1.0,4.7),79,2.8,(1,-2,3)); 
-def set_logo(l): base(1600,1200); put(stand('black'),-6.6,2.6,14); put(card(f'logo-black-{l}'),2.6,-3.2,6); put(card(f'logo-black-{l}'),8.8,4.6,-10); camera((0,-52,36),(.7,1.2,4.3),76,2.8,(1,-2,2))
-def set_plus(l): base(1600,1200); put(stand('white'),-10.2,3.4,16); put(card(f'logo-black-{l}'),-2.0,-4.6,5); put(card(f'logo-black-{l}'),1.2,6.2,-6); ph(f'profil-{l}',9.4,.4,.85,0,-9); camera((0,-52,42),(-.2,1.2,2.6),72,3.2,(0,-3,1))
+    p=iphone(ART+f's-{screen}.png',em,colour='#b0c7e8',gloss=.07); p.location=(x,y,z); p.rotation_euler=(math.radians(rx),math.radians(ry),math.radians(rz)); return p
+def set_start(l): base(1600,1200); put(stand('white'),-4.6,2.2,13); put(karte(f'plain-black-{l}'),5.0,-1.2,-8); camera((0,-52,36),(-.1,1.0,4.7),79,2.8,(1,-2,3))
+def set_logo(l): base(1600,1200); put(stand('black'),-6.6,2.6,14); put(karte(f'holzraing-{l}','sq','#1b2022'),2.4,-3.4,6); put(karte(f'holzraing-{l}','sq','#1b2022'),9.2,5.4,-10); camera((0,-52,36),(.7,1.2,4.3),76,2.8,(1,-2,2))
+def set_plus(l): base(1600,1200); put(stand('white'),-10.2,3.4,16); put(karte(f'lumiereg-{l}',edge='#5a1b2a'),-2.0,-4.6,5); put(karte(f'lumiereg-{l}',edge='#5a1b2a'),1.2,6.2,-6); ph(f'lumiere-{l}',10.0,.4,1.29,0,-9); camera((0,-52,42),(0,1.2,2.6),71,3.2,(0,-3,1))
 def range_(l): base(1600,1200); put(stand('black'),-9.6,4.2,16); put(card(f'vogel-{l}',edge='#f2f2f0'),-1.4,-3.8,4); put(card(f'spurwerk-{l}','sq',edge='#f5821f'),6.6,4.8,-10); put(card(f'lumiere-{l}',edge='#5a1b2a'),8.6,-5.4,8); camera((0,-52,42),(-.4,.8,2.4),72,3.4,(0,-2,1))
 def tap(l): # service picture: phone held over a card, seen close
     base(1600,1200,win=(4,2)); put(card(f'logo-black-{l}'),-3.4,-.6,8); ph(f'review-{l}',5.4,.6,3.2,14,-16,-10); camera((-1,-40,34),(.9,-.2,1.2),72,2.4,(-2,-3,1))

@@ -1,3 +1,12 @@
+# Fourth review round, 2026-12-23 (governs over everything below)
+- Nothing lies on top of a hero picture. The caption stands below the whole picture, on the navy ground.
+- The phone is always an iPhone 18 Pro in light blue (own 3D model, `scripts/product-images/blender/iphone.py`). No other phone, no Apple pictures.
+- Home hero and first example: Schreinerei Holzrain. Websites hero: Café Vogel. Spurwerk is petrol, mint and white, never orange.
+- Cards look like printed cards under a clear glossy layer with one soft reflection.
+- Set pictures: the plain set shows a plain card; sets with a logo show Holzrain and Lumière and say so below the picture.
+- Comparisons share one grid: heading, panel and every point sit on the same row, in the same weight.
+- About: text and portrait form one block, the portrait ends on the right content edge.
+
 # Second overhaul, 2026-12-23 (governs over everything below)
 Owner: must not look AI-made; pictures matter most. Kept: Geist, navy/white/gold, village horizon, 4:5 portrait, hero headline.
 

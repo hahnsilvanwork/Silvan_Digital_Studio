@@ -50,8 +50,8 @@ export const projects: readonly Project[] = [
     "name": "Café & Konditorei Vogel",
     "year": "2026",
     "image": {
-      "de": "/images/projects/cafe-vogel-retina.webp?v=20261223c",
-      "en": "/images/projects/cafe-vogel-retina.webp?v=20261223c"
+      "de": "/images/projects/cafe-vogel-retina.webp?v=20261223d",
+      "en": "/images/projects/cafe-vogel-retina.webp?v=20261223d"
     },
     "demoUrl": "https://silvan-demo-cafe-vogel.vercel.app",
     "status": "demo-concept",
@@ -60,21 +60,21 @@ export const projects: readonly Project[] = [
         "category": "Café & Konditorei",
         "seoTitle": "Café & Konditorei Vogel: Beispiel-Website | SILVAN",
         "tagline": "Was gibt es, und ist gerade offen?",
-        "seoDescription": "Beispiel-Website für ein fiktives Café mit Konditorei: Speisekarte mit Preisen, aktuelle Öffnungszeiten und eine Tischanfrage zum Ausprobieren.",
+        "seoDescription": "Beispiel-Website für ein fiktives Café mit Konditorei: Theke mit Preisen, aktuelle Öffnungszeiten, Tischanfrage und ein Tortenplaner zum Ausprobieren.",
         "challenge": "Gäste wollen meistens zwei Dinge wissen: Was gibt es, und ist gerade offen? Beides soll ohne Suchen sichtbar sein, auch unterwegs auf dem Handy.",
-        "approach": "Ein Blick ins Café, daneben steht, ob es gerade offen ist. Direkt darunter führen Frühstück, Gebäck, Torten und Kaffee mit Preis zur Speisekarte. Die Blaumeise aus dem Namen sitzt mit im Bild.",
-        "outcome": "Gäste sehen Karte, Preise und Öffnungszeiten sofort und können eine Tischanfrage vorbereiten.",
-        "imageAlt": "Startseite des fiktiven Café Vogel mit Blick auf die Theke und den Preisen für Frühstück, Gebäck, Torten und Kaffee"
+        "approach": "Die Startseite ist die Theke: Gipfeli, Brot und Torten stehen mit Preis auf dem Holzbrett. Tippt man etwas an, hüpft die Blaumeise hin. Oben steht, ob gerade offen ist, und im Tortenplaner stellt man die eigene Torte zusammen.",
+        "outcome": "Gäste sehen Preise und Öffnungszeiten sofort. Sie fragen einen Tisch an oder planen eine Torte und schicken sie gleich mit.",
+        "imageAlt": "Startseite des fiktiven Café Vogel mit Gipfeli, Brot, Cappuccino und Torten auf einer Theke, dazu die Preise und eine Blaumeise"
       },
       "en": {
         "category": "Café & patisserie",
         "seoTitle": "Café & Konditorei Vogel: Example Website | SILVAN",
         "tagline": "What is on the menu, and is it open now?",
-        "seoDescription": "An example website for a fictional café and patisserie: a menu with prices, current opening hours and a table enquiry to try. Demo in German.",
+        "seoDescription": "An example website for a fictional café and patisserie: a counter with prices, current opening hours, a table enquiry and a cake planner. Demo in German.",
         "challenge": "Guests usually want to know two things: what is on the menu, and is it open right now? Both should be visible without searching, including on a phone.",
-        "approach": "A view into the café, and next to it whether it is open right now. Just below, breakfast, pastries, cakes and coffee lead to the menu with prices. The blue tit from the name sits in the picture.",
-        "outcome": "Guests see the menu, prices and opening hours straight away and can prepare a table enquiry.",
-        "imageAlt": "German-language home page of the fictional Café Vogel with a view of the counter and prices for breakfast, pastries, cakes and coffee"
+        "approach": "The home page is the counter: croissants, bread and cakes stand on a wooden shelf with their prices. Tap one and the blue tit hops over to it. The top line says whether the café is open, and a planner lets guests put together their own cake.",
+        "outcome": "Guests see prices and opening hours straight away. They ask for a table or plan a cake and send it along.",
+        "imageAlt": "German-language home page of the fictional Café Vogel with a croissant, bread, cappuccino and cakes on a counter, their prices and a blue tit"
       }
     }
   },
@@ -106,7 +106,7 @@ export const projects: readonly Project[] = [
         "seoDescription": "An example website for a fictional hair salon: browse hairstyles, compare price and duration and request an appointment. Demo in German.",
         "challenge": "People often have a picture in mind when they go to the hairdresser, but not the technical term. Price and duration should still be clear at once.",
         "approach": "Large photographs show four hairstyles. Tap one to see the service, price and duration. The full price list follows, and every line leads straight to the enquiry.",
-        "outcome": "Visitors choose a hairstyle or service and one of the next open days. All of it is then already in the enquiry.",
+        "outcome": "Visitors choose a hairstyle or service and one of the next open days. Everything is then already filled in on the enquiry form.",
         "imageAlt": "German-language home page of the fictional Salon Lumière with four hairstyles to choose from"
       }
     }
@@ -116,8 +116,8 @@ export const projects: readonly Project[] = [
     "name": "Spurwerk Veloatelier",
     "year": "2026",
     "image": {
-      "de": "/images/projects/spurwerk-retina.webp?v=20261223c",
-      "en": "/images/projects/spurwerk-retina.webp?v=20261223c"
+      "de": "/images/projects/spurwerk-retina.webp?v=20261223d",
+      "en": "/images/projects/spurwerk-retina.webp?v=20261223d"
     },
     "demoUrl": "https://silvan-demo-spurwerk.vercel.app/",
     "status": "demo-concept",
@@ -125,22 +125,22 @@ export const projects: readonly Project[] = [
       "de": {
         "category": "Veloatelier & Werkstatt",
         "seoTitle": "Spurwerk Veloatelier: Beispiel-Website | SILVAN",
-        "tagline": "Velo kaputt? Der Preis steht nach drei Klicks da.",
-        "seoDescription": "Beispiel-Website für ein fiktives Veloatelier: Reparaturpreis selbst ausrechnen, Occasionen ansehen und das Velo anmelden.",
+        "tagline": "Velo kaputt? Antippen, was klemmt, und der Preis steht da.",
+        "seoDescription": "Beispiel-Website für ein fiktives Veloatelier: am Velo antippen, was klemmt, den Preis sehen und die Reparatur anmelden.",
         "challenge": "Wer ein kaputtes Velo hat, will wissen: Was kostet das, und wann ist es fertig? Fachwörter kennt kaum jemand.",
-        "approach": "Die Startseite fragt in Alltagssprache, was nicht mehr geht. Beim Antippen rechnet der Preis mit. Darunter stehen aufgefrischte Occasionen mit der passenden Körpergrösse.",
+        "approach": "Die Startseite zeigt ein Velo. Man tippt an, was klemmt: Bremsen, Kette oder Reifen. Der Preis rechnet sofort mit. Darunter stehen aufgefrischte Occasionen mit der passenden Körpergrösse.",
         "outcome": "Besucher stellen ihre Reparatur zusammen, sehen den Preis und melden das Velo an. Die Auswahl steht schon in der Anmeldung.",
-        "imageAlt": "Startseite des fiktiven Spurwerk Veloateliers in Orange mit einem Mechaniker an der Arbeit"
+        "imageAlt": "Startseite des fiktiven Spurwerk Veloateliers mit einem mintgrünen Velo, an dem sich Bremsen, Kette und Reifen antippen lassen"
       },
       "en": {
         "category": "Bicycle shop & workshop",
         "seoTitle": "Spurwerk Veloatelier: Example Website | SILVAN",
-        "tagline": "Broken bike? See the price in three clicks.",
-        "seoDescription": "An example website for a fictional bicycle workshop: work out a repair price, browse used bikes and register a bike. Demo in German.",
+        "tagline": "Broken bike? Tap what is wrong and see the price.",
+        "seoDescription": "An example website for a fictional bicycle workshop: tap the faulty part, see the price and book the repair. Demo in German.",
         "challenge": "People with a broken bike want to know what it costs and when it is ready. Hardly anyone knows the technical terms.",
-        "approach": "The home page asks in everyday words what no longer works. Each tap updates the price. Below it are refurbished used bikes with the body height they fit.",
-        "outcome": "Visitors put together their repair, see the price and register the bike. Their selection is already in the form.",
-        "imageAlt": "German-language home page of the fictional Spurwerk Veloatelier in orange with a mechanic at work"
+        "approach": "The home page shows a bicycle. Visitors tap what is wrong: brakes, chain or tyres. The price adds up straight away. Below are refurbished used bikes with the rider height they fit.",
+        "outcome": "Visitors put together their repair, see the price and book the bike in. Their selection is already in the form.",
+        "imageAlt": "German-language home page of the fictional Spurwerk Veloatelier with a mint green bicycle on which brakes, chain and tyres can be tapped"
       }
     }
   }

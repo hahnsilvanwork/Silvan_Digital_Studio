@@ -13,7 +13,7 @@ import styles from './home-opening.module.css';
 
 export { Arrow, PhoneIcon, localPhone } from '../editorial/icons';
 
-const featuredProject = projects.find(project => project.slug === 'spurwerk')!;
+const featuredProject = projects.find(project => project.slug === 'schreinerei')!;
 
 /** What each service looks like in use. */
 const pictures: Record<'/websites' | '/presence' | '/reviews' | '/automation', (locale: Locale) => string> = {
@@ -43,7 +43,7 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       byline={{ href: localizePath('/about', locale), name: copy.byline, role: copy.bylineRole }}
       photo
       visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${featuredProject.slug}`, locale)} aria-labelledby="home-demo-name home-demo-action" aria-describedby="home-demo-label">
-        <HeroPhoto src={`/images/home/start-${locale}.webp`} width={2400} height={1920} alt={copy.heroAlt} />
+        <HeroPhoto src={`/images/home/start-${locale}.webp`} width={2800} height={2240} alt={copy.heroAlt} />
         <HeroCaption id="home-demo" name={featuredProject.name} label={copy.demoLabel} action={copy.exampleCta} />
       </Link>}
     />

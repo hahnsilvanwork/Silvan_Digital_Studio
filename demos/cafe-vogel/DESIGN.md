@@ -2,13 +2,13 @@
 
 Stand: 23. Dezember 2026. Gilt nur für dieses Beispiel, nicht für die Hauptwebsite.
 
-**Idee:** Die Speisekarte ist die Startseite, und eine Blaumeise zeigt, was gerade passt.
+**Idee:** Die Startseite ist die Theke, und eine Blaumeise hüpft zu dem, was man antippt.
 
-- **Farben:** flächig und je mit fester Bedeutung: Frühstück Morgenblau `#bfe0f2`, Gebäck Pistazie `#cfe39c`, Torten Himbeere `#bd1c58`, Kaffee Mokka `#4b291d`. Text Nachtblau `#14274a` auf Weiss, Gelb `#ffd23f` nur für Gewähltes, Menü und Zusammenfassung. Hauptaktion immer Himbeere.
-- **Schrift:** Gabarito (lokal, OFL), 400 bis 800. Riesige Kategorienamen, sonst wenige Grössen.
-- **Die Meise** (`app/components/Bird.tsx`): sitzt in dem Band, das zur Uhrzeit passt, hüpft zum Band unter Maus oder Fokus und schläft, wenn das Café geschlossen ist. Auf der Speisekarte sitzt sie auf der Kategorie, die man gerade liest. Bei reduzierter Bewegung wechselt sie ohne Sprung.
-- **Öffnungszeiten** (`app/data/hours.ts`): «Jetzt geöffnet» oder «Jetzt geschlossen» wird erst im Browser in Zürcher Zeit berechnet, Zürcher Feiertage eingeschlossen.
-- **Preise:** eine Schreibweise über `formatPrice`: «CHF 4.50», «ab CHF 55.00», «auf Anfrage».
-- **Bilder:** scharfe Ausschnitte `mehl.webp`, `etagere.webp`, `tisch.webp` aus den vorhandenen Fotos.
-- **Anfrage:** Personen, Tag, Uhrzeit, Name, E-Mail. Danach «Stimmt alles?». Nichts wird versendet.
-- **Masse:** ein Raster, Radius 10 px, 2-px-Linien, keine Schatten oder Verläufe, Fliesstext 19 px, Tippflächen ab 44 px.
+- **Farben:** Tannengrün `#1f4b3a` für Titel und Hauptaktion, helles Mint `#edf3ef` für die Theke, Weiss. Gelb `#ffd95e` nur für kleine Hervorhebungen, Rosa nur beim Tortenplaner.
+- **Schrift:** Bree Serif für Titel und Marke, Cabin für alles andere (beide lokal, OFL).
+- **Die Meise:** hüpft zum gewählten Gebäck. Silvan gefällt sie ausdrücklich, sie bleibt. Bei reduzierter Bewegung wechselt sie ohne Sprung.
+- **Tortenplaner** (`app/components/Torte.tsx`, `#torte`): Personen, Geschmack und Text ändern Zeichnung und Preis sofort. Die Wahl geht in die Anfrage mit.
+- **Öffnungszeiten** (`app/data/hours.ts`): wird im Browser in Zürcher Zeit berechnet, Feiertage eingeschlossen.
+- **Preise:** eine Schreibweise über `formatPrice`.
+- **Anfrage:** nichts wird versendet.
+- **Masse:** Radius 4 px, keine Schatten oder Verläufe, Tippflächen ab 44 px.

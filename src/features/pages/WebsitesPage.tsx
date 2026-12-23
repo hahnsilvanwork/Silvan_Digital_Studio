@@ -35,7 +35,7 @@ export function WebsitesPage({ locale }: { readonly locale: Locale }) {
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
         photo
         visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${heroProject.slug}`, locale)} aria-labelledby="websites-demo-name websites-demo-action" aria-describedby="websites-demo-label">
-          <HeroPhoto src="/images/home/websites.webp" width={2200} height={1706} position="0% 50%" alt={copy.heroAlt} />
+          <HeroPhoto src="/images/home/websites.webp" width={2600} height={2016} position="0% 50%" alt={copy.heroAlt} />
           <HeroCaption id="websites-demo" name={heroProject.name} label={content.work.conceptLabel} action={common.exampleAction} />
         </Link>}
       />

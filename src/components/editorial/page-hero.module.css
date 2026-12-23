@@ -185,7 +185,9 @@
   .heroPhoto .title { margin-block-start: 1.25rem; }
   .heroPhoto .visual { position: relative; margin-inline: 0 calc(-1 * clamp(3rem, 4.5vw, 4.5rem)); margin-block-start: calc(-1 * clamp(3rem, 4.5vw, 4.5rem)); }
   .heroPhoto .photo { flex: 1; aspect-ratio: auto; min-block-size: 33rem; }
-  .heroPhoto .visualLink .caption { position: absolute; inset-inline-start: 0; inset-block-end: 0; gap: .25rem 2rem; min-block-size: 0; padding: .75rem 1.25rem .625rem 1.5rem; background: var(--hero-ink); }
+  /* The caption stands below the whole picture, never on top of a corner of it. */
+  .heroPhoto .visualLink { gap: .75rem; }
+  .heroPhoto .visualLink .caption { flex: none; margin-block-start: 0; min-block-size: 0; padding-inline: 0 clamp(3rem, 4.5vw, 4.5rem); }
 }
 @media (hover: hover) and (pointer: fine) { .visualLink .photo > img { transition: transform 700ms var(--ease-out); } .visualLink:hover .photo > img { transform: scale(1.02); } }
 @media (prefers-reduced-motion: no-preference) { .photo { animation: hero-fade 900ms var(--ease-out) 80ms backwards; } }

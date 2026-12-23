@@ -8,7 +8,7 @@ export function ProjectEvidence({project, locale}: {readonly project: Project; r
   // All example websites are in German.
   const language = 'de';
   const assets = manifest.filter(item => item.project === project.slug && item.locale === language);
-  const flowStart = { schreinerei: '/#planer', spurwerk: '/velos/', 'salon-lumiere': '/leistungen/' }[project.slug as string] ?? '/kontakt/';
+  const flowStart = { schreinerei: '/#planer', spurwerk: '/velos/', 'salon-lumiere': '/leistungen/', 'cafe-vogel': '/#torte' }[project.slug as string] ?? '/kontakt/';
   return <section className={styles.evidence} aria-labelledby={`evidence-${project.slug}`}>
     <h2 id={`evidence-${project.slug}`}>{locale === 'de' ? 'Ein Blick in die Website.' : 'A closer look at the website.'}</h2>
     <p className={styles.evidenceIntro}>{locale === 'de' ? 'Diese Ansichten zeigen die Beispiel-Website auf dem Handy und beim Vorbereiten einer Anfrage.' : `These screenshots show the example website on a phone and while preparing an enquiry. This example website is in German.`}</p>

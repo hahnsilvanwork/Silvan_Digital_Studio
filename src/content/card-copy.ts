@@ -37,7 +37,7 @@ export const cardCopy: Record<Locale, CardCopy> = {
     examplesTitle: 'So kann Ihre Karte aussehen', examplesIntro: 'Sechs Entwürfe für erfundene Betriebe. Ihre Karte bekommt Ihr eigenes Gesicht.',
     examples: [
       { id: 'vogel', opens: 'Speisekarte', business: 'Café', alt: 'Runde weisse Karte mit Blaumeise und dem Text Speisekarte' },
-      { id: 'spurwerk', opens: 'Google-Bewertung', business: 'Velowerkstatt', alt: 'Quadratische orange Karte mit der Frage Läuft dein Velo wieder?' },
+      { id: 'spurwerk', opens: 'Google-Bewertung', business: 'Velowerkstatt', alt: 'Quadratische Karte in Petrol und Weiss mit der Frage Läuft dein Velo wieder?' },
       { id: 'lumiere', opens: 'Terminbuchung', business: 'Coiffeursalon', alt: 'Runde weinrote Karte mit dem Text Termin buchen' },
       { id: 'holzrain', opens: 'Kontakt speichern', business: 'Schreinerei', alt: 'Quadratische dunkle Karte mit goldenen Jahrringen und dem Text Kontakt speichern' },
       { id: 'wlan', opens: 'WLAN für Gäste', business: 'Praxis oder Pension', alt: 'Runde hellblaue Karte mit WLAN-Zeichen und QR-Code' },
@@ -48,7 +48,7 @@ export const cardCopy: Record<Locale, CardCopy> = {
     chapters: [
       { title: 'Sie legen die Karte hin', text: 'An die Kasse, auf den Tisch oder an den Empfang. Eingerichtet ist sie schon, wenn sie bei Ihnen ankommt.', alt: 'Weisse runde NFC-Karte eines Cafés mit Google-Zeichen, Sternen und QR-Code' },
       { title: 'Innen steckt ein Chip, kein Akku', text: 'Eine feine Antenne und ein winziger Chip. Den Strom liefert das Handy beim Antippen. Die Karte müssen Sie nie laden.', alt: 'Karte in vier Schichten zerlegt: Schutzschicht, Druck, Antenne mit Chip und Rückseite' },
-      { title: 'Ihr Kunde hält das Handy hin', text: 'Auf dem Handy erscheint ein Hinweis, einmal darauf tippen genügt. Eine App braucht es nicht. Wer lieber scannt, nimmt den QR-Code.', alt: 'Handy an der Karte, oben erscheint der Hinweis zum Öffnen der Google-Seite' },
+      { title: 'Ihr Kunde hält das Handy hin', text: 'Auf dem Bildschirm erscheint ein Hinweis, einmal darauf tippen genügt. Eine App braucht es nicht. Wer lieber scannt, nimmt den QR-Code.', alt: 'Hellblaues Handy an der Karte, auf dem Sperrbildschirm erscheint der Hinweis zum Öffnen der Google-Seite' },
       { title: 'Ihre Seite ist offen', text: 'Kein Suchen, kein Abtippen. Welche Seite sich öffnet, bestimmen Sie. Probieren Sie es aus:', alt: 'Handy mit offener Bewertungsseite und fünf leeren Sternen' },
     ],
     layers: { cover: 'Schutzschicht', print: 'Druck mit Logo', inlay: 'Antenne und Chip', back: 'Rückseite' },
@@ -68,7 +68,7 @@ export const cardCopy: Record<Locale, CardCopy> = {
     examplesTitle: 'What your card could look like', examplesIntro: 'Six designs for invented businesses. Your card gets a look of its own.',
     examples: [
       { id: 'vogel', opens: 'Menu', business: 'Café', alt: 'Round white card with a blue tit and the word Menu' },
-      { id: 'spurwerk', opens: 'Google review', business: 'Bicycle workshop', alt: 'Square orange card asking whether the bike is running again' },
+      { id: 'spurwerk', opens: 'Google review', business: 'Bicycle workshop', alt: 'Square teal and white card asking whether the bike is rolling again' },
       { id: 'lumiere', opens: 'Booking', business: 'Hair salon', alt: 'Round wine-red card inviting customers to book an appointment' },
       { id: 'holzrain', opens: 'Save contact', business: 'Joinery', alt: 'Square dark card with golden growth rings and the text Save contact' },
       { id: 'wlan', opens: 'Guest Wi-Fi', business: 'Practice or guest house', alt: 'Round light blue card with a Wi-Fi symbol and a QR code' },
@@ -78,8 +78,8 @@ export const cardCopy: Record<Locale, CardCopy> = {
     storyTitle: 'How the card works', storyIntro: 'Put it down, hold up a phone, done. That is all it takes.',
     chapters: [
       { title: 'You put the card down', text: 'At the till, on the table or at reception. It is already set up when it reaches you.', alt: 'Round white NFC card of a café with the Google mark, stars and a QR code' },
-      { title: 'Inside is a chip, not a battery', text: 'A fine antenna and a tiny chip. The phone supplies the power when it taps. You never have to charge the card.', alt: 'Card taken apart into four layers: protective layer, print, antenna with chip, and back' },
-      { title: 'Your customer holds up the phone', text: 'A notice appears on the phone and one tap opens it. No app needed. Anyone who prefers to scan can use the QR code.', alt: 'Phone at the card, a notice at the top offers to open the Google page' },
+      { title: 'Inside is a chip, not a battery', text: 'A fine antenna and a tiny chip. The phone supplies the power when it is held close. You never have to charge the card.', alt: 'Card taken apart into four layers: protective layer, print, antenna with chip, and back' },
+      { title: 'Your customer holds up the phone', text: 'A notice appears on the screen and one tap opens the page. No app needed. Anyone who prefers to scan can use the QR code.', alt: 'Light blue phone at the card, a notice on the lock screen offers to open the Google page' },
       { title: 'Your page is open', text: 'No searching, no typing. You decide which page opens. Try it:', alt: 'Phone with an open review page and five empty stars' },
     ],
     layers: { cover: 'Protective layer', print: 'Print with logo', inlay: 'Antenna and chip', back: 'Back' },

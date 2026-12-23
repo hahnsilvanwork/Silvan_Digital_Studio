@@ -485,8 +485,8 @@ export const de = {
       {
         "id": "update",
         "label": "03",
-        "title": "Eintragen und Übersicht",
-        "description": "Mit Übersicht, was geändert wurde."
+        "title": "Eintragen und prüfen",
+        "description": "Danach sehen Sie auf einer Liste, was geändert wurde."
       }
     ],
     "ctaLabel": "Kostenloses Erstgespräch",

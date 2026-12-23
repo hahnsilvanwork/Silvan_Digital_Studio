@@ -33,7 +33,7 @@ export function PresencePage({ locale }: { readonly locale: Locale }) {
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
         photo
-        visual={<HeroPhoto src={`/images/home/google-${locale}.webp`} width={2400} height={1835} alt={copy.heroAlt} />}
+        visual={<HeroPhoto src={`/images/home/google-${locale}.webp`} width={2800} height={2240} alt={copy.heroAlt} />}
       />
 
       <Section id="example" labelledBy="presence-example-title" band>
