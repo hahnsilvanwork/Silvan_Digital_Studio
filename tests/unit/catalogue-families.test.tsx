@@ -7,7 +7,7 @@ afterEach(()=>{cleanup();window.history.replaceState(null,'','/');});
 it.each(['de','en'] as const)('shows all variants directly without product type filters in %s',async locale=>{
  const user=userEvent.setup(); const r=getContent(locale).reviews;
  window.history.replaceState(null,'','/reviews?category=reviews&model=review-round-black');
- render(<ProductCatalog locale={locale} products={r.catalog} categories={r.categories} labels={{category:r.catalogLabel,categoryPrompt:r.categoryPrompt,productSingular:r.productSingular,productPlural:r.productPlural,view3d:r.view3dLabel,comingSoon:r.comingSoonLabel,previousProduct:r.previousProductLabel,nextProduct:r.nextProductLabel,productPosition:r.productPositionLabel,productPositionOf:r.productPositionOfLabel,close:r.close3dLabel,loading:r.loading3dLabel,error:r.error3dLabel,retry:r.retry3dLabel,interact:r.interact3dLabel}}/>);
+ render(<ProductCatalog locale={locale} products={r.catalog} categories={r.categories} labels={{category:r.catalogLabel,categoryPrompt:r.categoryPrompt,productSingular:r.productSingular,productPlural:r.productPlural,previousProduct:r.previousProductLabel,nextProduct:r.nextProductLabel,productPosition:r.productPositionLabel,productPositionOf:r.productPositionOfLabel}}/>);
  const count=()=>document.querySelectorAll('[data-product-index]').length;
  expect(count()).toBe(r.catalog.filter(p=>p.category==='reviews').length);
  expect(screen.queryByRole('button',{name:locale==='de'?'Aufsteller':'Stand'})).not.toBeInTheDocument();

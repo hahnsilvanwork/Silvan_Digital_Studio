@@ -44,3 +44,6 @@ coverage/
 .claude/
 .tmp/
 /design-assets/
+
+# Written by the Next.js CLI on every start.
+/AGENTS.md

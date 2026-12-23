@@ -685,10 +685,13 @@
 .footerNavGroup + .footerNavGroup { margin-block-start: 0; }
 .footerLegalNav { grid-column: 1; }
 .footerInner > .footerLegal { align-self: center; }
-@media (max-width: 47.99rem) { .footerNav { grid-template-columns: 1fr 1fr; } .footerNavGroup:first-child { grid-column: 1 / -1; } .footerNavGroup:not(:first-child) .footerNavList { grid-template-columns: none; } }
+.footerNav { grid-template-columns: 1fr 1fr; }
+.footerNavGroup:first-child { grid-column: 1 / -1; }
+.footerNavGroup:not(:first-child) .footerNavList { grid-template-columns: none; }
 @media (min-width: 48rem) {
   .footerBrand { grid-column: 1; }
   .footerNav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footerNavGroup:first-child { grid-column: auto; }
   .footerLegalNav { grid-column: 1; }
   .footerInner > .footerLegal { grid-column: 2 / -1; justify-self: end; }
 }

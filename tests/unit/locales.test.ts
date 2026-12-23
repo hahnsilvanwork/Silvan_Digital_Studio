@@ -138,7 +138,6 @@ describe("locale content", () => {
     expect(catalog.length).toBeGreaterThan(0);
     for (const product of catalog) {
       expect(product.image.alt.length).toBeGreaterThan(20);
-      if (product.scene) expect(product.scene.ariaLabel.length).toBeGreaterThan(20);
     }
   });
 

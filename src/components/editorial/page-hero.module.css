@@ -189,5 +189,5 @@
 }
 
 /* Phones: one sentence; from tablet width: the four service links. */
-@media (max-width: 47.99rem) { .fromTablet { display: none; } }
-@media (min-width: 48rem) { .phoneLead { display: none; } }
+.heroList.fromTablet { display: none; }
+@media (min-width: 48rem) { .phoneLead { display: none; } .heroList.fromTablet { display: grid; } }

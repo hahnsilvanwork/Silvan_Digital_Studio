@@ -1,7 +1,7 @@
 /* Two small working examples for the navy openings of the Google and automation pages. */
 .example { display: grid; gap: .875rem; align-content: start; color: #081b3c; }
 .switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; overflow: hidden; }
-.switch button { min-block-size: 2.75rem; border: 0; background: transparent; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.switch button { min-block-size: 2.75rem; border: 0; background: transparent; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; }
 .switch button[aria-pressed='true'] { background: #fff; color: #081b3c; }
 .switch button:focus-visible, .confirm:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .confirm:focus-visible { outline-color: #081b3c; }
@@ -25,7 +25,7 @@
 .request > span { color: #46557a; font-size: 1rem; }
 .request > strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em; }
 .request p { font-size: 1.0625rem; line-height: 1.5; }
-.confirm { min-block-size: 3.25rem; margin-block-start: .75rem; border: 1px solid #081b3c; border-radius: 4px; background: #081b3c; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.confirm { min-block-size: 3.25rem; margin-block-start: .75rem; border: 1px solid #081b3c; border-radius: 4px; background: #081b3c; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; }
 .confirm:hover { background: #17325f; }
 .confirm[data-done='true'] { background: #fff; color: #081b3c; cursor: default; }
 .confirm[data-done='true']:not(:disabled) { cursor: pointer; }
@@ -36,8 +36,7 @@
 .flow strong { font-size: 1.0625rem; font-weight: 600; }
 .flow li > span > span { color: #46557a; font-size: 1rem; }
 .flow svg { fill: none; stroke: #a9b5c9; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin-block-start: .1rem; }
-.flow circle { transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out); }
-.flow path { stroke: #fff; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 260ms var(--ease-out) 80ms; }
+.flow path { stroke: #fff; stroke-width: 2; opacity: 0; transform: scale(.6); transform-origin: center; transform-box: fill-box; transition: opacity 160ms var(--ease-out) 60ms, transform 220ms var(--ease-out) 60ms; }
 .flow li[data-done='true'] circle { fill: #1f7a4d; stroke: #1f7a4d; }
-.flow li[data-done='true'] path { stroke-dashoffset: 0; }
+.flow li[data-done='true'] path { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .photo img, .switch button, .confirm, .flow circle, .flow path { transition-duration: 0s; transition-delay: 0s; } }

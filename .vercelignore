@@ -5,7 +5,6 @@ demos/**/.astro/
 demos/**/out/
 demos/**/dist/
 public/demos/
-public/3d/
 .github/
 docs/
 .scratch/

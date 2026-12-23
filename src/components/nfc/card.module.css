@@ -22,7 +22,7 @@
 .swatches { margin-inline-start: -.375rem; }
 .swatch, .shape { position: relative; display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; cursor: pointer; }
 .swatch input, .shape input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.swatch > span:first-of-type { inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .5); transition: box-shadow 160ms var(--ease-out); }
+.swatch > span:first-of-type { inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .5); }
 .swatch input:checked + span { box-shadow: 0 0 0 3px #0b203d, 0 0 0 5px #fff; }
 .shape { padding-inline: .875rem; border: 1px solid rgb(255 255 255 / .4); font-weight: 550; }
 .shape:first-of-type { border-radius: 4px 0 0 4px; }
@@ -42,7 +42,7 @@
 .storyStage { position: sticky; inset-block-start: var(--header-block-size, 4rem); z-index: 1; margin-inline: calc(var(--page-gutter) * -1); background: var(--stage); }
 .storyView { position: relative; block-size: min(46svh, 26rem); overflow: hidden; }
 .still { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; }
-.layerLabel { position: absolute; inset: 0 auto auto 0; opacity: 0; display: inline-flex; align-items: center; gap: .5rem; padding-inline-start: .25rem; color: var(--color-ink); font-size: .9375rem; font-weight: 600; white-space: nowrap; pointer-events: none; will-change: transform; }
+.layerLabel { position: absolute; inset: 0 auto auto 0; opacity: 0; display: inline-flex; align-items: center; gap: .5rem; padding-inline-start: .25rem; color: var(--color-ink); font-size: .9375rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
 .layerLabel::before { content: ''; inline-size: .75rem; block-size: 1px; background: currentColor; }
 .chapters { margin: 0; padding: 0 0 var(--section-space); list-style: none; }
 .chapters li { display: grid; align-content: center; gap: .75rem; min-block-size: 46svh; padding-block: 2rem; }

@@ -19,6 +19,14 @@ interface PageMetadataInput {
   readonly description: string;
 }
 
+/** Pages with a share picture of their own (scripts/render-share-images.mjs); the rest use the general card. */
+const SHARE_IMAGES: Readonly<Record<string, string>> = {
+  '/': 'start', '/websites': 'websites', '/presence': 'presence', '/reviews': 'reviews',
+  '/automation': 'automation', '/work': 'work', '/about': 'about', '/contact': 'contact',
+  '/webdesign-furttal': 'furttal', '/ratgeber/google-bewertungslink-erstellen': 'ratgeber',
+};
+const shareImage = (route: string, locale: Locale) => SHARE_IMAGES[route] ? `/images/teilen/${SHARE_IMAGES[route]}-${locale}.jpg` : `/og/${locale}`;
+
 /**
  * Title, description, canonical, language alternates and social cards for one
  * route in one language. Every page went through its own hand-written object
@@ -37,7 +45,7 @@ export function buildMetadata({
   // a page that declares its own openGraph object replaces the parent's, which
   // would drop a segment-level image from every page but the home page.
   const image = {
-    url: `/og/${locale}`,
+    url: shareImage(route, locale),
     width: 1200,
     height: 630,
     alt: title,
@@ -119,6 +127,7 @@ interface GermanOnlyInput {
 export function buildGermanOnlyMetadata({ path, title, description }: GermanOnlyInput): Metadata {
   const base = buildMetadata({ locale: "de", route: "/", title, description });
   const { isCanonical } = getSiteOrigin();
+  const url = shareImage(path, "de");
 
   return {
     ...base,
@@ -126,6 +135,7 @@ export function buildGermanOnlyMetadata({ path, title, description }: GermanOnly
       canonical: isCanonical ? path : undefined,
       languages: { de: path, "x-default": path },
     },
-    openGraph: { ...base.openGraph, url: path },
+    openGraph: { ...base.openGraph, url: path, images: [{ url, width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, images: [url] },
   };
 }

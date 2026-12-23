@@ -23,7 +23,11 @@ it.each(['de', 'en'] as const)('summarizes fixed model details and validates onl
   await user.click(screen.getByRole('button', { name: locale === 'de' ? 'Anfrage prüfen' : 'Review your enquiry' }));
   expect(container.querySelector('[name=size]')).toHaveFocus();
   await user.selectOptions(container.querySelector<HTMLSelectElement>('[name=size]')!, '80');
-  await user.selectOptions(container.querySelector<HTMLSelectElement>('[name=setup]')!, 'needs-setup');
+  // I look up the review link by default, so the name on Google is the one thing I need.
+  expect(container.querySelector('[name=setup]')).toHaveValue('needs-setup');
+  await user.click(screen.getByRole('button', { name: locale === 'de' ? 'Anfrage prüfen' : 'Review your enquiry' }));
+  expect(container.querySelector('[name=businessName]')).toHaveFocus();
+  await user.type(container.querySelector<HTMLInputElement>('[name=businessName]')!, 'Café Muster');
   await user.click(screen.getByRole('button', { name: locale === 'de' ? 'Anfrage prüfen' : 'Review your enquiry' }));
   const email = screen.getByRole('link', { name: locale === 'de' ? 'Per E-Mail anfragen' : 'Enquire by email' });
   expect(decodeURIComponent(email.getAttribute('href')!)).toContain(getContent(locale).reviews.catalog.find(p => p.id === 'review-round-black')!.title);

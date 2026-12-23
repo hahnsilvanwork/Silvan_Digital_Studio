@@ -439,6 +439,8 @@ export function ReviewInquiryConfigurator({
                   className={styles.control}
                   id={fieldId}
                   inputMode={field.name === "quantity" ? "numeric" : undefined}
+                  /* The quantity starts at 1; a tap selects it, so typing 3 gives 3 and not 13. */
+                  onClick={field.name === "quantity" ? event => event.currentTarget.select() : undefined}
                   name={field.name}
                   maxLength={INQUIRY_LIMITS[field.name]}
                   spellCheck={field.name === "destinationUrl" ? false : undefined}

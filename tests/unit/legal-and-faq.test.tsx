@@ -5,10 +5,9 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { FaqSchema } from "../../src/components/seo/FaqSchema";
-import { Testimonials } from "../../src/components/home/Testimonials";
+import { CustomerVoice } from "../../src/components/home/CustomerVoice";
 import type { Locale } from "../../src/content/types";
 import { AutomationPage } from "../../src/features/pages/AutomationPage";
-import { HomePage } from "../../src/features/pages/HomePage";
 import { LegalPage } from "../../src/features/pages/LegalPage";
 import { PresencePage } from "../../src/features/pages/PresencePage";
 import { ReviewsPage } from "../../src/features/pages/ReviewsPage";
@@ -208,49 +207,13 @@ describe("FaqSchema", () => {
   });
 });
 
-describe("testimonials", () => {
-  it("renders nothing while there is no real client quote", () => {
-    const { container } = render(<Testimonials items={[]} title="Was Kunden sagen" />);
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it.each(LOCALES)("keeps the %s home page free of invented endorsements", (locale) => {
-    const content = getContent(locale);
-
-    // The guard that matters: a studio selling Google Reviews must not ship a
-    // quote nobody said. The section is wired up and renders as soon as this
-    // array has entries -- it just has to stay empty until they are real.
-    expect(content.home.testimonials).toEqual([]);
-
-    render(<HomePage locale={locale} />);
-
-    expect(
-      screen.queryByRole("heading", { name: content.home.testimonialsTitle }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("renders a quote once one exists", () => {
-    render(
-      <Testimonials
-        items={[
-          {
-            id: "example",
-            quote: "Kurze Wege, klare Entscheidungen.",
-            author: "Vorname Nachname",
-            role: "Rolle, Unternehmen",
-          },
-        ]}
-        title="Was Kunden sagen"
-      />,
-    );
-
-    expect(
-      screen.getByRole("heading", { name: "Was Kunden sagen" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("Kurze Wege, klare Entscheidungen."),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Vorname Nachname")).toBeInTheDocument();
+describe("customer feedback", () => {
+  it.each(LOCALES)("labels the %s customer feedback as a summary and never as a quote", (locale) => {
+    // One customer so far. The feedback is paraphrased, unnamed and says so.
+    const { container } = render(<CustomerVoice locale={locale} />);
+    expect(container.textContent).toContain(locale === "de" ? "Sinngemäss" : "Summarised");
+    expect(container.textContent).toContain("NFC");
+    expect(container.querySelector("blockquote, q, cite")).toBeNull();
+    expect(container.textContent).not.toMatch(/[«“”]/);
   });
 });

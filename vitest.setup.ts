@@ -13,3 +13,7 @@ import "@testing-library/jest-dom/vitest";
 // Without this, rendered trees from one test stay in the document and the next
 // query in the same file matches duplicated elements.
 afterEach(cleanup);
+
+// jsdom has neither. Components treat "no match" and "never intersects" as the resting state.
+window.matchMedia ??= (query: string) => ({ matches: false, media: query, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false });
+globalThis.IntersectionObserver ??= class { root = null; rootMargin = ''; scrollMargin = ''; thresholds = []; observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } } as unknown as typeof IntersectionObserver;

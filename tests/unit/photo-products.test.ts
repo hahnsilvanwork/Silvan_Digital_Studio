@@ -18,7 +18,6 @@ describe("photographed NFC catalogue", () => {
     expect(catalog).toHaveLength(photoImports.length + pending.length);
     for (const id of replaced) {
       expect(catalog.filter((product) => product.id === id)).toHaveLength(1);
-      expect(catalog.find((product) => product.id === id)?.scene?.format).toBe("glb");
     }
     for (const id of pending) expect(catalog.find((product) => product.id === id)).toBeDefined();
     expect(new Set(catalog.map((product) => product.id)).size).toBe(catalog.length);
@@ -47,7 +46,7 @@ describe("photographed NFC catalogue", () => {
       } else {
         expect(product.details).toContain(`${source.dimensionsMm.join(" × ")} mm`);
       }
-      expect(product.scene?.fallbackImage).toBe(source.imageUrl);
+      expect(product.image.src).toMatch(/^\/images\/products\//);
     }
   });
 
@@ -59,8 +58,8 @@ describe("photographed NFC catalogue", () => {
       expect(preset.product).toBe(product.packageId);
       expect(preset.shape).toBe(product.kind === "stand" ? "" : product.kind === "card" ? "rectangle" : product.kind);
       expect(preset.size).toBe(product.packageId === "nfc-chip" || product.kind === "card" ? "confirm" : "");
-      expect(validateReviewInquiry({ ...EMPTY_REVIEW_INQUIRY, ...preset, quantity: "1", setup: "needs-setup" })).toEqual(!preset.size && product.kind !== "stand" ? {size: "required"} : {});
-      expect(validateReviewInquiry({ ...EMPTY_REVIEW_INQUIRY, ...preset, size: preset.size || "80", quantity: "1", setup: "needs-setup" })).toEqual({});
+      expect(validateReviewInquiry({ ...EMPTY_REVIEW_INQUIRY, ...preset, quantity: "1", setup: "needs-setup", businessName: "Café Muster" })).toEqual(!preset.size && product.kind !== "stand" ? {size: "required"} : {});
+      expect(validateReviewInquiry({ ...EMPTY_REVIEW_INQUIRY, ...preset, size: preset.size || "80", quantity: "1", setup: "needs-setup", businessName: "Café Muster" })).toEqual({});
     }
   });
 

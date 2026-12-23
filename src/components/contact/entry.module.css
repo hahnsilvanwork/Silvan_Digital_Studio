@@ -68,7 +68,10 @@
 @media (min-width: 48rem) { .find { grid-template-columns: var(--home-split); column-gap: var(--home-gap); } }
 @media (min-width: 64rem) { .pickers:has(> div + div) { grid-template-columns: 1fr 1fr; } }
 /* A set or package was already chosen: on a phone the form comes before the channels. */
-@media (max-width: 47.99rem) {
-  .contactPage:has([data-chosen]) .contactHead { gap: 1rem; }
-  .contactPage:has([data-chosen]) .channels, .contactPage:has([data-chosen]) .personBlock { display: none; }
+.contactPage:has([data-chosen]) .contactHead { gap: 1rem; }
+.contactPage:has([data-chosen]) .channels, .contactPage:has([data-chosen]) .personBlock { display: none; }
+@media (min-width: 48rem) {
+  .contactPage:has([data-chosen]) .contactHead { gap: 1.5rem; }
+  .contactPage:has([data-chosen]) .channels { display: grid; }
+  .contactPage:has([data-chosen]) .personBlock { display: flex; }
 }

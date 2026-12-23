@@ -9,7 +9,7 @@ describe('guided contact draft', () => {
   it('finishes preparation with matching email and WhatsApp drafts and preserves the brief when the service changes', () => {
     window.history.replaceState({}, '', '/contact?service=websites&tier=standard');
     render(<ContactInquiry locale="de" />);
-    fireEvent.change(screen.getByLabelText('Ihr Vorhaben (optional)'), { target: { value: 'Grüezi – Website & Öffnungszeiten\nDanke 👋' } });
+    fireEvent.change(screen.getByLabelText('Ihr Vorhaben'), { target: { value: 'Grüezi – Website & Öffnungszeiten\nDanke 👋' } });
     const finish = within(screen.getByRole('group', { name: 'Anfrage weitergeben' }));
     const mailLink = finish.getByRole('link', { name: /E-Mail öffnen/ });
     const body = new URL(mailLink.getAttribute('href')!).searchParams.get('body');
@@ -32,12 +32,12 @@ describe('guided contact draft', () => {
     expect(whatsapp.searchParams.get('text')).toBe(mail.searchParams.get('body'));
   });
 
-  it('keeps an optional brief in the draft without putting it in the page URL or storage', () => {
+  it('keeps the brief in the draft without putting it in the page URL or storage', () => {
     window.history.replaceState({}, '', '/contact?service=websites&tier=standard');
     const storage = vi.spyOn(Storage.prototype, 'setItem');
     render(<ContactInquiry locale="de" />);
-    fireEvent.change(screen.getByLabelText('Ihr Vorhaben (optional)'), { target: { value: 'Eine neue Seite für mein Café & Catering.' } });
-    const mail = new URL(within(screen.getByRole('group', {name: 'Direktkontakt'})).getByRole('link', { name: /E-Mail/ }).getAttribute('href')!);
+    fireEvent.change(screen.getByLabelText('Ihr Vorhaben'), { target: { value: 'Eine neue Seite für mein Café & Catering.' } });
+    const mail = new URL(within(screen.getByRole('group', { name: 'Anfrage weitergeben' })).getByRole('link', { name: /E-Mail/ }).getAttribute('href')!);
     expect(mail.searchParams.get('body')).toContain('Eine neue Seite für mein Café & Catering.');
     expect(mail.searchParams.get('body')).toContain('Business-Website');
     expect(window.location.search).toBe('?service=websites&tier=standard');
@@ -46,7 +46,7 @@ describe('guided contact draft', () => {
 
   it('offers a selectable message when copying is unavailable', async () => {
     render(<ContactInquiry locale="en" />);
-    fireEvent.change(screen.getByLabelText('Your project (optional)'), { target: { value: 'A website for my workshop.' } });
+    fireEvent.change(screen.getByLabelText('Your project'), { target: { value: 'A website for my workshop.' } });
     fireEvent.click(screen.getByRole('button', { name: 'Copy enquiry text' }));
     expect(await screen.findByRole('status')).toHaveTextContent('select');
     expect((screen.getByLabelText('Your enquiry text') as HTMLTextAreaElement).value).toContain('A website for my workshop.');
@@ -56,7 +56,7 @@ describe('guided contact draft', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', Object.create(navigator, { clipboard: { value: { writeText } } }));
     render(<ContactInquiry locale="en" />);
-    const brief = screen.getByLabelText('Your project (optional)');
+    const brief = screen.getByLabelText('Your project');
     fireEvent.change(brief, { target: { value: 'My café & shop 👋' } });
     fireEvent.click(screen.getByRole('button', { name: 'Copy enquiry text' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Nothing has been sent yet');
@@ -73,7 +73,7 @@ describe('guided contact draft', () => {
     vi.stubGlobal('navigator', Object.create(navigator, { clipboard: { value: { writeText: vi.fn().mockRejectedValue(new Error('Denied')) } } }));
     window.history.replaceState({}, '', '/contact?service=websites&tier=standard');
     render(<ContactInquiry locale="en" />);
-    fireEvent.change(screen.getByLabelText('Your project (optional)'), { target: { value: 'My shop' } });
+    fireEvent.change(screen.getByLabelText('Your project'), { target: { value: 'My shop' } });
     fireEvent.click(screen.getByRole('button', { name: 'Copy enquiry text' }));
     expect(await screen.findByRole('status')).toHaveTextContent('select and copy');
     const finish = within(screen.getByRole('group', { name: 'Continue with your enquiry' }));

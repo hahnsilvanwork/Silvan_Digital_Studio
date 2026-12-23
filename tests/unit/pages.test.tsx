@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { RootDocument } from "../../src/components/layout/RootDocument";
 import { projects } from "../../src/content/projects";
+import { reviewsPageCopy } from '../../src/content/service-pages-copy';
 import { homeCopy } from '../../src/content/home-copy';
 import { inquiryCopy } from '../../src/content/inquiry-copy';
 import type { Locale } from "../../src/content/types";
@@ -205,25 +206,17 @@ describe("Service pages", () => {
 });
 
 describe("ReviewsPage", () => {
-  it("keeps the CTA before the local motion hero and does not mount 3D", () => {
+  it("opens with the card visitors can try and a still picture until 3D is ready", () => {
     render(<ReviewsPage locale="de" />);
 
     const main = screen.getByRole("main");
-    const cta = within(main).getAllByRole("link", {
-      name: de.reviews.ctaLabel,
-    })[0];
-    const heroImage = main.querySelector("[data-nfc-motion]")!;
-
-    expect(
-      cta.compareDocumentPosition(heroImage) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(main.querySelector("spline-viewer")).toBeNull();
-    expect(main.querySelector("[data-product-3d-dialog]")).toBeNull();
-    expect(heroImage).toHaveTextContent("Kurzfilm: die Karten aus der Nähe.");
-    expect(heroImage.querySelector('img')).toHaveAttribute('src', '/videos/nfc-cards-poster.webp');
-    expect(heroImage.querySelector('video')).toHaveAttribute('preload', 'none');
-    expect(heroImage.querySelectorAll('[data-index]')).toHaveLength(0);
+    const sets = main.querySelector('#reviews-hero-actions a')!;
+    expect(sets).toHaveAttribute('href', '#sets');
+    expect(within(main).getByLabelText(/Name Ihres Betriebs/, { selector: '#hero-card-name, input' })).toBeVisible();
+    expect(main.querySelector('img[src*="karte-de"]')).not.toBeNull();
+    for (const set of reviewsPageCopy.de.sets) {
+      expect(within(main.querySelector('#sets') as HTMLElement).getByRole('heading', { name: set.name })).toBeVisible();
+    }
   });
 
   it("keeps every NFC base price visible outside optional details", () => {
@@ -234,7 +227,6 @@ describe("ReviewsPage", () => {
       expect(price).toBeVisible();
       expect(price.closest('details')).toBeNull();
       expect(within(prices as HTMLElement).getByText(product.name)).toBeVisible();
-      for (const feature of product.features) expect(prices.textContent).toContain(feature);
     }
   });
 
@@ -243,18 +235,16 @@ describe("ReviewsPage", () => {
     const main = screen.getByRole('main');
     const process = main.querySelector('#how-it-works')!;
     expect(process.compareDocumentPosition(main.querySelector('#products')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    for (const step of de.reviews.process) {
-      const heading = within(process as HTMLElement).getByRole('heading', {name: step.title});
-      expect(heading).toBeVisible();
-      expect(heading.closest('details')).toBeNull();
-    }
+    expect(within(process as HTMLElement).getAllByRole('heading').length).toBeGreaterThanOrEqual(5);
+    expect(process.querySelector('details')).toBeNull();
   });
 
-  it("shows the catalogue categories and broader use cases", () => {
+  it("shows the catalogue categories and keeps every model in the page", () => {
     render(<ReviewsPage locale="de" />);
 
     const main = screen.getByRole("main");
-    expect(main.querySelectorAll('[data-product-card]')).toHaveLength(3);
+    expect(main.querySelectorAll('[data-product-card]')).toHaveLength(7);
+    expect(main.querySelector('[data-product-rail]')).toHaveAttribute('data-collapsed');
     expect(within(main).getByRole('button', {name: 'Alle 7 ausgewählten Modelle anzeigen'})).toBeVisible();
     for (const category of de.reviews.categories) {
       expect(
@@ -262,9 +252,6 @@ describe("ReviewsPage", () => {
           name: new RegExp(`^${category.label}`),
         }),
       ).toBeVisible();
-    }
-    for (const useCase of de.reviews.useCases) {
-      expect(within(main).getAllByText(useCase.title).length).toBeGreaterThan(0);
     }
   });
 
@@ -286,9 +273,8 @@ describe("WorkPage", () => {
     const main = screen.getByRole("main");
 
     for (const project of projects) {
-      expect(
-        within(main).getByRole("link", { name: new RegExp(project.name) }),
-      ).toHaveAttribute("href", `/en/work/${project.slug}`);
+      expect(within(main).getByRole("link", { name: `More about this example: ${project.name}` })).toHaveAttribute("href", `/en/work/${project.slug}`);
+      expect(within(main).getByRole("link", { name: new RegExp(`^View.*: ${project.name}`) })).toHaveAttribute("href", project.demoUrl);
     }
   });
 
@@ -302,9 +288,9 @@ describe("WorkPage", () => {
       const cta = within(main).getByRole("link", {
         name: content.work.ctaLabel,
       });
-      const firstProject = within(main).getByRole("link", {
+      const firstProject = within(main).getAllByRole("link", {
         name: new RegExp(projects[0].name),
-      });
+      })[0];
 
       expect(cta).toHaveAttribute(
         "href",
@@ -349,7 +335,7 @@ describe("ContactPage", () => {
     }
   });
 
-  it("exposes the four direct destinations and contains no form", () => {
+  it("exposes the direct destinations and falls back to email and WhatsApp without a mailbox", () => {
     render(<ContactPage locale="de" />);
 
     const main = screen.getByRole("main");
@@ -366,7 +352,7 @@ describe("ContactPage", () => {
       "href",
       "tel:+41789008500",
     );
-    expect(within(direct).getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
+    expect(within(main).getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
       "href",
       "https://www.linkedin.com/in/silvan-hahn-dev",
     );

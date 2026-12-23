@@ -624,5 +624,5 @@
 .deliveryFacts > p { color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; max-inline-size: 62ch; }
 
 /* Collapsed starter list: every product stays in the page, wide screens show the first row. */
-@media (min-width: 44rem) and (max-width: 71.99rem) { .catalogGrid[data-collapsed] > :nth-child(n + 5) { display: none; } }
+@media (min-width: 44rem) { .catalogGrid[data-collapsed] > :nth-child(n + 5) { display: none; } }
 @media (min-width: 72rem) { .catalogGrid[data-collapsed] > :nth-child(n + 4) { display: none; } }

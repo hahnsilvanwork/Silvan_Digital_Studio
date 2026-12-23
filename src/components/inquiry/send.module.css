@@ -8,7 +8,7 @@
 .error { color: #b3261e; font-size: .9375rem; font-weight: 550; line-height: 1.4; }
 .hint { color: var(--color-ink-muted); font-size: .9375rem; line-height: 1.5; }
 .trap { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-.button { justify-self: stretch; min-block-size: 3.5rem; padding: .875rem 1.75rem; border: 0; border-radius: 4px; background: var(--color-ink); color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer; transition: background-color 160ms var(--ease-out); }
+.button { justify-self: stretch; min-block-size: 3.5rem; padding: .875rem 1.75rem; border: 0; border-radius: 4px; background: var(--color-ink); color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer; }
 .button:hover { background: #17325f; }
 .button:active { transform: translateY(1px); }
 .button[aria-disabled='true'] { background: #46557a; cursor: progress; }

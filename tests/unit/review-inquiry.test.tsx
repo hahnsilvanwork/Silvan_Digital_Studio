@@ -174,7 +174,7 @@ describe("ReviewInquiryConfigurator", () => {
   it("reviews valid input with Enter and supports keyboard activation of the review button", async () => {
     const user = userEvent.setup();
     render(<ReviewInquiryConfigurator locale="de" />);
-    await fillForm(user, { ...complete, product: "standard-stand", setup: "needs-setup", businessName: "", contactPerson: "", note: "" });
+    await fillForm(user, { ...complete, product: "standard-stand", setup: "needs-setup", businessName: "Café Muster", contactPerson: "", note: "" });
     const initialUrl = window.location.href;
     const setup = screen.getByLabelText(labelFor("setup"));
     setup.focus();

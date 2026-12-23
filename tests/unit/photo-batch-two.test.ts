@@ -24,7 +24,6 @@ describe('second photo batch', () => {
       expect(product.price).toBe(price);
       expect(product.personalized).toBe(packageId!=='standard-card');
       expect(getContent(locale).reviews.catalog.filter(p=>p.id===source!.id)).toHaveLength(1);
-      expect(product.scene?.format).toBe('glb');
     }
   });
 });

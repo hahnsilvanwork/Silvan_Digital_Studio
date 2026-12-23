@@ -19,12 +19,11 @@ describe('main product photos', () => {
     expect(() => mapProductImages(['999 product.png'])).toThrow(/uniquely/);
     expect(() => mapProductImages(['001 product.png', '001 product.jpg'])).toThrow(/Multiple/);
   });
-  it('uses the first four supplied main photos while retaining separate 3D previews', () => {
+  it('uses the first four supplied main photos', () => {
     const products = createPhotoProducts('en');
     for (const id of ['nfc-001-google', 'review-square-blue', 'review-stand-white', 'review-round-black']) {
       const product = products.find(p => p.id === id)!;
       expect(product.image.src).toContain('/images/products/main/');
-      expect(product.scene?.fallbackImage).toContain('/images/products/nfc/');
     }
   });
 });

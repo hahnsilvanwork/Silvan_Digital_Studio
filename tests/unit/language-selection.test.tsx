@@ -37,7 +37,7 @@ it('restores the selected model in the target-language form without identity fie
   await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   expect(screen.getByTestId('inquiry-model')).toHaveTextContent('NFC sticker');
   expect(screen.queryByLabelText('Product')).toBeNull();
-  expect(screen.getByLabelText(/Business.*optional/i)).toHaveValue('');
+  expect(document.querySelector('[name=businessName]')).toHaveValue('');
   expect(screen.getByText('NFC sticker')).toBeVisible();
 });
 
