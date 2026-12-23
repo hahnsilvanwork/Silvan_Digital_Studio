@@ -167,7 +167,8 @@
   line-height: 1.5;
 }
 
-select.control { padding-inline-end: 2rem; }
+/* Safari counts a long selected option as page width; paint containment keeps it inside the field. */
+select.control { padding-inline-end: 2rem; contain: paint; }
 
 textarea.control {
   block-size: auto;

@@ -17,8 +17,8 @@ export const projects: readonly Project[] = [
     "name": "Schreinerei Holzrain",
     "year": "2026",
     "image": {
-      "de": "/images/projects/schreinerei-retina.webp?v=20261223c",
-      "en": "/images/projects/schreinerei-retina.webp?v=20261223c"
+      "de": "/images/projects/schreinerei-retina.webp?v=20261223d",
+      "en": "/images/projects/schreinerei-retina.webp?v=20261223d"
     },
     "demoUrl": "https://silvan-demo-schreinerei.vercel.app",
     "status": "demo-concept",
@@ -83,8 +83,8 @@ export const projects: readonly Project[] = [
     "name": "Salon Lumière",
     "year": "2026",
     "image": {
-      "de": "/images/projects/salon-lumiere-retina.webp?v=20261223c",
-      "en": "/images/projects/salon-lumiere-retina.webp?v=20261223c"
+      "de": "/images/projects/salon-lumiere-retina.webp?v=20261223d",
+      "en": "/images/projects/salon-lumiere-retina.webp?v=20261223d"
     },
     "demoUrl": "https://silvan-demo-salon-lumiere.vercel.app",
     "status": "demo-concept",
