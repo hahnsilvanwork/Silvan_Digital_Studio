@@ -63,24 +63,18 @@ test('mobile hero actions remain comfortably tappable within the viewport', asyn
 
 
 
-for(const locale of ['de','en']) test(`automation example supports review, error recovery and reset in ${locale}`, async ({page})=>{
+for(const locale of ['de','en']) test(`automation example follows changes, approval and reset in ${locale}`, async ({page})=>{
   await page.setViewportSize({width:320,height:740});
   await page.goto(locale==='de'?'/automation':'/en/automation');
   const demo=page.locator('[data-workflow-example]');
+  await expect(demo).toContainText(locale==='de'?'1 erledigt':'1 done');
   await demo.getByRole('combobox').nth(1).selectOption('done');
-  const generate=demo.getByRole('button',{name:locale==='de'?'Bericht erstellen':'Create report',exact:true});
-  const approve=demo.getByRole('button',{name:locale==='de'?'Freigeben':'Approve',exact:true});
-  await generate.click();
   await expect(demo).toContainText(locale==='de'?'2 erledigt':'2 done');
+  const approve=demo.getByRole('button',{name:locale==='de'?'Freigeben':'Approve',exact:true});
   await approve.click();
   await expect(approve).toBeDisabled();
-  await demo.getByRole('checkbox').check();
-  await generate.click();
-  await expect(approve).toBeDisabled();
-  await expect(demo.getByRole('status')).toContainText(locale==='de'?'Zuständigkeit fehlt':'Owner missing');
+  await expect(demo.getByRole('status')).toContainText(locale==='de'?'nichts versendet':'does not send anything');
   await demo.getByRole('button',{name:locale==='de'?'Beispiel zurücksetzen':'Reset example'}).click();
-  await expect(demo.getByRole('checkbox')).not.toBeChecked();
-  await expect(demo).toContainText(locale==='de'?'Noch kein Bericht':'No report yet');
+  await expect(approve).toBeEnabled();
+  await expect(demo).toContainText(locale==='de'?'1 erledigt':'1 done');
 });
-
-
