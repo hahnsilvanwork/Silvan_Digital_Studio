@@ -65,13 +65,11 @@ Only `.env.example` is committed. Local `.env*` files and Vercel credentials rem
 - Main deployment: `npx vercel deploy --prod --yes --project silvan-digital-studio --scope silvan1`.
 - Standalone demo URLs and release instructions: [demo operations](docs/DEMO-OPERATIONS.md).
 
-The application has no customer database or message-sending backend. NFC inquiries remain in the browser until the visitor opens the selected contact channel. Demo forms are fictional previews and do not send data. Customer testimonials and results must be real and approved.
+The application has no customer database. The contact form is sent by email through `/api/anfrage` when `SMTP_USER` and `SMTP_PASSWORD` are set (see `.env.example`); without them, and for NFC inquiries, the text stays in the browser until the visitor opens WhatsApp or email. Demo forms are fictional previews and do not send data. Customer testimonials and results must be real and approved.
 
 ## Images and languages
 
-Project images are selected by locale in `src/content/projects.ts`. `npm run demos:screenshots` captures the demos with a 1440 x 1000 CSS viewport at 2x density, producing 2880 x 2000 WebP files. Set `DEMO_BASE_URL` to the running main website origin (default: http://localhost:3110).
-
-Images for the German portfolio end in `-retina.webp`; those for the English portfolio end in `-retina-en.webp`. Falkenried has a real English route. Café, Steiner Bau and Salon screenshots show their actual German demos in both portfolio languages. The capture does not inject a translation. Optional project IDs limit regeneration, e.g. `npm run demos:screenshots -- steiner-handwerk`. Only the current portfolio language's image is rendered, with responsive sizes and quality 90.
+`npm run demos:screenshots` captures all pictures of the example websites from their local builds (`demos/*/out`, Spurwerk from `SPURWERK_DIST`). Optional project ids limit it, e.g. `npm run demos:screenshots -- cafe-vogel`. The example websites are in German and labelled as such on the English pages.
 
 Original photos and retired assets are local archival material, not deployment inputs. NFC source PNGs remain under the ignored `assets/nfc-products/source/`; `node scripts/import-nfc-assets.mjs` regenerates their web derivatives when the originals are available.
 

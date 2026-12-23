@@ -1,3 +1,13 @@
+## December 23 2026 — relaunch: live 3D card, real evidence, four new examples
+The owner approved a full overhaul with a free hand and a production deploy. Kept: Geist, navy/white/gold, village horizon, uncropped 4:5 portrait, equal four services, hero headline.
+- `/reviews`: the film and external Spline models are gone. `src/lib/card3d` draws one procedural card: visitors type their name, load a logo (stays on the device), choose colour and shape. Scrolling takes the same card apart and shows the tap. Starts only when on screen; still pictures without WebGL, no movement with reduced motion.
+- `/presence` and `/automation` open with a working example instead of a picture (`ListingPreview`, `RequestFlow`). No invented figures.
+- Contact: one form. `/api/anfrage` sends it by SMTP once SMTP_USER and SMTP_PASSWORD exist; until then the page offers WhatsApp and email drafts.
+- Evidence: paraphrased feedback of the one real customer, labelled and unnamed; own projects RIVAL and the Boppelsen map. CHF 300 is stated as an introductory price for the first three businesses.
+- Examples: Falkenried is replaced by Schreinerei Holzrain (3D furniture planner). Café Vogel (menu is the home page) and Salon Lumière (hair in daylight) are redesigned; Spurwerk is refined. Each has its own idea, typeface and palette.
+- Pictures are generated: `demos:screenshots`, `scripts/capture-service-pictures.mjs`, `scripts/render-share-images.mjs`. Changed pictures get new file names.
+- Phone menu leaves out explanations below 46rem height so Contact stays visible.
+
 ## October 19 (seventh pass) — subpages slimmed to the homepage style, deployed
 Owner approved the livelier homepage and asked for the same on every page, then a production deploy. Service pages drop section intros and repeated feature lists; hero leads are one or two short sentences; process steps are one line each. The Websites hero uses the shared BrowserFrame (Café Vogel full-page scroll), examples use a headRow with the "all examples" link and image-only cards. Services, About, Examples and example details close with the large phone call (ContactCall) instead of the contact band. The same opening choreography, pointer glow and scroll reveals apply on all pages through the shared components. Deployed to production on 2026-10-19 (silvandigital.ch); not committed to git.
 

@@ -104,3 +104,6 @@ The owner requests replacing the Steiner construction demo across the public por
 
 ## 2026-10-02 — Approved navy homepage
 User approved the supplied navy hero concept and explicitly requested implementation and production deployment. This supersedes the previous white opening and services-before-demo reading order. Keep a contact-first introduction, truthful Spurwerk desktop/mobile screenshots, fictional-demo label, four unchanged service prices and the existing village illustration. Use subtle transform-only hover feedback with reduced-motion support; preserve other pages and portrait.
+
+## 2026-12-23: Relaunch
+Owner decisions: publish after passing tests; customer feedback without a name; enquiry form through the Infomaniak mailbox; CHF 300 openly described as introductory price for the first three businesses; show RIVAL and the 3D village map; mention the IT apprenticeship and Boppelsen. Not approved for publication: bathroom 3D, the customer's card design, SwissHacks. This entry replaces earlier statements about Falkenried, the card film and Spline models.
