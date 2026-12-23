@@ -83,12 +83,10 @@ export const de = {
     studioTitle: "Ihr Ansprechpartner von Anfang bis Ende",
     studioCopy:
       "Ich bin Silvan Hahn aus Boppelsen bei Zürich. Ich unterstütze Sie bei Ihrem digitalen Auftritt und einfacheren Abläufen im Alltag. Für Betriebe in der ganzen Schweiz. Sie arbeiten direkt mit mir.",
-    testimonialsTitle: "Was Kunden sagen",
     // Bleibt leer, bis eine echte, namentlich freigegebene Kundenstimme
     // vorliegt. Die Sektion rendert erst, wenn dieses Array Einträge hat --
     // eine erfundene Empfehlung auf der Seite eines Studios, das Google
     // Reviews verkauft, wäre der teuerste denkbare Fehler.
-    testimonials: [],
   },
   websites: {
     "eyebrow": "Websites für kleine Betriebe",
@@ -252,24 +250,6 @@ export const de = {
       { id: "act", label: "ACT", title: "Bewerten, lesen, reservieren", description: "Ihre Seite ist offen. Ihr Kunde schreibt eine Bewertung, liest die Speisekarte oder reserviert einen Tisch." },
     ],
     ctaLabel: "Karte anfragen",
-    heroImages: [
-      {
-        src: "/images/products/catalog/review-round-black.webp",
-        alt: "Schwarze runde NFC-Karte für Google-Bewertungen",
-      },
-      {
-        src: "/images/products/catalog/all-products.webp",
-        alt: "Übersicht verschiedener NFC-Karten und Aufsteller",
-        fit: "contain",
-      },
-      {
-        src: "/images/products/catalog/menu-personalized-white.webp",
-        alt: "Weisse personalisierte NFC-Menükarte mit SilvanDigital-Logo",
-      },
-    ],
-    heroIndicatorLabel: "Gezeigtes Produktbild",
-    heroPauseLabel: "Bildwechsel pausieren",
-    heroResumeLabel: "Bildwechsel fortsetzen",
     categories: [
       { id: "reviews", label: "Google-Bewertungen" },
       { id: "social", label: "Instagram" },
@@ -287,13 +267,6 @@ export const de = {
     productPositionOfLabel: "von",
     forms: ["Rund", "Quadratisch", "Rechteckig"],
     sizes: ["80 × 80 mm", "100 × 100 mm", "Weitere Formate nach Absprache"],
-    view3dLabel: "In 3D ansehen",
-    comingSoonLabel: "3D-Modell folgt",
-    close3dLabel: "3D-Ansicht schliessen",
-    loading3dLabel: "3D-Modell wird geladen …",
-    error3dLabel: "Das 3D-Modell konnte nicht geladen werden.",
-    retry3dLabel: "Erneut versuchen",
-    interact3dLabel: "Ziehen Sie mit dem Finger oder der Maus, um das Produkt zu drehen.",
     catalog: mergePhotoProducts("de", [
       {
         id: "review-round-black",
@@ -303,7 +276,6 @@ export const de = {
         description: "Ihre Kunden gelangen direkt zu Ihrer Google-Bewertungsseite. Schwarzes Standarddesign.",
         image: { src: "/images/products/catalog/review-round-black.webp", alt: "Schwarze runde Google-Bewertungs-NFC-Karte" },
         details: ["Rund", "80 × 80 oder 100 × 100 mm"],
-        scene: { url: "https://prod.spline.design/k2oyfSvDdVisnlUw/scene.splinecode", fallbackImage: "/images/products/round-nfc-black.webp", ariaLabel: "Interaktives 3D-Modell einer schwarzen runden Google-Bewertungs-NFC-Karte" },
       },
       {
         id: "review-round-white",
@@ -313,7 +285,6 @@ export const de = {
         description: "Ihre Kunden gelangen direkt zu Ihrer Google-Bewertungsseite. Weisses Standarddesign mit fünf aufgedruckten Sternen.",
         image: { src: "/images/products/catalog/review-round-white.webp", alt: "Weisse runde Google-Bewertungs-NFC-Karte" },
         details: ["Rund", "80 × 80 oder 100 × 100 mm"],
-        scene: { url: "https://prod.spline.design/Lu503y2nQ8XllpRe/scene.splinecode", fallbackImage: "/images/products/round-nfc-white.webp", ariaLabel: "Interaktives 3D-Modell einer weissen runden Google-Bewertungs-NFC-Karte" },
       },
       {
         id: "review-square-blue",
@@ -323,7 +294,6 @@ export const de = {
         description: "Blaue, quadratische Karte mit Standarddesign für Ihre Google-Bewertungsseite.",
         image: { src: "/images/products/catalog/review-square-blue.webp", alt: "Blaue quadratische Google-Bewertungs-NFC-Karte" },
         details: ["Quadratisch", "80 × 80 oder 100 × 100 mm"],
-        scene: { url: "https://prod.spline.design/fttoKfHSbrqCbrUd/scene.splinecode", fallbackImage: "/images/products/stand-blue.webp", ariaLabel: "Interaktives 3D-Modell einer blauen Google-Bewertungs-NFC-Karte" },
       },
       {
         id: "review-stand-white",
@@ -333,7 +303,6 @@ export const de = {
         description: "Aufsteller im Standarddesign für Ihre Google-Bewertungsseite. Für Empfang, Kasse oder Tisch.",
         image: { src: "/images/products/catalog/review-stand-white.webp", alt: "Weisser Google-Bewertungs-NFC-Aufsteller" },
         details: ["Aufsteller", "Standarddesign ohne Personalisierung"],
-        scene: { url: "https://prod.spline.design/9R8JSb5RsHstdJxk/scene.splinecode", fallbackImage: "/images/products/card-stand-white.webp", ariaLabel: "Interaktives 3D-Modell eines weissen Google-Bewertungs-Aufstellers" },
       },
       {
         id: "review-personalized-black",
@@ -391,7 +360,7 @@ export const de = {
     ],
     inquiry: {
       title: "Karte anfragen",
-      intro: "Wählen Sie Produkt und Anwendung und geben Sie die Menge an. Der voraussichtliche Produktpreis erscheint unten. Form und Grösse bestätige ich Ihnen in der Offerte. Für direkten WLAN-Zugang beschreiben Sie Ihren Wunsch im Nachrichtenfeld. Anschliessend prüfen Sie die Anfrage und wählen WhatsApp oder E-Mail.",
+      intro: "Wählen Sie Karte und Anzahl. Den Preis sehen Sie sofort. Verbindlich wird es erst mit Ihrer Zusage zur Offerte.",
       fields: [
         { name: "destination", label: "Wofür möchten Sie das Produkt nutzen?", placeholder: "Anwendung wählen", required: true },
         { name: "product", label: "Produkt", placeholder: "Produkt wählen", required: true },
@@ -400,7 +369,7 @@ export const de = {
         { name: "quantity", label: "Anzahl Stück", placeholder: "Zum Beispiel 2", required: true },
         { name: "setup", label: "Wer sucht den Link, den die Karte öffnet?", placeholder: "Bitte wählen", required: true },
         { name: "destinationUrl", label: "Link zur gewünschten Seite", placeholder: "https://…", required: false, autoComplete: "url" },
-        { name: "businessName", label: "Name Ihres Betriebs, wie er auf Google steht (optional)", placeholder: "Zum Beispiel Café Muster, Regensdorf", required: false, autoComplete: "organization" },
+        { name: "businessName", label: "Name Ihres Betriebs, wie er auf Google steht", placeholder: "Zum Beispiel Café Muster, Regensdorf", required: false, autoComplete: "organization" },
         { name: "contactPerson", label: "Kontaktperson (optional)", placeholder: "Vor- und Nachname", required: false, autoComplete: "name" },
         { name: "note", label: "Design, Farbe oder Nachricht (optional)", placeholder: "Zum Beispiel Ihr Logo, Ihre Firmenfarben oder ein gewünschter WLAN-Zugang", required: false },
       ],
@@ -448,38 +417,28 @@ export const de = {
       messageIntro: "Hallo Silvan, ich möchte unverbindlich ein NFC- oder QR-Produkt anfragen.",
     },
     faq: {
-      title: "Häufige Fragen zu NFC- und QR-Karten",
+      title: "Häufige Fragen",
       items: [
         {
-          question: "Wie funktionieren NFC und QR?",
-          answer:
-            "Ihre Kunden halten ein geeignetes Handy an die Karte, den Aufsteller oder den Klebechip und tippen auf den angezeigten Link. Bei Produkten mit QR-Code können sie stattdessen den Code scannen. Zum Öffnen des NFC-Links ist keine zusätzliche NFC-App nötig. Die verlinkte Seite kann eine Anmeldung oder eine eigene App verlangen.",
+          question: "Funktioniert das mit jedem Handy?",
+          answer: "Mit fast allen neueren iPhones und Android-Handys. Bei manchen Geräten muss NFC zuerst eingeschaltet werden. Klappt das Antippen nicht, scannt Ihr Kunde den aufgedruckten QR-Code mit der Kamera. Nur der kleine Klebechip hat keinen QR-Code. Das Handy braucht eine Internetverbindung.",
         },
         {
-          question: "Funktioniert das mit jedem Smartphone?",
-          answer:
-            "Das Handy muss NFC-Links lesen können. Bei manchen Geräten müssen Sie NFC zuerst einschalten. Bei Produkten mit QR-Code können Sie stattdessen die Handykamera nutzen. Der einzelne Klebechip hat keinen aufgedruckten QR-Code. Zum Öffnen der verlinkten Seite braucht das Handy eine Internetverbindung. Besondere Geräteanforderungen besprechen wir vor Ihrer Bestellung.",
+          question: "Bringt die Karte automatisch gute Bewertungen?",
+          answer: "Nein. Sie macht den Weg zur Bewertung kürzer. Ihre Kunden entscheiden selbst, ob sie bewerten, was sie schreiben und wie viele Sterne sie geben. Alle werden gleich gefragt, so verlangt es Google. Gekaufte Bewertungen oder ein Vorsortieren von Kritik gibt es bei mir nicht.",
         },
         {
-          question: "Führt die Karte automatisch zu guten Bewertungen?",
-          answer:
-            "Nein. Die Karte macht es Ihren Kunden leichter, die Bewertungsseite zu finden. Sie entscheiden selbst, ob sie eine Bewertung abgeben, was sie schreiben und wie viele Sterne sie vergeben. Die Karte kauft keine Bewertungen und garantiert keine bestimmte Bewertung.",
+          question: "Kann ich später ändern, was sich öffnet?",
+          answer: "Ändern Sie nur Texte oder Bilder auf Ihrer Seite, funktioniert die Karte einfach weiter. Soll sich eine andere Adresse öffnen, programmiere ich die Karte neu. Ein aufgedruckter QR-Code lässt sich nicht mehr ändern. Wenn Sie schon wissen, dass die Adresse wechselt, planen wir vor dem Druck eine Weiterleitung ein.",
         },
         {
-          question: "Welche Seiten oder Anwendungen sind möglich?",
-          answer:
-            "Zum Beispiel Ihre Google-Bewertungsseite, Speisekarte, Buchungsseite, Social-Media-Profile oder Kontaktdaten. Auch ein direkter Zugang zum Gäste-WLAN ist nach persönlicher Absprache möglich. Beschreiben Sie den Wunsch dafür im Nachrichtenfeld der Anfrage oder kontaktieren Sie mich direkt. Ein fehlendes Google-Unternehmensprofil kann ich ebenfalls einrichten.",
+          question: "Ich habe noch keinen Google-Eintrag. Geht es trotzdem?",
+          answer: "Ja. Ich richte Ihr Google-Unternehmensprofil ein, einzeln oder im Set Plus. Erst mit einem bestätigten Eintrag können Kunden Sie bewerten.",
           link: { label: "Google-Unternehmensprofil einrichten", href: "/presence" },
         },
         {
-          question: "Welche Designs und Grössen sind möglich?",
-          answer:
-            "Sie finden runde, quadratische und rechteckige Karten, Aufsteller und Klebechips. Form und Grösse hängen vom Modell ab. Runde Karten können wahlweise einen Durchmesser von 80 oder 100 mm haben; quadratische Karten 80 × 80 oder 100 × 100 mm. Wo noch keine Masse bestätigt sind, steht «Grösse nach Absprache». Die Anfrage legt Ihre Wünsche fest; die Verfügbarkeit bestätige ich in der Offerte. Bei der Variante mit Ihrem Logo ergänze ich ein bestehendes Design. Bei der individuellen Variante bestimmen Sie die gesamte Gestaltung.",
-        },
-        {
-          question: "Was kostet es und was ist inbegriffen?",
-          answer:
-            "NFC-Kompaktkarte: 1 Stück CHF 29, 2 zusammen CHF 40, jede weitere CHF 15. Standardkarte: 1 Stück CHF 49, 2 zusammen CHF 80, jedes weitere CHF 20. NFC-Klebechip: 1 Stück CHF 15, 2 zusammen CHF 25, jeder weitere CHF 5. Karte mit Ihrem Logo: 1 Stück CHF 69, 2 zusammen CHF 100, jede weitere CHF 25. Karte mit individuellem Design: 1 Stück CHF 99, 2 zusammen CHF 150, jede weitere CHF 30. Ein Standardaufsteller kostet CHF 49; mehrere Aufsteller nach Absprache. Über 10 Stück gibt es weitere Rabatte nach Absprache. Programmierung und Einrichtung des vereinbarten Links sind enthalten. Versand in der Schweiz: Brief CHF 2, Paket CHF 9 oder persönliche Lieferung CHF 9. Bewertungs-Sets gibt es ab CHF 89. Es wird keine MWST erhoben.",
+          question: "Welche Grössen gibt es?",
+          answer: "Runde Karten mit 80 oder 100 mm Durchmesser, quadratische mit 80 × 80 oder 100 × 100 mm, dazu flache Karten im Hochformat und Aufsteller. Was verfügbar ist, bestätige ich in der Offerte.",
         },
       ],
     },
@@ -581,7 +540,7 @@ export const de = {
         ]
       }
     ],
-    "benefitsTitle": "Zwei Beispiele aus dem Büroalltag",
+    "benefitsTitle": "Vier Beispiele aus dem Büroalltag",
     "benefits": [
       "Anfragen landen von selbst in Ihrer Liste",
       "Der Wochenbericht entsteht von selbst",
@@ -661,7 +620,7 @@ export const de = {
   about: {
     "eyebrow": "Über mich",
     "title": "Sie sprechen immer direkt mit mir.",
-    "intro": "Ich bin Silvan Hahn und arbeite selbständig in Boppelsen bei Zürich. Ich erstelle Websites, richte Google-Unternehmensprofile ein, liefere NFC- und QR-Karten und baue Automationen. Für kleine Betriebe in der ganzen Schweiz.",
+    "intro": "Ich bin Silvan Hahn aus Boppelsen bei Zürich und lerne Informatiker. Mit SILVAN Digital Studio baue ich Websites, richte Google-Einträge ein, liefere NFC-Karten und nehme kleinen Betrieben Büroarbeit ab.",
     "body": [
       "Sie arbeiten direkt mit mir, von der Planung bis zur Umsetzung. Ich gestalte Websites und digitale Lösungen so, dass Ihre Kunden wichtige Informationen finden und Sie im Alltag damit arbeiten können.",
       "Wir können uns per E-Mail, Telefon oder Videogespräch austauschen. Persönliche Treffen vereinbaren wir gemeinsam."
@@ -764,7 +723,7 @@ export const de = {
   notFound: {
     "eyebrow": "404",
     "title": "Diese Seite wurde nicht gefunden.",
-    "description": "Vielleicht ist der Link veraltet oder die Adresse wurde falsch eingegeben. Auf der Startseite finden Sie das Angebot und alle Kontaktwege.",
+    "description": "Vielleicht ist der Link veraltet oder die Adresse wurde falsch eingegeben. Hier geht es weiter.",
     "homeLabel": "Zur Startseite"
   },
   // Titles lead with the words a customer types, not with the brand. "SILVAN"

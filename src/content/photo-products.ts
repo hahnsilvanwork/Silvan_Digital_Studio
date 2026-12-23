@@ -10,7 +10,6 @@ interface PhotoImport {
   readonly kind: "card" | "square" | "round" | "stand";
   readonly category: ProductCategory;
   readonly color: string;
-  readonly modelUrl: string;
   readonly imageUrl: string;
   readonly dimensionsMm: readonly number[];
   readonly dimensionsConfirmed: boolean;
@@ -86,10 +85,6 @@ export function createPhotoProducts(locale: Locale): NfcProduct[] {
       description: compact ? (locale === 'de' ? 'Flache Karte zum Vorzeigen, ohne Aufsteller. Ihre Kunden öffnen damit Ihre Google-Bewertungsseite.' : 'A flat card to present to customers, without a stand. It opens your Google review page.') : fullyCustom ? (locale === 'de' ? `Designbeispiel. ${applications.de[item.platform]} Die Gestaltung wählen Sie selbst oder ich übernehme sie für Sie.` : `Example design. ${applications.en[item.platform]} Choose your own design or let me create it for you.`) : chip ? (locale === 'de' ? 'Selbstklebender NFC-Chip für Visitenkarten oder vorhandene Aufsteller, zum Beispiel aus Plexiglas. Er öffnet den vereinbarten Link.' : 'A self-adhesive NFC sticker for business cards or existing stands, such as acrylic displays. It opens your chosen link.') : item.personalized ? (locale === 'de' ? `${applications.de[item.platform]} Das gezeigte Design ergänze ich mit Ihrem Logo und Firmennamen.` : `${applications.en[item.platform]} I add your logo and business name to the design shown.`) : applications[locale][item.platform],
       image: { src: (mainImages as Record<string, string>)[item.id] ?? item.imageUrl, alt: chip ? (locale === 'de' ? 'Runder selbstklebender NFC-Chip mit sichtbarer Antennenspule' : 'Round self-adhesive NFC chip with visible antenna coil') : alt },
       details: chip ? [productTierSummary('nfc-chip', locale), dimensions, locale === 'de' ? 'Zum Aufkleben auf vorhandene Produkte' : 'Attach to existing products'] : [shape, dimensions, design],
-      scene: {
-        url: item.modelUrl, format: "glb", fallbackImage: item.imageUrl,
-        ariaLabel: locale === "de" ? `Interaktives 3D-Modell: ${chip ? title : alt}` : `Interactive 3D model: ${chip ? title : alt}`,
-      },
     };
   });
 }

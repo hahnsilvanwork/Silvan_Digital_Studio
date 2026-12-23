@@ -21,9 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Multiple root layouts require one complete document for unmatched URLs. */
 export default async function GlobalNotFound() {
   const locale = await errorLocale();
-  const nonce = (await headers()).get('x-silvan-nonce') ?? undefined;
   return (
-    <RootDocument locale={locale} nonce={nonce}>
+    <RootDocument locale={locale} errorPage>
       <NotFoundPage locale={locale} />
     </RootDocument>
   );

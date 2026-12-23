@@ -1,4 +1,6 @@
 import { ContactCall, EditorialPage, PageHead, ProjectCards, Section, TextLink, editorialStyles } from '../../components/editorial/Sections';
+import { CustomerVoice } from '../../components/home/CustomerVoice';
+import { OwnProjects } from '../../components/work/OwnProjects';
 import { SiteShell } from '../../components/layout/SiteShell';
 import { projects } from '../../content/projects';
 import type { Locale } from '../../content/types';
@@ -49,6 +51,10 @@ export function WorkPage({ locale }: { readonly locale: Locale }) {
         <h2 id="work-examples-title" className="visually-hidden">{content.work.eyebrow}</h2>
         <ProjectCards locale={locale} projects={listed} action={c.action} idPrefix="work" />
       </Section>
+
+      <OwnProjects locale={locale} band />
+
+      <CustomerVoice locale={locale} />
 
       <ContactCall locale={locale} id="work-contact" title={c.contactTitle} intro={c.contactIntro} link={{ href: contactHref, label: c.contactLink }} />
     </EditorialPage>

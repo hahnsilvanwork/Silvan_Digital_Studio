@@ -127,6 +127,7 @@
     row-gap: clamp(1rem, 2vw, 1.75rem);
     padding: clamp(3rem, 4.5vw, 4.5rem) clamp(3rem, 4.5vw, 4.5rem) clamp(2rem, 3vw, 2.75rem);
   }
+  .heroWide { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
   .intro { justify-content: space-between; }
   .visual { max-inline-size: none; }
   .visualLink, .visualBody { gap: 1.25rem; }
@@ -186,3 +187,7 @@
   .browserPage { animation: browse 13s cubic-bezier(.45, 0, .2, 1) 1.8s 2 alternate both; }
   .visualLink:hover .browserPage, .visualLink:focus-visible .browserPage { animation-play-state: paused; }
 }
+
+/* Phones: one sentence; from tablet width: the four service links. */
+@media (max-width: 47.99rem) { .fromTablet { display: none; } }
+@media (min-width: 48rem) { .phoneLead { display: none; } }

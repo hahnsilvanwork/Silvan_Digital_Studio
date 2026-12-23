@@ -29,10 +29,10 @@ const ROUTES: readonly InternalPath[] = [
  * Record significant content changes per route; never use the build clock.
  */
 const CONTENT_REVISIONS: Readonly<Record<string, string>> = {
-  '/': '2026-11-11', '/websites': '2026-10-02', '/reviews': '2026-11-11',
-  '/presence': '2026-09-09', '/automation': '2026-09-09', '/work': '2026-10-02',
-  '/about': '2026-09-09', '/contact': '2026-10-02', '/privacy': '2026-10-02',
-  '/imprint': '2026-10-02', '/work/spurwerk': '2026-10-02',
+  '/': '2026-12-23', '/websites': '2026-12-23', '/reviews': '2026-12-23',
+  '/presence': '2026-12-23', '/automation': '2026-12-23', '/work': '2026-12-23',
+  '/about': '2026-12-23', '/contact': '2026-12-23', '/privacy': '2026-12-23',
+  '/imprint': '2026-10-02',
 };
 
 /** The service pages are what a visitor is meant to land on from a search. */
@@ -54,7 +54,7 @@ const GERMAN_ONLY: readonly { path: string; priority: number }[] = [
   { path: furttalPath, priority: 0.8 },
   { path: reviewLinkGuidePath, priority: 0.7 },
 ];
-const GERMAN_ONLY_REVISION = "2026-11-11";
+const GERMAN_ONLY_REVISION = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const { base } = getSiteOrigin();

@@ -8,7 +8,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
     "title": "Wer hinter dieser Website steht.",
     "intro": "Kontaktangaben und wichtige Hinweise zum Angebot von SILVAN Digital Studio.",
     "updatedLabel": "Stand",
-    "updated": "2. Oktober 2026",
+    "updated": "23. Dezember 2026",
     "sections": [
       {
         "title": "Anbieter und Kontakt",
@@ -63,7 +63,7 @@ export const imprintContent: Record<Locale, LegalContent> = {
     "title": "Who is behind this website.",
     "intro": "Contact details and important information about the services and products offered by SILVAN Digital Studio.",
     "updatedLabel": "Updated",
-    "updated": "2 October 2026",
+    "updated": "23 December 2026",
     "sections": [
       {
         "title": "Provider and contact details",
@@ -121,13 +121,13 @@ export const privacyContent: Record<Locale, LegalContent> = {
     "title": "Wie Ihre Daten bearbeitet werden.",
     "intro": "Diese Erklärung informiert nach dem Schweizer Datenschutzgesetz (DSG) über diese Website, ihre Konzept-Demos und die Kontaktaufnahme mit SILVAN Digital Studio.",
     "updatedLabel": "Stand",
-    "updated": "2. Oktober 2026",
+    "updated": "23. Dezember 2026",
     "sections": [
       {
         "title": "Verantwortlicher und Geltungsbereich",
         "body": [
           "Verantwortlich ist Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Schweiz. Für Datenschutzanliegen schreiben Sie an kontakt@silvandigital.ch.",
-          "Diese Erklärung gilt für silvandigital.ch und die hier verlinkten SILVAN-Konzept-Demos Falkenried, Café & Konditorei Vogel und Salon Lumière auf ihren Vercel-Adressen. Für die separat betriebene Spurwerk-Demo gelten die dort veröffentlichten Datenschutzhinweise. Für später vereinbarte Kundenprojekte können zusätzliche Informationen zum jeweiligen Projekt erforderlich sein."
+          "Diese Erklärung gilt für silvandigital.ch und die hier verlinkten SILVAN-Konzept-Demos Schreinerei Holzrain, Café & Konditorei Vogel und Salon Lumière auf ihren Vercel-Adressen. Für die separat betriebene Spurwerk-Demo gelten die dort veröffentlichten Datenschutzhinweise. Für später vereinbarte Kundenprojekte können zusätzliche Informationen zum jeweiligen Projekt erforderlich sein."
         ],
         "links": [{ "label": "Datenschutz der Spurwerk-Demo", "href": "https://silvan-demo-spurwerk.vercel.app/datenschutz/" }]
       },
@@ -155,7 +155,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
         "title": "Cookies, Speicherung im Browser und Schriften",
         "body": [
           "Die eigene Website verwendet keine Cookies für Werbung oder persönliche Profile. Sie speichert keine Anfragetexte im dauerhaften Browserspeicher (localStorage). Nicht persönliche NFC-Auswahlen werden automatisch im vorübergehenden Speicher desselben Tabs (sessionStorage) abgelegt: Modell, Anwendung, Produkttyp, Form, Grösse, Menge und Einrichtungsstatus. Nach dem Neuladen können sie wiederhergestellt werden, wenn die letzte Speicherung höchstens acht Stunden zurückliegt und dasselbe Modell ausgewählt ist. Links und Freitext werden dabei nicht automatisch gespeichert. «Neue Anfrage beginnen» setzt die Auswahl zurück. Wenn Sie im selben Tab bewusst die Sprache wechseln, wird zusätzlich der NFC-Anfrageentwurf einmalig zur Übergabe in sessionStorage gespeichert. Er ist höchstens zwei Minuten gültig und wird beim nächsten Übernahmeversuch gelöscht. Nicht übernommene Daten werden beim Schliessen des Tabs gelöscht. Abgesehen von den genannten Auswahlwerten werden Anfrageinhalte nicht automatisch gespeichert. Ohne aktivierte optionale Dienste setzt die eigene Anwendung keine Cookies. Schriften und reguläre Produktbilder werden von dieser Website geladen; es wird keine Verbindung zu Google Fonts aufgebaut.",
-          "Andere Anbieterwebsites öffnen sich erst, wenn Sie einen externen Link auswählen. Dort gelten deren eigene Speicher- und Cookie-Einstellungen. Die optionale 3D-Ansicht wird in einem eigenen Abschnitt beschrieben."
+          "Andere Anbieterwebsites öffnen sich erst, wenn Sie einen externen Link auswählen. Dort gelten deren eigene Speicher- und Cookie-Einstellungen. Die 3D-Ansicht der Karten wird in einem eigenen Abschnitt beschrieben."
         ]
       },
       {
@@ -169,18 +169,19 @@ export const privacyContent: Record<Locale, LegalContent> = {
         ]
       },
       {
-        "title": "NFC-/QR-Anfragen und Zwischenablage",
+        "title": "Anfrageformular und Zwischenablage",
         "body": [
-          "Ihre Produktauswahl und die eingegebenen Angaben werden zunächst in Ihrem Browser-Tab zusammengefasst. Nicht persönliche NFC-Auswahlen werden wie oben beschrieben für die Sitzung gespeichert. Optionale Projektbeschreibungen auf der Kontaktseite bleiben im Arbeitsspeicher und werden nicht automatisch gespeichert. Kein Formular sendet Angaben an einen eigenen Website-Server. Öffentliche Produktkennungen in Links enthalten keine persönlichen Anfrageangaben.",
+          "Ihre Produktauswahl und die eingegebenen Angaben werden zunächst in Ihrem Browser-Tab zusammengefasst. Nicht persönliche NFC-Auswahlen werden wie oben beschrieben für die Sitzung gespeichert. Projektbeschreibungen auf der Kontaktseite bleiben im Arbeitsspeicher und werden nicht automatisch gespeichert. Öffentliche Produktkennungen in Links enthalten keine persönlichen Anfrageangaben.",
+          "Wenn das Formular mit «Anfrage senden» verfügbar ist und Sie es absenden, gehen Ihr Name, Ihre Telefonnummer oder E-Mail-Adresse und Ihre Nachricht verschlüsselt an diese Website. Eine Serverfunktion bei Vercel (Standort Frankfurt) leitet sie sofort als E-Mail an mein Postfach bei Infomaniak weiter. Auf der Website wird die Anfrage nicht gespeichert. Um Missbrauch zu verhindern, zählt die Serverfunktion Anfragen pro IP-Adresse vorübergehend im Arbeitsspeicher.",
           "Wenn Sie einen vorbereiteten WhatsApp-Link öffnen, wird der Anfragetext bereits als Teil der Linkadresse an WhatsApp übergeben. Erst wenn Sie die Nachricht in WhatsApp absenden, wird sie an mich geschickt. Ein vorbereiteter E-Mail-Link übergibt den Inhalt an Ihr Mailprogramm. Beim Kopieren wird der Text in der Zwischenablage Ihres Geräts abgelegt. Wie diese verwaltet oder synchronisiert wird, hängt von Ihrem Gerät ab. Sie können den Text vor dem Versand ändern.",
           "Abgesehen von den beschriebenen Auswahlwerten und der Sprachübergabe gehen eingegebene Anfrageinhalte beim Neuladen verloren. Browser können den Seitenzustand vorübergehend für die Zurück- und Vorwärtsnavigation erhalten. Auf diesem Website-Server werden keine Anfrageentwürfe gespeichert."
         ]
       },
       {
-        "title": "Optionale 3D-Produktansicht",
+        "title": "3D-Ansicht der Karten",
         "body": [
-          "Erst wenn Sie «In 3D ansehen» auswählen, lädt Ihr Browser die Software für die Ansicht und die ausgewählte Modelldatei. Beide werden von dieser Website bereitgestellt. Die aktuellen Katalogmodelle bauen keine Verbindung zu Spline oder Google auf.",
-          "Drehen und Vergrössern erfolgen auf Ihrem Gerät im Browser. Die 3D-Ansicht übermittelt keine Anfragefelder. Sie können Produktbilder ansehen und eine Anfrage vorbereiten, ohne die 3D-Ansicht zu öffnen. Beim Schliessen werden die Darstellung und die dafür verwendeten Grafikressourcen freigegeben."
+          "Auf der Seite zu den NFC- und QR-Karten zeichnet Ihr Browser die Karte in 3D. Die Software dafür kommt von dieser Website. Es wird keine Verbindung zu anderen Anbietern aufgebaut.",
+          "Der Name und das Logo, die Sie dort ausprobieren, bleiben auf Ihrem Gerät. Ein Logo wird nicht hochgeladen. Unterstützt Ihr Gerät keine 3D-Darstellung, sehen Sie stattdessen Bilder."
         ]
       },
       {
@@ -246,13 +247,13 @@ export const privacyContent: Record<Locale, LegalContent> = {
     "title": "How your personal data is processed.",
     "intro": "This statement explains how data is processed under the Swiss Federal Act on Data Protection (FADP) when you visit this website and its concept demos, or contact SILVAN Digital Studio.",
     "updatedLabel": "Updated",
-    "updated": "2 October 2026",
+    "updated": "23 December 2026",
     "sections": [
       {
         "title": "Who is responsible and what this statement covers",
         "body": [
           "The controller is Silvan Hahn, Regensbergstrasse 23, 8113 Boppelsen, Switzerland. For privacy enquiries, email kontakt@silvandigital.ch.",
-          "This statement covers silvandigital.ch and the linked SILVAN concept demos Falkenried, Café & Konditorei Vogel and Salon Lumière on their Vercel addresses. The separately hosted Spurwerk demo has its own published privacy information. Agreed client projects may require additional information specific to the project."
+          "This statement covers silvandigital.ch and the linked SILVAN concept demos Schreinerei Holzrain, Café & Konditorei Vogel and Salon Lumière on their Vercel addresses. The separately hosted Spurwerk demo has its own published privacy information. Agreed client projects may require additional information specific to the project."
         ],
         "links": [{ "label": "Spurwerk demo privacy information (German)", "href": "https://silvan-demo-spurwerk.vercel.app/datenschutz/" }]
       },
@@ -280,7 +281,7 @@ export const privacyContent: Record<Locale, LegalContent> = {
         "title": "Cookies, browser storage and fonts",
         "body": [
           "The website itself uses no cookies for advertising or profiling. It does not save enquiry text in persistent browser storage (localStorage). Non-personal NFC selections are automatically saved in temporary storage in the same tab (sessionStorage): model, destination type, product type, shape, size, quantity and setup status. They can be restored after a reload if the last save was no more than eight hours ago and the same model is selected. Links and free text are not autosaved. “Start a new enquiry” resets the selections. If you deliberately switch language in the same tab, the NFC enquiry draft is also saved once in sessionStorage for transfer. It is valid for at most two minutes and deleted on the next transfer attempt. Data that has not been transferred is deleted when the tab closes. Apart from the selections listed above, enquiry content is not autosaved. Without optional services being activated, the application itself sets no cookies. Fonts and regular product images are served by this website, without a connection to Google Fonts.",
-          "Other providers' websites open only when you follow an external link. Their own storage and cookie settings then apply. The optional 3D viewer is described in a separate section."
+          "Other providers' websites open only when you follow an external link. Their own storage and cookie settings then apply. The 3D view of the cards is described in a separate section."
         ]
       },
       {
@@ -294,18 +295,19 @@ export const privacyContent: Record<Locale, LegalContent> = {
         ]
       },
       {
-        "title": "NFC/QR enquiries and clipboard",
+        "title": "Enquiry form and clipboard",
         "body": [
-          "Your product choices and entered details are initially brought together in your browser tab. Non-personal NFC selections are saved for the session as described above. Optional project descriptions on the contact page remain in memory and are not autosaved. No form sends information to this website's own server. Public product identifiers in links contain no personal enquiry details.",
+          "Your product choices and entered details are initially brought together in your browser tab. Non-personal NFC selections are saved for the session as described above. Project descriptions on the contact page remain in memory and are not autosaved. Public product identifiers in links contain no personal enquiry details.",
+          "If the form with “Send enquiry” is available and you submit it, your name, phone number or email address and your message go to this website over an encrypted connection. A server function at Vercel (location Frankfurt) immediately forwards them as an email to my mailbox at Infomaniak. The website does not store the enquiry. To prevent misuse, the server function temporarily counts enquiries per IP address in memory.",
           "Opening a prepared WhatsApp link already passes the enquiry text to WhatsApp as part of the link address. The message reaches me only when you send it in WhatsApp. A prepared email link passes the content to your mail application. Copying places the text in your device's clipboard. How the clipboard is managed or synchronised depends on your device. You can edit the text before sending.",
           "Except for the selections and language transfer described above, reloading discards entered enquiry content. Browsers may temporarily retain page state for back and forward navigation. This website's server stores no enquiry drafts."
         ]
       },
       {
-        "title": "Optional 3D product viewer",
+        "title": "3D view of the cards",
         "body": [
-          "The viewing software and selected model file load only when you choose “View in 3D”. Both are served by this website. The current catalogue models do not connect to Spline or Google.",
-          "Rotation and zoom run in the browser on your device. The viewer does not transmit enquiry fields. You can view product images and prepare an enquiry without opening the 3D viewer. Closing it releases the display and the graphics resources it uses."
+          "On the NFC and QR card page, your browser draws the card in 3D. The software for this is served by this website. No connection is made to other providers.",
+          "The name and logo you try there stay on your device. A logo is not uploaded. If your device does not support 3D, you see pictures instead."
         ]
       },
       {

@@ -8,23 +8,14 @@ import type { MouseEvent } from "react";
 interface ProductCardProps {
   readonly product: NfcProduct;
   readonly index: number;
-  readonly view3dLabel: string;
-  readonly comingSoonLabel: string;
   readonly requestModelLabel?: string;
   readonly detailsLabel?: string;
   readonly actionLabel?: string;
-  readonly onView3D: (
-    product: NfcProduct,
-    trigger: HTMLButtonElement,
-  ) => void;
 }
 
 export function ProductCard({
   product,
   index,
-  view3dLabel,
-  comingSoonLabel,
-  onView3D,
   requestModelLabel,
   detailsLabel = "Details",
   actionLabel,
@@ -54,22 +45,6 @@ export function ProductCard({
           sizes="(min-width: 72rem) 29vw, (min-width: 44rem) 45vw, 82vw"
           src={product.image.src}
         />}
-        {product.scene ? (
-          <button
-            className={styles.view3dButton}
-            data-touch-target
-            onClick={(event) => onView3D(product, event.currentTarget)}
-            type="button"
-          >
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" focusable="false">
-              <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
-              <path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.25l8 4.5" />
-            </svg>
-            <span>{view3dLabel}</span>
-          </button>
-        ) : (
-          <p className={styles.comingSoon}>{comingSoonLabel}</p>
-        )}
       </div>
       <div className={styles.catalogCardBody}>
         <div className={styles.catalogCardHeading} data-card-heading>
@@ -88,7 +63,7 @@ export function ProductCard({
           <p className={styles.catalogPrice}>{product.price}</p>
         {requestModelLabel ? <a
           className={styles.requestModel}
-          aria-label={requestModelLabel}
+          aria-label={`${actionLabel ?? requestModelLabel}: ${product.title}`}
           data-touch-target
           href={requestHref}
           onClick={request}

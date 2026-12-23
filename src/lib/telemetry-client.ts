@@ -3,7 +3,7 @@
 import { track } from "@vercel/analytics";
 import { sanitizeTelemetryUrl } from "./telemetry";
 
-const EVENTS = ["inquiry_reviewed", "inquiry_whatsapp_opened", "inquiry_email_opened", "inquiry_copied", "contact_email_opened", "contact_phone_opened", "contact_whatsapp_opened"] as const;
+const EVENTS = ["inquiry_reviewed", "inquiry_whatsapp_opened", "inquiry_email_opened", "inquiry_copied", "inquiry_sent", "contact_email_opened", "contact_phone_opened", "contact_whatsapp_opened"] as const;
 export type InquiryEvent = (typeof EVENTS)[number];
 
 export function browserAllowsMeasurement(): boolean {

@@ -229,13 +229,6 @@ export interface InquiryOption {
 
 export type ProductCategory = "reviews" | "tripadvisor" | "social" | "contact" | "menu" | "custom" | "chips";
 
-export interface ProductScene {
-  readonly format?: "glb";
-  readonly url: string;
-  readonly fallbackImage: string;
-  readonly ariaLabel: string;
-}
-
 export interface NfcProduct {
   readonly packageId?: string;
   readonly personalized?: boolean;
@@ -248,13 +241,6 @@ export interface NfcProduct {
   readonly description: string;
   readonly image: { readonly src: string; readonly alt: string };
   readonly details: readonly string[];
-  readonly scene?: ProductScene;
-}
-
-export interface ProductHeroImage {
-  readonly src: string;
-  readonly alt: string;
-  readonly fit?: "cover" | "contain";
 }
 
 interface SiteContentShape {
@@ -296,8 +282,6 @@ interface SiteContentShape {
     workTitle: string;
     studioTitle: string;
     studioCopy: string;
-    testimonialsTitle: string;
-    testimonials: Testimonial[];
   };
   websites: ServiceContent;
   reviews: {
@@ -310,10 +294,6 @@ interface SiteContentShape {
     processTitle: string;
     process: ProcessStep[];
     ctaLabel: string;
-    heroImages: readonly ProductHeroImage[];
-    heroIndicatorLabel: string;
-    heroPauseLabel: string;
-    heroResumeLabel: string;
     categories: readonly {
       readonly id: ProductCategory;
       readonly label: string;
@@ -329,13 +309,6 @@ interface SiteContentShape {
     catalog: readonly NfcProduct[];
     forms: readonly string[];
     sizes: readonly string[];
-    view3dLabel: string;
-    comingSoonLabel: string;
-    close3dLabel: string;
-    loading3dLabel: string;
-    error3dLabel: string;
-    retry3dLabel: string;
-    interact3dLabel: string;
     useCasesTitle: string;
     useCases: readonly { readonly title: string; readonly description: string }[];
     inquiry: ReviewInquiryContent;

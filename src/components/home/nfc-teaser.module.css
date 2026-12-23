@@ -1,0 +1,11 @@
+.layout { display: grid; gap: 2rem; }
+.picture { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 6px; background: #f2f5f9; }
+.detail { display: grid; gap: 1.25rem; align-content: center; justify-items: start; min-inline-size: 0; }
+.detail h3 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.detail ul { inline-size: 100%; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-ink); }
+.detail li { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-block: 1rem; border-block-end: 1px solid var(--color-line); }
+.detail li > span:first-child { display: grid; gap: .125rem; line-height: 1.4; }
+.detail strong, .price { font-size: 1.1875rem; font-weight: 650; letter-spacing: -.015em; }
+.detail li > span > span, .detail p { color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.5; }
+.price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 64rem) { .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; } }

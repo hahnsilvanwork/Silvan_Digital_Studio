@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { hardenHtml, assertStaticPages } from './static-csp.mjs';
 
-// Static HTML only. The localized 404 has a runtime nonce policy in RootDocument,
+// Static HTML only. The localized 404 has its own fixed policy in RootDocument,
 // verified by localized-404.spec.ts. Any other dynamic page still fails closed.
 const manifest = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'));
 const appRoutes = JSON.parse(await readFile('.next/app-path-routes-manifest.json', 'utf8'));
@@ -11,7 +11,7 @@ assertStaticPages(manifest, Object.entries(appRoutes)
   .filter(([key]) => key.endsWith('/page') && key !== '/_global-error/page')
   .map(([, route]) => route)
   .filter(route => route !== '/_not-found'));
-const reviewedHandlers = new Set(['/apple-icon', '/favicon.ico', '/icon', '/manifest.webmanifest', '/og/[locale]', '/robots.txt', '/sitemap.xml']);
+const reviewedHandlers = new Set(['/api/anfrage', '/apple-icon', '/favicon.ico', '/icon', '/manifest.webmanifest', '/og/[locale]', '/robots.txt', '/sitemap.xml']);
 for (const [key, route] of Object.entries(appRoutes)) {
   if (key.endsWith('/route') && !reviewedHandlers.has(route)) throw new Error(`Review new route handler content type and CSP: ${route}`);
 }
@@ -33,7 +33,7 @@ for (const directory of ['.next/server/app', '.next/server/pages', 'public', ada
   for (const entry of entries) {
     if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
     const file = join(entry.parentPath, entry.name);
-    await writeFile(file, hardenHtml(await readFile(file, 'utf8'), { isolatedViewer: file.replaceAll('\\', '/').endsWith('/3d/viewer.html') }));
+    await writeFile(file, hardenHtml(await readFile(file, 'utf8')));
     count++;
   }
 }

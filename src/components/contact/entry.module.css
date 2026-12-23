@@ -1,79 +1,12 @@
-.header { padding-block: clamp(2rem, 5vw, 4rem) 1.5rem; }
-.title { max-inline-size: 18ch; margin-block: 0.4rem 1rem; font-size: var(--text-title); font-weight: var(--weight-title); line-height: 1.06; letter-spacing: var(--tracking-title); }
-.body { padding-block: 0 3rem; display: grid; gap: 2rem; }
 .reason { display: grid; gap: 0.75rem; margin-block-end: 1.5rem; }
 .reason label { font-weight: 600; }
 .reason textarea, .copyBlock textarea { inline-size: 100%; resize: vertical; min-block-size: 7rem; padding: 0.85rem; border: 1px solid var(--color-ink-muted); border-radius: 4px; background: var(--color-paper); color: var(--color-ink); font: inherit; line-height: 1.5; }
 .reason textarea::placeholder { color: var(--color-ink-muted); opacity: 1; }
 .copyBlock { display: grid; gap: 0.75rem; margin-block-start: 1.25rem; }
-.briefDisclosure summary { cursor: pointer; min-block-size: 44px; padding-block: 0.65rem; font-weight: 600; }
-.briefDisclosure textarea { margin-block: 0.25rem 0.5rem; }
 .copyButton { justify-self: start; min-block-size: 44px; padding: 0.5rem 0; border: 0; border-block-end: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .reason select { inline-size: 100%; min-block-size: 3rem; padding: 0.65rem; border: 1px solid var(--color-line); border-radius: 0; background: var(--color-paper); color: inherit; font: inherit; }
 .prompt, .notice { margin: 0; line-height: 1.55; max-inline-size: 65ch; }
 .notice { color: var(--color-ink-muted); font-size: 0.9rem; }
-.save { display: inline-flex; align-items: center; min-block-size: 3rem; margin-block: 0 1rem; text-underline-offset: 0.25em; }
-.panel { min-inline-size: 0; }
-.next { margin-block-start: 1.5rem; max-inline-size: 60ch; }
-.next h2 { font-size: var(--text-heading); font-weight: var(--weight-heading); }
-.next p { line-height: 1.6; }
-@media (min-width: 56rem) { .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; } }
-
-/* Direct contact first; preparing a draft remains an optional secondary action. */
-.contactLayout { display: grid; grid-template-areas: "intro" "channels" "support"; gap: 1.75rem; padding-block: var(--page-intro-space) var(--space-xl); }
-.contactLayout .header { grid-area: intro; padding: 0; }
-.contactLayout .title { margin-block: 0 1.25rem; font-size: var(--text-title); font-weight: var(--weight-title); line-height: 1.06; letter-spacing: var(--tracking-title); }
-.intro { max-inline-size: 42ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-muted); }
-.contactPanel { grid-area: channels; }
-.support { grid-area: support; align-self: start; max-inline-size: 46ch; }
-.personal { font-size: 0.9375rem; color: var(--color-ink-muted); }
-.prepareDisclosure { margin-block-start: 1.5rem; border-block-start: 1px solid var(--color-line); }
-.prepareDisclosure > summary, .nextDisclosure > summary { min-block-size: 48px; padding-block: 0.75rem; cursor: pointer; font-size: 1rem; }
-.prepareDisclosure[open] > summary { margin-block-end: 0.75rem; }
-.prepareDisclosure .reason { margin-block-end: 0; }
-.prepareDisclosure .copyBlock { margin-block-start: 0.5rem; }
-.contactPanel, .reason, .briefDisclosure, .copyBlock { min-inline-size: 0; }
-.reason select { max-inline-size: 100%; }
-.characterCount { margin: 0; text-align: end; font-size: 0.9375rem; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
-.selection { margin: 0; overflow-wrap: anywhere; font-size: 0.9375rem; line-height: 1.5; }
-.reason textarea:focus-visible, .reason select:focus-visible, .copyBlock textarea:focus-visible, .copyButton:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
-.nextDisclosure > p { margin-block: 0.5rem 1rem; line-height: 1.65; color: var(--color-ink-muted); }
-.address { display: grid; font-style: normal; font-size: 0.9375rem; color: var(--color-ink-muted); }
-@media (min-width: 64rem) {
-  .contactLayout { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; grid-template-areas: "intro channels" "support channels"; gap: 2rem 3rem; padding-block: var(--page-intro-space) var(--space-xl); }
-}
-
-/* A shorter introduction keeps both primary contact actions in the first phone viewport. */
-.contactLayout .title { max-inline-size: 13ch; margin-block-end: 1rem; font-size: var(--text-title); font-weight: var(--weight-title); line-height: 1.06; letter-spacing: var(--tracking-title); }
-.contactLayout { gap: 1.5rem; padding-block: var(--page-intro-space) var(--space-xl); }
-.prepareDisclosure { margin-block-start: 1.25rem; }
-.prepareDisclosure > summary, .nextDisclosure > summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  list-style: none; min-block-size: 52px;
-}
-.prepareDisclosure > summary::-webkit-details-marker, .nextDisclosure > summary::-webkit-details-marker { display: none; }
-.prepareDisclosure > summary::after, .nextDisclosure > summary::after {
-  content: ""; inline-size: 0.45rem; block-size: 0.45rem; flex-shrink: 0;
-  border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
-  transform: rotate(45deg); margin-inline-end: 0.35rem;
-}
-.prepareDisclosure[open] > summary::after, .nextDisclosure[open] > summary::after { transform: rotate(225deg); }
-.prepareDisclosure > summary:focus-visible, .nextDisclosure > summary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
-  .contactLayout { padding-block: var(--page-intro-space) var(--space-xl); }
-  .contactLayout .title { font-size: var(--text-title); font-weight: var(--weight-title); line-height: 1.06; letter-spacing: var(--tracking-title); }
-  .intro { font-size: var(--text-lead); line-height: 1.5; max-inline-size: 35ch; }
-  .support { max-inline-size: none; margin-block-start: 0.25rem; }
-  .personal { font-size: 0.875rem; }
-  .nextDisclosure > summary { color: var(--color-ink-muted); font-size: 0.9375rem; }
-@media (min-width: 64rem) {
-  .contactLayout { padding-block: var(--page-intro-space) var(--space-xl); gap: 2rem 3rem; }
-  .contactLayout .title { font-size: var(--text-title); font-weight: var(--weight-title); line-height: 1.06; letter-spacing: var(--tracking-title); }
-  .intro { font-size: var(--text-lead); line-height: 1.5; max-inline-size: 42ch; }
-  .support { max-inline-size: 46ch; margin-block-start: 0; }
-  .personal { font-size: 0.9375rem; }
-  .nextDisclosure > summary { color: inherit; font-size: 1rem; }
-}
-
 /* Contact page head on the shared split: promise and person left, channels and enquiry right. */
 .contactPage { inline-size: var(--content-width); margin-inline: auto; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 4.5vw, 4rem); display: grid; gap: 2.5rem; }
 .contactPage > * { min-inline-size: 0; }
@@ -102,3 +35,40 @@
 .helloLinks a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .helloLinks svg { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
 @media (min-width: 48rem) { .helloLinks ul { grid-template-columns: var(--home-split); column-gap: var(--home-gap); } }
+
+/* ---------- Contact 2026-12-23: call, two plain lines, one form ---------- */
+.contactSide > h2 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); letter-spacing: -.025em; }
+.channels { display: grid; }
+.callChannel { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-block-size: 3.75rem; padding: .75rem 1.5rem; border-radius: 4px; background: var(--color-ink); color: #fff; font-size: 1.375rem; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; text-decoration: none; }
+.callChannel:hover { background: #17325f; }
+.callChannel svg { inline-size: 1.375rem; block-size: 1.375rem; flex: none; }
+.lineChannel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-block-size: 3.5rem; border-block-end: 1px solid var(--color-line); color: var(--color-ink); font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
+.lineChannel > span + span:not(:last-child), .lineChannel > span:nth-child(2) { color: var(--color-ink-muted); font-weight: 450; }
+.lineChannel:hover { text-decoration: underline; text-underline-offset: .25em; }
+.contactHead > .personBlock { padding-block-start: 0; border-block-start: 0; }
+.inquiry { display: grid; gap: 1.5rem; min-inline-size: 0; }
+.inquiry [hidden] { display: none; }
+.inquiry .reason, .inquiry .copyBlock { margin: 0; min-inline-size: 0; }
+.pickers { display: grid; gap: 1rem; }
+.pickers > div { display: grid; gap: .5rem; min-inline-size: 0; }
+.inquiry select, .inquiry .reason textarea { border: 1px solid #8391ab; border-radius: 4px; font-size: 1.0625rem; }
+.inquiry select { min-block-size: 3.25rem; padding-inline: 1rem 2rem; }
+.inquiry .reason textarea { padding: .875rem 1rem; }
+.inquiry .notice { font-size: 1rem; }
+.characterCount { margin: 0; text-align: end; color: var(--color-ink-muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.reason textarea:focus-visible, .reason select:focus-visible, .copyBlock textarea:focus-visible, .copyButton:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.chosen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding: 1rem 1.25rem; border-radius: 4px; background: var(--color-stone); font-size: 1.1875rem; line-height: 1.4; }
+.chosen span { flex-basis: 100%; color: var(--color-ink-muted); font-size: 1rem; }
+.chosen strong { font-weight: 650; letter-spacing: -.01em; }
+.chosen strong:last-child { margin-inline-start: auto; }
+.find { display: grid; gap: 1.5rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--color-ink); }
+.find h3 { font-size: 1.1875rem; font-weight: 650; letter-spacing: -.015em; line-height: 1.4; }
+.find p { color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; }
+.linkedIn { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--color-ink); text-underline-offset: .25em; }
+@media (min-width: 48rem) { .find { grid-template-columns: var(--home-split); column-gap: var(--home-gap); } }
+@media (min-width: 64rem) { .pickers:has(> div + div) { grid-template-columns: 1fr 1fr; } }
+/* A set or package was already chosen: on a phone the form comes before the channels. */
+@media (max-width: 47.99rem) {
+  .contactPage:has([data-chosen]) .contactHead { gap: 1rem; }
+  .contactPage:has([data-chosen]) .channels, .contactPage:has([data-chosen]) .personBlock { display: none; }
+}

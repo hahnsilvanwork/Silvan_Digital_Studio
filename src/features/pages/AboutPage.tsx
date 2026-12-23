@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow, PhoneIcon, localPhone } from '../../components/editorial/icons';
-import { ContactCall, EditorialPage, RuledList, Section, SectionHead, TextLink, editorialStyles } from '../../components/editorial/Sections';
+import { ContactCall, EditorialPage, RuledList, Section, SectionHead, editorialStyles } from '../../components/editorial/Sections';
+import { OwnProjects } from '../../components/work/OwnProjects';
 import { SiteShell } from '../../components/layout/SiteShell';
 import type { Locale } from '../../content/types';
 import { getContent } from '../../lib/locales';
@@ -30,9 +31,13 @@ const copy = {
       { title: 'Ihre Zugänge bleiben Ihre', text: 'Ich arbeite nur mit dem Zugriff, den Sie mir geben. Passwörter behalten Sie für sich.' },
       { title: 'Nichts ohne Ihre Freigabe', text: 'Sie prüfen alles in Ruhe. Erst nach Ihrer Freigabe geht etwas online oder in Betrieb.' },
     ],
-    examplesTitle: 'Wie das aussieht',
-    examplesText: 'Ich habe Beispiel-Websites für erfundene Betriebe gebaut. Sie können sie ansehen und ausprobieren.',
-    examplesLink: 'Beispiele ansehen',
+    personTitle: 'Zur Person',
+    person: [
+      { title: 'Lernender Informatik', text: 'Ich mache die Ausbildung zum Informatiker und besuche die Berufsschule TBZ in Zürich.' },
+      { title: 'Aus Boppelsen', text: 'Im Furttal und im Raum Zürich komme ich gerne vorbei. Sonst arbeiten wir per Telefon und Video zusammen, in der ganzen Schweiz.' },
+      { title: 'Neu, und das sage ich offen', text: 'Mein Studio ist jung. Darum erhalten die ersten drei Betriebe ihre Website zum Einführungspreis, und darum können Sie meine Arbeit hier selbst ausprobieren.' },
+      { title: 'Ein erster Kunde', text: 'Für ihn habe ich NFC-Karten mit eigenem Design gemacht. Er beschreibt die Zusammenarbeit als angenehm und die Antworten als schnell.' },
+    ],
     contactTitle: 'Lernen wir uns kennen',
     contactIntro: 'Rufen Sie an oder schreiben Sie mir. Das Erstgespräch ist kostenlos und unverbindlich.',
     contactLink: 'Anfrage schreiben',
@@ -57,9 +62,13 @@ const copy = {
       { title: 'Your access stays yours', text: 'I only work with the access you give me. You keep your passwords to yourself.' },
       { title: 'Nothing without your approval', text: 'You review everything at your own pace. Nothing goes live or into use until you approve it.' },
     ],
-    examplesTitle: 'What this looks like',
-    examplesText: 'I built example websites for fictional businesses. You can view them and try them out.',
-    examplesLink: 'View examples',
+    personTitle: 'About me as a person',
+    person: [
+      { title: 'IT apprentice', text: 'I am training as an IT specialist and attend the TBZ vocational school in Zurich.' },
+      { title: 'From Boppelsen', text: 'I am happy to visit you in the Furttal and the Zurich area. Otherwise we work together by phone and video, anywhere in Switzerland.' },
+      { title: 'New, and open about it', text: 'My studio is young. That is why the first three businesses get an introductory price for their website, and why you can try my work right here.' },
+      { title: 'A first customer', text: 'I made NFC cards with a custom design for them. They describe working with me as pleasant and my replies as quick.' },
+    ],
     contactTitle: 'Let’s get to know each other',
     contactIntro: 'Call or write to me. The first consultation is free and without obligation.',
     contactLink: 'Send an enquiry',
@@ -94,6 +103,11 @@ export function AboutPage({ locale }: { readonly locale: Locale }) {
         </figure>
       </section>
 
+      <Section id="person" labelledBy="about-person-title">
+        <SectionHead id="about-person-title" title={c.personTitle} />
+        <RuledList items={c.person} />
+      </Section>
+
       <Section id="promises" labelledBy="about-promises-title" band>
         <SectionHead id="about-promises-title" title={c.promisesTitle} intro={c.promisesIntro} />
         <RuledList items={c.promises} />
@@ -102,11 +116,9 @@ export function AboutPage({ locale }: { readonly locale: Locale }) {
       <Section id="standards" labelledBy="about-standards-title">
         <SectionHead id="about-standards-title" title={c.standardsTitle} intro={c.standardsIntro} />
         <RuledList items={c.standards} />
-        <div className={editorialStyles.after}>
-          <p className={editorialStyles.note}>{c.examplesText}</p>
-          <TextLink href={localizePath('/work', locale)}>{c.examplesLink}</TextLink>
-        </div>
       </Section>
+
+      <OwnProjects locale={locale} band />
 
       <ContactCall locale={locale} id="about-contact" title={c.contactTitle} intro={c.contactIntro} link={{ href: contactHref, label: c.contactLink }} />
     </EditorialPage>

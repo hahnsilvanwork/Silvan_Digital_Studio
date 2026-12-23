@@ -1,0 +1,43 @@
+/* Two small working examples for the navy openings of the Google and automation pages. */
+.example { display: grid; gap: .875rem; align-content: start; color: #081b3c; }
+.switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; overflow: hidden; }
+.switch button { min-block-size: 2.75rem; border: 0; background: transparent; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.switch button[aria-pressed='true'] { background: #fff; color: #081b3c; }
+.switch button:focus-visible, .confirm:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.confirm:focus-visible { outline-color: #081b3c; }
+.card { overflow: hidden; border-radius: 6px; background: #fff; }
+.photo { position: relative; display: grid; place-items: center; aspect-ratio: 15 / 7; background: #dfe5ee; color: #46557a; font-size: 1rem; }
+.photo img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); }
+[data-state='after'] .photo img { opacity: 1; }
+.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1rem; padding: 1rem 1.25rem .875rem; }
+.cardHead strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em; }
+.cardHead span { color: #46557a; font-size: 1rem; }
+.rows { margin: 0; padding: 0 1.25rem .5rem; }
+.rows > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3rem; padding-block: .5rem; border-block-start: 1px solid #d8e0ec; line-height: 1.35; }
+.rows dt { flex: none; color: #46557a; font-size: 1rem; }
+.rows dd { margin: 0; font-size: 1.0625rem; font-weight: 600; text-align: end; font-variant-numeric: tabular-nums; }
+.rows dd[data-good='false'] { color: #9b3412; }
+.rows small { display: block; font-size: .9375rem; font-weight: 500; }
+.rows dd[data-good='true'] small { color: #46557a; }
+.caption { color: #c9d4e5; font-size: .9375rem; line-height: 1.45; }
+
+.request { display: grid; gap: .375rem; padding: 1.25rem; }
+.request > span { color: #46557a; font-size: 1rem; }
+.request > strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em; }
+.request p { font-size: 1.0625rem; line-height: 1.5; }
+.confirm { min-block-size: 3.25rem; margin-block-start: .75rem; border: 1px solid #081b3c; border-radius: 4px; background: #081b3c; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.confirm:hover { background: #17325f; }
+.confirm[data-done='true'] { background: #fff; color: #081b3c; cursor: default; }
+.confirm[data-done='true']:not(:disabled) { cursor: pointer; }
+.autoTitle { padding: .875rem 1.25rem .25rem; border-block-start: 1px solid #d8e0ec; color: #46557a; font-size: 1rem; }
+.flow { display: grid; margin: 0; padding: .25rem 1.25rem 1rem; list-style: none; }
+.flow li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: start; gap: .875rem; padding-block: .5rem; }
+.flow li > span { display: grid; line-height: 1.4; }
+.flow strong { font-size: 1.0625rem; font-weight: 600; }
+.flow li > span > span { color: #46557a; font-size: 1rem; }
+.flow svg { fill: none; stroke: #a9b5c9; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin-block-start: .1rem; }
+.flow circle { transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out); }
+.flow path { stroke: #fff; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 260ms var(--ease-out) 80ms; }
+.flow li[data-done='true'] circle { fill: #1f7a4d; stroke: #1f7a4d; }
+.flow li[data-done='true'] path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .photo img, .switch button, .confirm, .flow circle, .flow path { transition-duration: 0s; transition-delay: 0s; } }

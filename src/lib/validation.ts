@@ -95,7 +95,8 @@ export function requiredInquiryFields(
   ).concat(
     values.destination === "reviews" && values.setup === "ready"
       ? ["destinationUrl"]
-      : [],
+      // Without the name on Google the promised link search cannot start.
+      : values.destination === "reviews" && values.setup === "needs-setup" ? ["businessName"] : [],
   );
 }
 

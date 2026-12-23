@@ -12,7 +12,7 @@ import { getContent } from '../../lib/locales';
 import { localizePath } from '../../lib/routes';
 
 const heroProject = projects.find(project => project.slug === 'cafe-vogel')!;
-const exampleProjects = ['salon-lumiere', 'falkenried'].map(slug => projects.find(project => project.slug === slug)!);
+const exampleProjects = ['salon-lumiere', 'spurwerk'].map(slug => projects.find(project => project.slug === slug)!);
 
 export function WebsitesPage({ locale }: { readonly locale: Locale }) {
   const content = getContent(locale);

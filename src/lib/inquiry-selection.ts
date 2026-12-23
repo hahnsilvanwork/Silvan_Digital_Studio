@@ -31,7 +31,7 @@ export function getInquiryPreset(id: string): Preset | null {
 /** Reset model-specific dimensions when switching models; keep contact details. */
 export function applyInquiryPreset(values: ReviewInquiryValues, id: string): ReviewInquiryValues {
   const preset = getInquiryPreset(id);
-  return preset ? { ...values, ...preset, ...(preset.product === 'nfc-chip' && values.destination ? { destination: values.destination } : {}), quantity: values.quantity || "1" } : values;
+  return preset ? { ...values, ...preset, ...(preset.product === 'nfc-chip' && values.destination ? { destination: values.destination } : {}), quantity: values.quantity || "1", setup: values.setup || "needs-setup" } : values;
 }
 
 /** Suggestions are real catalogue models, never a fabricated design or automatic choice. */

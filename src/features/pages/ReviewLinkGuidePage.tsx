@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ContactCall, EditorialPage, FaqSection, PageHead, PriceBand, RuledList, Section, SectionHead, Steps } from '../../components/editorial/Sections';
 import { SiteShell } from '../../components/layout/SiteShell';
 import { reviewLinkGuideCopy as copy } from '../../content/local-pages-copy';
@@ -29,7 +30,10 @@ export function ReviewLinkGuidePage() {
 
       <Section id="what" labelledBy="guide-what-title">
         <SectionHead id="guide-what-title" title={copy.whatTitle} />
-        <p className={localStyles.prose}>{copy.whatText}</p>
+        <div className={localStyles.explained}>
+          <p className={localStyles.prose}>{copy.whatText}</p>
+          <Image src="/images/nfc/ablauf-de-4.webp" width={1200} height={1200} sizes="(min-width: 48rem) 420px, 80vw" alt="Auf dem Handy ist das Bewertungsformular von Google offen, daneben liegt eine NFC-Karte" />
+        </div>
       </Section>
 
       <Section id="steps" labelledBy="guide-steps-title" band>

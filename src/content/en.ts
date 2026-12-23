@@ -83,12 +83,10 @@ export const en = {
     studioTitle: "Your contact from start to finish",
     studioCopy:
       "I’m Silvan Hahn, based in Boppelsen near Zurich. I help with your online presence and simplify everyday tasks. Wherever your business is based, you work directly with me.",
-    testimonialsTitle: "What clients say",
     // Stays empty until a real, named and approved client quote exists. The
     // section renders only once this array has entries -- an invented
     // endorsement on the site of a studio that sells Google Reviews would be
     // the most expensive mistake available.
-    testimonials: [],
   },
   websites: {
     "eyebrow": "Websites for small businesses",
@@ -252,14 +250,6 @@ export const en = {
       { id: "act", label: "ACT", title: "Review, read, book", description: "Your page is open. Your customer writes a review, reads the menu or books a table." },
     ],
     ctaLabel: "Enquire about a card",
-    heroImages: [
-      { src: "/images/products/catalog/review-round-black.webp", alt: "Black round NFC card for Google reviews" },
-      { src: "/images/products/catalog/all-products.webp", alt: "Overview of NFC cards and display stands", fit: "contain" },
-      { src: "/images/products/catalog/menu-personalized-white.webp", alt: "White personalised NFC menu card with the SilvanDigital logo" },
-    ],
-    heroIndicatorLabel: "Product image shown",
-    heroPauseLabel: "Pause image rotation",
-    heroResumeLabel: "Resume image rotation",
     categories: [
       { id: "reviews", label: "Google reviews" },
       { id: "social", label: "Instagram" },
@@ -277,41 +267,30 @@ export const en = {
     productPositionOfLabel: "of",
     forms: ["Round", "Square", "Rectangular"],
     sizes: ["80 × 80 mm", "100 × 100 mm", "Other sizes by agreement"],
-    view3dLabel: "View in 3D",
-    comingSoonLabel: "3D model coming soon",
-    close3dLabel: "Close 3D view",
-    loading3dLabel: "Loading 3D model …",
-    error3dLabel: "The 3D model could not be loaded.",
-    retry3dLabel: "Try again",
-    interact3dLabel: "Drag with your finger or mouse to rotate the product.",
     catalog: mergePhotoProducts("en", [
       {
         id: "review-round-black", category: "reviews", title: "Standard card · Round, black", price: "CHF 49.–",
         description: "A direct link to your Google review page. Black standard design.",
         image: { src: "/images/products/catalog/review-round-black.webp", alt: "Black round Google review NFC card" },
         details: ["Round", "80 × 80 or 100 × 100 mm"],
-        scene: { url: "https://prod.spline.design/k2oyfSvDdVisnlUw/scene.splinecode", fallbackImage: "/images/products/round-nfc-black.webp", ariaLabel: "Interactive 3D model of a black round Google review NFC card" },
       },
       {
         id: "review-round-white", category: "reviews", title: "Standard card · Round, white", price: "CHF 49.–",
         description: "A direct link to your Google review page. White standard design with five printed stars.",
         image: { src: "/images/products/catalog/review-round-white.webp", alt: "White round Google review NFC card" },
         details: ["Round", "80 × 80 or 100 × 100 mm"],
-        scene: { url: "https://prod.spline.design/Lu503y2nQ8XllpRe/scene.splinecode", fallbackImage: "/images/products/round-nfc-white.webp", ariaLabel: "Interactive 3D model of a white round Google review NFC card" },
       },
       {
         id: "review-square-blue", category: "reviews", title: "Standard card · Blue", price: "CHF 49.–",
         description: "A blue, square card with a standard design for your Google review page.",
         image: { src: "/images/products/catalog/review-square-blue.webp", alt: "Blue square Google review NFC card" },
         details: ["Square", "80 × 80 or 100 × 100 mm"],
-        scene: { url: "https://prod.spline.design/fttoKfHSbrqCbrUd/scene.splinecode", fallbackImage: "/images/products/stand-blue.webp", ariaLabel: "Interactive 3D model of a blue Google review NFC card" },
       },
       {
         id: "review-stand-white", category: "reviews", title: "Standard display stand · White", price: "CHF 49.–",
         description: "A display stand with a standard design for your Google review page. For a reception desk, counter or table.",
         image: { src: "/images/products/catalog/review-stand-white.webp", alt: "White Google review NFC display stand" },
         details: ["Display stand", "Standard design without personalisation"],
-        scene: { url: "https://prod.spline.design/9R8JSb5RsHstdJxk/scene.splinecode", fallbackImage: "/images/products/card-stand-white.webp", ariaLabel: "Interactive 3D model of a white Google review display stand" },
       },
       {
         id: "review-personalized-black", category: "reviews", title: "With your logo · Round, black", price: "CHF 69.–",
@@ -354,7 +333,7 @@ export const en = {
     ],
     inquiry: {
       title: "Enquire about a card",
-      intro: "Choose a product, how you will use it and the quantity. The estimated product price appears below. Shape and size are confirmed in your quote. For direct Wi-Fi access, describe your requirements in the notes. Then review your enquiry and choose WhatsApp or email.",
+      intro: "Choose a card and the quantity. You see the price straight away. Nothing is binding until you accept the quote.",
       fields: [
         { name: "destination", label: "What would you like to use it for?", placeholder: "Choose how you will use it", required: true },
         { name: "product", label: "Product", placeholder: "Choose a product", required: true },
@@ -363,7 +342,7 @@ export const en = {
         { name: "quantity", label: "Quantity", placeholder: "For example, 2", required: true },
         { name: "setup", label: "Who finds the link the card opens?", placeholder: "Please choose", required: true },
         { name: "destinationUrl", label: "Link to the page you want to open", placeholder: "https://…", required: false, autoComplete: "url" },
-        { name: "businessName", label: "Your business name as it appears on Google (optional)", placeholder: "For example Café Muster, Regensdorf", required: false, autoComplete: "organization" },
+        { name: "businessName", label: "Your business name as it appears on Google", placeholder: "For example Café Muster, Regensdorf", required: false, autoComplete: "organization" },
         { name: "contactPerson", label: "Contact person (optional)", placeholder: "First and last name", required: false, autoComplete: "name" },
         { name: "note", label: "Design, colour or note (optional)", placeholder: "For example, your logo, business colours or a guest Wi-Fi connection", required: false },
       ],
@@ -411,38 +390,28 @@ export const en = {
       messageIntro: "Hi Silvan, I would like to enquire about an NFC or QR product, with no obligation to buy.",
     },
     faq: {
-      title: "Frequently asked questions about NFC and QR cards",
+      title: "Frequently asked questions",
       items: [
         {
-          question: "How do NFC and QR work?",
-          answer:
-            "Customers hold a compatible phone near the card, stand or sticker, then tap the link shown. On products with a QR code, they can scan it instead. Opening the NFC link needs no extra NFC app. The linked page may require a login or an app of its own.",
-        },
-        {
           question: "Does it work with every phone?",
-          answer:
-            "The phone must support NFC links. On some devices, NFC needs to be switched on first. On products with a QR code, customers can use their phone camera instead. The individual sticker has no printed QR code. The phone needs an internet connection to open the linked page. We discuss any specific device requirements before you order.",
+          answer: "With almost all recent iPhones and Android phones. On some devices NFC has to be switched on first. If tapping does not work, your customer scans the printed QR code with the camera. Only the small sticker has no QR code. The phone needs an internet connection.",
         },
         {
-          question: "Does the card automatically lead to good reviews?",
-          answer:
-            "No. The card makes your review page easier to find. Customers decide whether to leave a review, what to write and how many stars to give. The card does not buy reviews or guarantee a particular rating.",
+          question: "Does the card automatically bring good reviews?",
+          answer: "No. It makes the way to a review shorter. Your customers decide whether to leave a review, what to write and how many stars to give. Everyone is asked in the same way, as Google requires. I do not offer bought reviews or filtering out criticism.",
         },
         {
-          question: "Which pages or uses are possible?",
-          answer:
-            "For example, your Google review page, menu, booking page, social media profiles or contact details. Direct guest Wi-Fi access can also be arranged individually. Describe your requirements in the notes of the enquiry, or contact me directly. I can also set up a Google Business Profile if you do not yet have one.",
+          question: "Can I change what opens later on?",
+          answer: "If you only change text or pictures on your page, the card simply keeps working. If a different address should open, I reprogram the card. A printed QR code cannot be changed. If you already know the address will change, we plan a redirect before printing.",
+        },
+        {
+          question: "I have no Google listing yet. Does it still work?",
+          answer: "Yes. I set up your Google Business Profile, on its own or as part of Set Plus. Customers can only review you once the listing is confirmed.",
           link: { label: "Set up a Google Business Profile", href: "/presence" },
         },
         {
-          question: "Which designs and sizes are available?",
-          answer:
-            "The catalogue includes round, square and rectangular cards, display stands and NFC stickers. Shape and size depend on the model. Round cards offer a choice of 80 or 100 mm diameter; square cards offer 80 × 80 or 100 × 100 mm. Unconfirmed dimensions are labelled “Size to be agreed”. Your enquiry records your preferences; I confirm availability in the quote. The option with your logo adapts an existing design. The custom option lets you choose the whole design.",
-        },
-        {
-          question: "What does it cost and what is included?",
-          answer:
-            "Compact NFC card: 1 item CHF 29, 2 together CHF 40, each additional CHF 15. Standard card: 1 item CHF 49, 2 total CHF 80, each additional item CHF 20. NFC sticker: 1 item CHF 15, 2 total CHF 25, each additional item CHF 5. Card with your logo: 1 item CHF 69, 2 total CHF 100, each additional item CHF 25. Custom-designed card: 1 item CHF 99, 2 total CHF 150, each additional item CHF 30. One Standard display stand costs CHF 49; multiple stands are priced by agreement. For more than 10 items, further discounts are available by agreement. Programming and setup of the agreed link are included. Shipping within Switzerland: letter CHF 2, parcel CHF 9 or personal delivery CHF 9. Review sets start at CHF 89. No VAT is charged.",
+          question: "Which sizes are available?",
+          answer: "Round cards with a diameter of 80 or 100 mm, square cards of 80 × 80 or 100 × 100 mm, plus flat upright cards and stands. I confirm what is available in your quote.",
         },
       ],
     },
@@ -544,7 +513,7 @@ export const en = {
         ]
       }
     ],
-    "benefitsTitle": "Two examples from everyday office work",
+    "benefitsTitle": "Four examples from everyday office work",
     "benefits": [
       "Enquiries go into your list on their own",
       "The weekly report writes itself",
@@ -624,7 +593,7 @@ export const en = {
   about: {
     "eyebrow": "About",
     "title": "You always speak to me directly.",
-    "intro": "I'm Silvan Hahn and I work independently in Boppelsen, near Zurich. I build websites, set up Google Business Profiles, supply NFC and QR cards and build automations. For small businesses across Switzerland.",
+    "intro": "I'm Silvan Hahn from Boppelsen, near Zurich, and I am training as an IT specialist. With SILVAN Digital Studio I build websites, set up Google listings, supply NFC cards and take office work off the hands of small businesses.",
     "body": [
       "You work directly with me, from planning to delivery. I design websites and digital solutions that help your customers find the information they need and fit the way you work.",
       "We can stay in touch by email, phone or video call. In-person meetings are available by arrangement."
@@ -726,7 +695,7 @@ export const en = {
   notFound: {
     "eyebrow": "404",
     "title": "This page could not be found.",
-    "description": "The link may be outdated, or the address may have been entered incorrectly. The home page has details of my services and ways to get in touch.",
+    "description": "The link may be outdated, or the address may have been entered incorrectly. Here is where to go next.",
     "homeLabel": "Back to home"
   },
   // Keyword first, brand last -- see the note on the German dictionary. British

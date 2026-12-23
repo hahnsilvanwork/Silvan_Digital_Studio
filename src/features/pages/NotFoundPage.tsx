@@ -1,55 +1,36 @@
-import { SiteShell } from "../../components/layout/SiteShell";
-import { SplitText } from "../../components/motion/SplitText";
-import { ButtonLink } from "../../components/ui/ButtonLink";
-import type { Locale } from "../../content/types";
-import { getContent } from "../../lib/locales";
-import { localizePath } from "../../lib/routes";
-import layoutStyles from "../../styles/layout.module.css";
-import pageStyles from "../../styles/pages.module.css";
+import Link from 'next/link';
+import { EditorialPage, TextLink } from '../../components/editorial/Sections';
+import { Arrow, PhoneIcon, localPhone } from '../../components/editorial/icons';
+import { VillageLandscape } from '../../components/home/VillageLandscape';
+import { SiteShell } from '../../components/layout/SiteShell';
+import { homeCopy } from '../../content/home-copy';
+import type { Locale } from '../../content/types';
+import { getContent } from '../../lib/locales';
+import { localizePath } from '../../lib/routes';
+import styles from '../../styles/not-found.module.css';
 
-interface NotFoundPageProps {
-  readonly locale: Locale;
-}
-
-export function NotFoundPage({ locale }: NotFoundPageProps) {
+/** A wrong address still leads on: home, the four services, or a call. */
+export function NotFoundPage({ locale }: { readonly locale: Locale }) {
   const content = getContent(locale);
-  const home = localizePath("/", locale);
-
-  return (
-    <SiteShell currentPath={home} locale={locale}>
-      <div className={pageStyles.page}>
-        <section className={`${layoutStyles.container} ${pageStyles.hero}`}>
-          <p className={pageStyles.heroLabel}>{content.notFound.eyebrow}</p>
-          <div className={pageStyles.heroBody}>
-            <SplitText
-              as="h1"
-              className={pageStyles.heroTitle}
-              text={content.notFound.title}
-            />
-            <p className={pageStyles.editorialTight}>
-              {content.notFound.description}
-            </p>
-            {/* Spec 10 asks a 404 to offer the way back to Work and Contact,
-                not only to the home page. Both labels already exist as shared
-                localized strings, so nothing new is invented here. */}
-            <div className={pageStyles.heroActions}>
-              <ButtonLink href={home}>{content.notFound.homeLabel}</ButtonLink>
-              <ButtonLink
-                href={localizePath("/work", locale)}
-                variant="secondary"
-              >
-                {content.common.viewWork}
-              </ButtonLink>
-              <ButtonLink
-                href={localizePath("/contact", locale)}
-                variant="secondary"
-              >
-                {content.common.getInTouch}
-              </ButtonLink>
-            </div>
+  const { phoneHref, phoneDisplay } = content.contact.details;
+  return <SiteShell currentPath={localizePath('/', locale)} locale={locale}>
+    <EditorialPage>
+      <section className={styles.page} aria-labelledby="not-found-title">
+        <div className={styles.text}>
+          <h1 id="not-found-title">{content.notFound.title}</h1>
+          <p>{content.notFound.description}</p>
+          <div className={styles.actions}>
+            <Link className={styles.home} href={localizePath('/', locale)}>{content.notFound.homeLabel}<Arrow /></Link>
+            <a className={styles.call} href={phoneHref}><PhoneIcon />{localPhone(phoneDisplay, locale)}</a>
           </div>
-        </section>
-      </div>
-    </SiteShell>
-  );
+        </div>
+        <ul className={styles.links}>
+          {homeCopy[locale].services.map(service => <li key={service.href}><TextLink href={localizePath(service.href, locale)}>{service.name}</TextLink></li>)}
+          <li><TextLink href={localizePath('/work', locale)}>{content.common.viewWork}</TextLink></li>
+          <li><TextLink href={localizePath('/contact', locale)}>{content.common.getInTouch}</TextLink></li>
+        </ul>
+      </section>
+      <VillageLandscape />
+    </EditorialPage>
+  </SiteShell>;
 }

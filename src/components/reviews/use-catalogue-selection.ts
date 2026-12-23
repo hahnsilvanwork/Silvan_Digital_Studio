@@ -37,5 +37,5 @@ export function setCatalogueSelection(category: ProductCategory | 'selection', m
 export function requestCatalogueModel(category: ProductCategory, model: string) {
   setCatalogueSelection(category, model, true);
   // Land on the form itself, not on the section heading above the contact channels.
-  (document.querySelector('[data-inquiry-disclosure]') ?? document.getElementById('inquiry'))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  (document.querySelector('[data-inquiry-form]') ?? document.getElementById('inquiry'))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }

@@ -3,10 +3,11 @@ import type { CSSProperties } from 'react';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, ProjectCards, Section, Steps, TextLink, editorialStyles as styles } from '../../components/editorial/Sections';
 import { HomeOpening } from '../../components/home/HomeOpening';
-import { Testimonials } from '../../components/home/Testimonials';
+import { CustomerVoice } from '../../components/home/CustomerVoice';
+import { NfcTeaser } from '../../components/home/NfcTeaser';
+import { OwnProjects } from '../../components/work/OwnProjects';
 import { SiteShell } from '../../components/layout/SiteShell';
 import { homeCopy } from '../../content/home-copy';
-import { reviewsPageCopy } from '../../content/service-pages-copy';
 import { projects } from '../../content/projects';
 import type { Locale } from '../../content/types';
 import { getContent } from '../../lib/locales';
@@ -39,6 +40,8 @@ export function HomePage({ locale }: { readonly locale: Locale }) {
         <ProjectCards locale={locale} projects={homeProjects} action={copy.projectCta} idPrefix="home" showOutcome={false} />
       </Section>
 
+      <OwnProjects locale={locale} />
+
       <PriceBand
         titleId="home-prices-title"
         title={copy.costTitle}
@@ -49,17 +52,9 @@ export function HomePage({ locale }: { readonly locale: Locale }) {
         after={<div id="process" aria-label={copy.processTitle}><Steps steps={copy.steps} /></div>}
       />
 
-      <PriceBand
-        id="review-sets"
-        titleId="home-sets-title"
-        title={locale === 'de' ? 'Google-Bewertungskarten' : 'Google review cards'}
-        intro={locale === 'de' ? 'Kunden halten das Handy hin und schreiben Ihnen eine Bewertung. Fertig eingerichtet, ohne Abo, auch ohne Website.' : 'Customers tap their phone and leave you a review. Ready to use, no subscription, no website needed.'}
-        vat={locale === 'de' ? 'Einzelne Karten ab CHF 29, Klebechips ab CHF 15.' : 'Single cards from CHF 29, stickers from CHF 15.'}
-        rows={reviewsPageCopy[locale].sets.map(set => ({ id: set.id, name: set.name, badge: set.badge, price: set.price, more: set.customPrice ? <>{reviewsPageCopy[locale].customDesignLabel} {set.customPrice}</> : undefined }))}
-        link={{ href: localizePath('/reviews', locale), label: locale === 'de' ? 'Alle Karten und Preise' : 'All cards and prices' }}
-      />
+      <NfcTeaser locale={locale} />
 
-      <Testimonials items={content.home.testimonials} title={content.home.testimonialsTitle} />
+      <CustomerVoice locale={locale} />
 
       <section className={`${styles.section} ${styles.studio}`} aria-labelledby="home-studio-title">
         <figure className={styles.portrait} data-reveal="rise">

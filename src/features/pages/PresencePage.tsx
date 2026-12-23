@@ -1,9 +1,9 @@
 import { localPhone } from '../../components/editorial/icons';
-import { HeroCaption, PageHero, heroStyles } from '../../components/editorial/PageHero';
+import { PageHero, heroStyles } from '../../components/editorial/PageHero';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, RuledList, Section, SectionHead, Steps, editorialStyles } from '../../components/editorial/Sections';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { SiteShell } from '../../components/layout/SiteShell';
-import { PresenceExample } from '../../components/services/PresenceExample';
+import { ListingPreview } from '../../components/services/ListingPreview';
 import { presenceCopy } from '../../content/presence-copy';
 import { presencePageCopy, serviceCommon } from '../../content/service-pages-copy';
 import type { Locale } from '../../content/types';
@@ -32,13 +32,8 @@ export function PresencePage({ locale }: { readonly locale: Locale }) {
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
-        visual={<div className={heroStyles.visualBody}>
-          <p className={heroStyles.visualTitle} id="presence-listing-title">{copy.listingTitle}</p>
-          <ul className={heroStyles.visualList} aria-labelledby="presence-listing-title">
-            {copy.listing.map((item, index) => <li key={item}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{item}</li>)}
-          </ul>
-          <HeroCaption id="presence-free" name={locale === 'de' ? 'Der Eintrag ist bei Google kostenlos' : 'The listing is free on Google'} label={locale === 'de' ? 'Sie bezahlen nur meine Arbeit' : 'You only pay for my work'} />
-        </div>}
+        wideVisual
+        visual={<div className={heroStyles.visualBody}><ListingPreview locale={locale} /></div>}
       />
 
       <PriceBand
@@ -57,15 +52,6 @@ export function PresencePage({ locale }: { readonly locale: Locale }) {
         }]}
         box={copy.box}
       />
-
-      <Section id="examples" labelledBy="presence-example-title">
-        <div data-service-example>
-          <SectionHead id="presence-example-title" title={copy.exampleTitle} intro={copy.exampleIntro} />
-          <p className={styles.exampleLabel}>{copy.exampleLabel}</p>
-          <PresenceExample locale={locale} />
-          <p className={editorialStyles.note}>{copy.exampleNote}</p>
-        </div>
-      </Section>
 
       <Section id="process" labelledBy="presence-process-title">
         <SectionHead id="presence-process-title" title={service.processTitle} />

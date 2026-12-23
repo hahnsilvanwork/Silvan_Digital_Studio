@@ -1,8 +1,9 @@
 import { localPhone } from '../../components/editorial/icons';
-import { HeroCaption, PageHero, heroStyles } from '../../components/editorial/PageHero';
+import { PageHero, heroStyles } from '../../components/editorial/PageHero';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, RuledList, Section, SectionHead, Steps, editorialStyles } from '../../components/editorial/Sections';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { SiteShell } from '../../components/layout/SiteShell';
+import { RequestFlow } from '../../components/services/RequestFlow';
 import { WorkflowExample } from '../../components/services/WorkflowExample';
 import { automationPageCopy, serviceCommon } from '../../content/service-pages-copy';
 import type { Locale } from '../../content/types';
@@ -31,13 +32,8 @@ export function AutomationPage({ locale }: { readonly locale: Locale }) {
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
-        visual={<div className={heroStyles.visualBody}>
-          <p className={heroStyles.visualTitle} id="automation-visual-title">{copy.visualTitle}</p>
-          <ul className={heroStyles.visualList} aria-labelledby="automation-visual-title">
-            {service.benefits.map((item, index) => <li key={item}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{item}</li>)}
-          </ul>
-          <HeroCaption id="automation-caption" name={copy.visualCaption} label={locale === 'de' ? 'Ob es passt, klären wir im Erstgespräch' : 'We check whether it fits in the first consultation'} />
-        </div>}
+        wideVisual
+        visual={<div className={heroStyles.visualBody}><RequestFlow locale={locale} /></div>}
       />
 
       <Section id="examples" labelledBy="automation-cases-title">
@@ -62,7 +58,7 @@ export function AutomationPage({ locale }: { readonly locale: Locale }) {
 
       <Section id="fit" labelledBy="automation-fit-title">
         <SectionHead id="automation-fit-title" title={copy.fitTitle} />
-        <RuledList numbered items={copy.fitQuestions.map(question => ({ title: question, text: '' }))} />
+        <RuledList items={copy.fitQuestions.map(question => ({ title: question, text: '' }))} />
         <p className={editorialStyles.note}>{copy.fitNote}</p>
       </Section>
 

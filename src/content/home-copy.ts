@@ -50,7 +50,7 @@ export const homeCopy = {
   de: {
     eyebrow: 'Für kleine Betriebe in der ganzen Schweiz',
     headline: 'Mehr Kunden. Weniger Büroarbeit.',
-    intro: 'Ich erstelle Ihre Website, sorge dafür, dass man Sie auf Google findet, und nehme Ihnen wiederkehrende Büroarbeit ab. Persönlich, verständlich und zum festen Preis.',
+    intro: 'Websites, Google-Eintrag, Bewertungskarten und Automationen. Persönlich, verständlich und zum festen Preis.',
     heroServices: [
       { href: '/websites', name: 'Websites', text: 'klar, modern und fürs Handy gemacht' },
       { href: '/presence', name: 'Google-Unternehmensprofil', text: 'gefunden werden auf Google und Maps' },
@@ -70,7 +70,7 @@ export const homeCopy = {
     services: [
       { href: '/websites', name: 'Websites', text: 'Ihr Betrieb klar im Netz, gemacht fürs Handy.', action: 'Pakete und Preise' },
       { href: '/presence', name: 'Google-Unternehmensprofil', text: 'Richtige Öffnungszeiten, Adresse und Fotos auf Google und Maps.', action: 'Mehr zu Google' },
-      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Handy hinhalten, Google-Bewertung schreiben. Auch ohne Website.', action: 'Karten ansehen', price: 'Karten ab CHF 29 · NFC-Klebechips ab CHF 15' },
+      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Handy hinhalten, Google-Bewertung schreiben. Auch ohne Website.', action: 'Karten ansehen', price: 'ab CHF 29' },
       { href: '/automation', name: 'Automationen', text: 'Wiederkehrende Büroarbeit läuft von selbst.', action: 'Beispiele für Automationen' },
     ],
     processTitle: 'So läuft die Zusammenarbeit ab',
@@ -81,7 +81,7 @@ export const homeCopy = {
       { title: 'Online in 2–4 Wochen', description: 'Sobald Texte und Bilder bereit sind.' },
     ],
     costTitle: 'Was kostet eine Website?',
-    costIntro: 'Einmalig, als Fixpreis in Ihrer Offerte. Internetadresse und Hosting kosten jährlich zusätzlich, je nach Grösse.',
+    costIntro: 'Einmalig, als Fixpreis in Ihrer Offerte. Der Preis ab CHF 300 ist mein Einführungspreis für die ersten drei Betriebe. Internetadresse und Hosting kosten jährlich zusätzlich, je nach Grösse.',
     costVat: 'Endpreise in CHF. Es wird keine MWST erhoben.',
     runningTitle: 'Was jedes Jahr dazukommt',
     runningText: 'Für Ihre Internetadresse (zum Beispiel www.ihr-betrieb.ch) und das Hosting, das Ihre Website online hält, kommen jährliche Kosten dazu. Der Betrag hängt von Grösse und Wünschen ab. Sie sehen ihn in Ihrer Offerte, bevor Sie zusagen.',
@@ -111,7 +111,7 @@ export const homeCopy = {
   en: {
     eyebrow: 'For small businesses across Switzerland',
     headline: 'More customers. Less office work.',
-    intro: 'I build your website, make sure people find you on Google and take repetitive office work off your hands. Personal, clear and at a fixed price.',
+    intro: 'Websites, Google listing, review cards and automations. Personal, clear and at a fixed price.',
     heroServices: [
       { href: '/websites', name: 'Websites', text: 'clear, modern and made for phones' },
       { href: '/presence', name: 'Google Business Profile', text: 'get found on Google and Maps' },
@@ -131,7 +131,7 @@ export const homeCopy = {
     services: [
       { href: '/websites', name: 'Websites', text: 'Your business clearly online, made for phones.', action: 'Packages and prices' },
       { href: '/presence', name: 'Google Business Profile', text: 'Correct opening hours, address and photos on Google and Maps.', action: 'More about Google' },
-      { href: '/reviews', name: 'NFC and QR cards', text: 'Tap the card, leave a Google review. No website needed.', action: 'View the cards', price: 'Cards from CHF 29 · NFC stickers from CHF 15' },
+      { href: '/reviews', name: 'NFC and QR cards', text: 'Tap the card, leave a Google review. No website needed.', action: 'View the cards', price: 'from CHF 29' },
       { href: '/automation', name: 'Automations', text: 'Repetitive office work runs on its own.', action: 'Automation examples' },
     ],
     processTitle: 'How we work together',
@@ -142,7 +142,7 @@ export const homeCopy = {
       { title: 'Online in 2–4 weeks', description: 'Once text and images are ready.' },
     ],
     costTitle: 'What does a website cost?',
-    costIntro: 'One-off, as a fixed price in your quote. Web address and hosting cost extra each year, depending on size.',
+    costIntro: 'One-off, as a fixed price in your quote. The price from CHF 300 is my introductory price for the first three businesses. Web address and hosting cost extra each year, depending on size.',
     costVat: 'Final prices in CHF. No VAT is charged.',
     runningTitle: 'What you pay each year',
     runningText: 'Your web address (for example www.your-business.ch) and the hosting that keeps your website online come with a yearly fee. The amount depends on size and what you need. You see it in your quote before you agree.',

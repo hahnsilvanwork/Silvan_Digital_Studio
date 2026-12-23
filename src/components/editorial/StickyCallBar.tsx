@@ -9,20 +9,22 @@ interface StickyCallBarProps {
   readonly callHref: string;
   readonly enquiryLabel: string;
   readonly enquiryHref: string;
-  /** Ids of the hero actions and the closing contact section. */
-  readonly watch?: readonly [string, string];
+  /** Ids that hide the bar while on screen. The first one is the hero action row. */
+  readonly watch?: readonly string[];
 }
+
+const defaultWatch = ['home-hero-actions', 'home-contact'] as const;
 
 /**
  * Phone-only shortcut bar. It stays hidden while the hero actions or the
  * contact section are on screen, so it never duplicates a visible button.
  */
-export function StickyCallBar({ callLabel, callHref, enquiryLabel, enquiryHref, watch = ['home-hero-actions', 'home-contact'] }: StickyCallBarProps) {
+export function StickyCallBar({ callLabel, callHref, enquiryLabel, enquiryHref, watch = defaultWatch }: StickyCallBarProps) {
   const [visible, setVisible] = useState(false);
-  const [heroId, contactId] = watch;
+  const ids = watch.join(' ');
 
   useEffect(() => {
-    const targets = [heroId, contactId]
+    const targets = [...ids.split(' '), 'site-footer']
       .map(id => document.getElementById(id))
       .filter((element): element is HTMLElement => element !== null);
     if (targets.length === 0 || !('IntersectionObserver' in window)) return;
@@ -34,7 +36,7 @@ export function StickyCallBar({ callLabel, callHref, enquiryLabel, enquiryHref, 
     });
     targets.forEach(target => observer.observe(target));
     return () => observer.disconnect();
-  }, [heroId, contactId]);
+  }, [ids]);
 
   return <div className={styles.stickyBar} data-visible={visible} aria-hidden={!visible} inert={!visible}>
     <a href={callHref}>{callLabel}</a>

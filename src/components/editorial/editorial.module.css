@@ -52,7 +52,7 @@
   border-block-end: 1px solid var(--color-line);
 }
 .tierName { grid-area: name; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; letter-spacing: -.015em; }
-.tierBadge { display: inline-block; margin-inline-start: .625rem; padding: .125rem .5rem; vertical-align: .15em; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+.tierBadge { grid-column: 1 / -1; justify-self: start; padding-inline-start: .75rem; border-inline-start: 2px solid #dda055; font-size: 1rem; font-weight: 550; line-height: 1.5; }
 .tierPrice { grid-area: price; font-size: 1.1875rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
 .tierText { grid-area: text; max-inline-size: 58ch; color: var(--color-ink-muted); font-size: 1rem; line-height: 1.55; }
 .running { padding: 1.25rem 1.5rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 4px; }
@@ -69,6 +69,9 @@
 .projectLabel { color: var(--color-ink-muted); font-size: .9375rem; }
 .projectOutcome { max-inline-size: 56ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; }
 .projectAction { display: inline-flex; align-items: center; gap: .625rem; justify-self: start; min-block-size: 44px; font-size: 1.0625rem; font-weight: 550; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: var(--color-line); }
+
+.projectDetails { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--color-ink-muted); font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: var(--color-line); }
+.projectDetails:hover { color: var(--color-ink); text-decoration-color: currentColor; }
 
 /* ---------- Studio ---------- */
 .studio { display: grid; gap: 2rem; border-block-start: 1px solid var(--color-line); }
@@ -108,7 +111,6 @@
 .ruled li { padding-block: 1.25rem; border-block-end: 1px solid var(--color-line); min-inline-size: 0; }
 .ruled h3 { font-size: 1.1875rem; font-weight: 650; letter-spacing: -.015em; line-height: 1.3; }
 .ruled p { margin-block-start: .375rem; max-inline-size: 52ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; }
-.ruled .number { display: block; margin-block-end: .5rem; color: var(--color-ink-muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .note { margin-block-start: 1.5rem; max-inline-size: 62ch; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; }
 .after { margin-block-start: 2rem; }
 
@@ -117,8 +119,7 @@
 .tierMore strong { color: var(--color-ink); font-weight: 600; }
 .tierLink { grid-column: 1 / -1; justify-self: start; }
 
-/* ---------- Phone shortcut bar ---------- */
-.home { padding-block-end: calc(4.5rem + var(--safe-bottom)); }
+/* ---------- Phone shortcut bar (steps aside once the footer is on screen) ---------- */
 .stickyBar {
   position: fixed;
   inset-inline: 0;
@@ -139,7 +140,6 @@
 .stickyBar a:last-child { border: 1px solid var(--color-ink); color: var(--color-ink); }
 
 @media (min-width: 48rem) {
-  .home { padding-block-end: 0; }
   .stickyBar { display: none; }
   /* Heading and intro share one top line. */
   .head { grid-template-columns: var(--home-split); column-gap: var(--home-gap); align-items: start; }

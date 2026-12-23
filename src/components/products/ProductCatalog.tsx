@@ -7,25 +7,21 @@ import type {
   Locale,
   ProductCategory,
 } from "../../content/types";
-import { Product3DDialog, type Product3DLabels } from "./Product3DDialog";
 import { ProductCard } from "./ProductCard";
 import styles from "./products.module.css";
 import { useCatalogueSelection, setCatalogueSelection } from "../reviews/use-catalogue-selection";
 import { catalogueGroup, isInCatalogueGroup, customExamplesFirst } from '../../lib/catalogue-groups';
 
-interface ProductCatalogLabels extends Product3DLabels {
+interface ProductCatalogLabels {
   readonly category: string;
   readonly categoryPrompt: string;
   readonly productSingular: string;
   readonly productPlural: string;
-  readonly view3d: string;
-  readonly comingSoon: string;
   readonly previousProduct: string;
   readonly nextProduct: string;
   readonly productPosition: string;
   readonly productPositionOf: string;
   readonly requestModel?: string;
-  readonly external3d?: string;
 }
 
 interface ProductCatalogProps {
@@ -58,13 +54,9 @@ export function ProductCatalog({
     ? (starterProductIds ?? []).flatMap(id => products.find(product => product.id === id) ?? [])
     : products.filter(product => starterProductIds ? isInCatalogueGroup(product, category) : product.category === category).sort(category === 'custom' ? customExamplesFirst : () => 0);
   const railKey = activeCategory;
-  const [selectedProduct, setSelectedProduct] = useState<NfcProduct | null>(
-    null,
-  );
   const [railPosition, setRailPosition] = useState({ category: railKey, index: 0 });
   const activeProductIndex = railPosition.category === railKey ? railPosition.index : 0;
   const setActiveProductIndex = (index: number) => setRailPosition({ category: railKey, index });
-  const returnFocusRef = useRef<HTMLButtonElement | null>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const railId = useId();
 
@@ -90,16 +82,11 @@ export function ProductCatalog({
     return () => observer.disconnect();
   }, [railKey, locale, products, showAllStarters]);
 
-  useEffect(() => {
-    if (selectedProduct === null && returnFocusRef.current) {
-      returnFocusRef.current.focus();
-      returnFocusRef.current = null;
-    }
-  }, [selectedProduct]);
 
   const categoryProducts = productsFor(activeCategory);
   const canExpandStarters = activeCategory === 'selection' && !showAllStarters && categoryProducts.length > 3;
-  const visibleProducts = canExpandStarters ? categoryProducts.slice(0, 3) : categoryProducts;
+  // Phones swipe through all of them; wide screens open with one row.
+  const visibleProducts = categoryProducts;
   const activeCategoryLabel =
     choices.find(({ id }) => id === activeCategory)?.label ?? "";
   const countLabel = (count: number) =>
@@ -172,6 +159,7 @@ export function ProductCatalog({
         aria-label={`${activeCategoryLabel}: ${countLabel(visibleProducts.length)}`}
         className={styles.catalogGrid}
         data-product-rail
+        data-collapsed={canExpandStarters || undefined}
         id={railId}
         key={railKey}
         onScroll={(event) => {
@@ -197,15 +185,9 @@ export function ProductCatalog({
       >
         {visibleProducts.map((product, index) => (
           <ProductCard
-            comingSoonLabel={labels.comingSoon}
             index={index}
             key={product.id}
-            onView3D={(selected, trigger) => {
-              returnFocusRef.current = trigger;
-              setSelectedProduct(selected);
-            }}
             product={product}
-            view3dLabel={labels.view3d}
             requestModelLabel={labels.requestModel}
             detailsLabel={de ? "Ausführung und Masse" : "Design and dimensions"}
             actionLabel={de ? "Anfragen" : "Enquire"}
@@ -213,7 +195,6 @@ export function ProductCatalog({
         ))}
       </div>
 
-      {labels.external3d && visibleProducts.some(product => product.scene && product.scene.format !== 'glb') ? <p className={styles.catalogDescription}>{labels.external3d}</p> : null}
 
       <div className={styles.catalogRailControls} data-product-rail-controls>
         <p aria-live="polite" className={styles.catalogPosition}>
@@ -250,19 +231,7 @@ export function ProductCatalog({
         {de ? `Alle ${categoryProducts.length} ausgewählten Modelle anzeigen` : `Show all ${categoryProducts.length} selected models`}
       </button> : null}
 
-      <details className={styles.deliveryFacts}>
-        <summary>{de ? "Verfügbarkeit, Lieferung und Betreuung" : "Availability, delivery and support"}</summary>
-        <p>{de ? "Standardprodukte ohne Ihr Logo oder Ihren Firmennamen sind bei mir an Lager und in 3 bis 7 Werktagen bei Ihnen. Produkte mit Ihrem Logo oder individuellem Design erhalten Sie in der Regel innerhalb von 3–5 Wochen fertig eingerichtet." : "Standard products without your logo or business name are held in stock and reach you within 3 to 7 working days. Products with your logo or a custom design are normally delivered ready to use within 3–5 weeks."}</p>
-        <p>{de ? "Google-Bewertungskarten brauchen keine laufende Betreuung. Spätere Änderungen oder zusätzliche Hilfe vereinbaren wir bei Bedarf separat." : "Google review cards need no ongoing support. Later changes or extra help can be agreed separately if needed."}</p>
-      </details>
 
-      {selectedProduct ? (
-        <Product3DDialog
-          labels={labels}
-          onClose={() => setSelectedProduct(null)}
-          product={selectedProduct}
-        />
-      ) : null}
     </div>
   );
 }

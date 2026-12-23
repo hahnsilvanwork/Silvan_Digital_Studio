@@ -7,3 +7,7 @@
 .meta { color: var(--color-ink-muted); font-size: .9375rem; }
 .source { margin-block-start: 1.5rem; }
 .source a { color: var(--color-ink); text-underline-offset: .3em; }
+
+.explained { display: grid; gap: 1.5rem; align-items: start; }
+.explained img { inline-size: min(100%, 26rem); block-size: auto; justify-self: center; }
+@media (min-width: 48rem) { .explained { grid-template-columns: 1fr 1fr; column-gap: 3rem; } }

@@ -25,14 +25,18 @@ interface PageHeroProps {
   readonly primary: { readonly href: string; readonly label: string };
   readonly call: { readonly href: string; readonly display: string; readonly label: string };
   readonly visual: ReactNode;
+  /** One sentence instead of the item list on phones, where the services follow right below. */
+  readonly phoneLead?: string;
+  /** Gives the visual half of the width instead of two fifths. */
+  readonly wideVisual?: boolean;
   readonly facts: readonly HeroFact[];
   readonly byline: { readonly href: string; readonly name: string; readonly role: string };
 }
 
 /** The navy opening shared by the homepage and every service page. */
-export function PageHero({ id, eyebrow, title, titleFit, lead, items, namesOnly = false, primary, call, visual, facts, byline }: PageHeroProps) {
+export function PageHero({ id, eyebrow, title, titleFit, lead, items, namesOnly = false, primary, call, visual, wideVisual = false, phoneLead, facts, byline }: PageHeroProps) {
   return <div className={styles.opening}>
-    <section className={styles.hero} aria-labelledby={`${id}-title`}>
+    <section className={`${styles.hero}${wideVisual ? ` ${styles.heroWide}` : ''}`} aria-labelledby={`${id}-title`}>
       <HeroGlow className={styles.glow} />
       <div className={styles.intro}>
         <div className={styles.introText}>
@@ -41,7 +45,8 @@ export function PageHero({ id, eyebrow, title, titleFit, lead, items, namesOnly 
             {title.split(/(?<=\.)\s/).map((line, index) => <span key={line}>{index > 0 ? ' ' : null}<span className={styles.titleLine}><span className={styles.titleInner} style={{ '--i': index } as CSSProperties}>{line}</span></span></span>)}
           </h1>
           {lead ? <p className={styles.lead}>{lead}</p> : null}
-          {items ? <ul className={`${styles.heroList}${namesOnly ? ` ${styles.heroNames}` : ''}`}>{items.map((item, index) => <li key={item.name} style={{ '--i': index } as CSSProperties}>{item.href ? <Link className={styles.heroItemLink} href={item.href}><strong>{item.name}</strong><Arrow /></Link> : <strong>{item.name}</strong>}{namesOnly ? null : <> <span>{item.text}</span></>}</li>)}</ul> : null}
+          {phoneLead ? <p className={`${styles.lead} ${styles.phoneLead}`}>{phoneLead}</p> : null}
+          {items ? <ul className={`${styles.heroList}${phoneLead ? ` ${styles.fromTablet}` : ''}${namesOnly ? ` ${styles.heroNames}` : ''}`}>{items.map((item, index) => <li key={item.name} style={{ '--i': index } as CSSProperties}>{item.href ? <Link className={styles.heroItemLink} href={item.href}><strong>{item.name}</strong><Arrow /></Link> : <strong>{item.name}</strong>}{namesOnly ? null : <> <span>{item.text}</span></>}</li>)}</ul> : null}
         </div>
         <div id={`${id}-hero-actions`} className={styles.actions}>
           <Link className={styles.primary} href={primary.href} aria-describedby={`${id}-facts`}>{primary.label}<Arrow /></Link>

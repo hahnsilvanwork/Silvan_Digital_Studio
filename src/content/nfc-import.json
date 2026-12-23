@@ -56,7 +56,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "compact-card",
-    "modelUrl": "/models/nfc/nfc-001-google.glb",
     "imageUrl": "/images/products/nfc/nfc-001-google.png"
   },
   {
@@ -95,7 +94,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/review-square-blue.glb",
     "imageUrl": "/images/products/nfc/review-square-blue.png"
   },
   {
@@ -134,7 +132,6 @@
     "dimensionsConfirmed": true,
     "personalized": false,
     "packageId": "standard-stand",
-    "modelUrl": "/models/nfc/review-stand-white.glb",
     "imageUrl": "/images/products/nfc/review-stand-white.png"
   },
   {
@@ -173,7 +170,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/review-round-black.glb",
     "imageUrl": "/images/products/nfc/review-round-black.png"
   },
   {
@@ -212,7 +208,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/review-round-white.glb",
     "imageUrl": "/images/products/nfc/review-round-white.png"
   },
   {
@@ -251,7 +246,6 @@
     "dimensionsConfirmed": true,
     "personalized": false,
     "packageId": "standard-stand",
-    "modelUrl": "/models/nfc/nfc-006-google.glb",
     "imageUrl": "/images/products/nfc/nfc-006-google.png"
   },
   {
@@ -311,7 +305,6 @@
     "dimensionsConfirmed": true,
     "personalized": false,
     "packageId": "standard-stand",
-    "modelUrl": "/models/nfc/nfc-007-instagram.glb",
     "imageUrl": "/images/products/nfc/nfc-007-instagram.png"
   },
   {
@@ -350,7 +343,6 @@
     "dimensionsConfirmed": true,
     "personalized": false,
     "packageId": "standard-stand",
-    "modelUrl": "/models/nfc/nfc-008-tiktok.glb",
     "imageUrl": "/images/products/nfc/nfc-008-tiktok.png"
   },
   {
@@ -389,7 +381,6 @@
     "dimensionsConfirmed": true,
     "personalized": false,
     "packageId": "standard-stand",
-    "modelUrl": "/models/nfc/nfc-010-whatsapp.glb",
     "imageUrl": "/images/products/nfc/nfc-010-whatsapp.png"
   },
   {
@@ -428,7 +419,6 @@
     "dimensionsConfirmed": true,
     "personalized": false,
     "packageId": "standard-stand",
-    "modelUrl": "/models/nfc/nfc-011-youtube.glb",
     "imageUrl": "/images/products/nfc/nfc-011-youtube.png"
   },
   {
@@ -467,7 +457,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-013-tiktok.glb",
     "imageUrl": "/images/products/nfc/nfc-013-tiktok.png"
   },
   {
@@ -506,7 +495,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-014-instagram.glb",
     "imageUrl": "/images/products/nfc/nfc-014-instagram.png"
   },
   {
@@ -545,7 +533,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-015-whatsapp.glb",
     "imageUrl": "/images/products/nfc/nfc-015-whatsapp.png"
   },
   {
@@ -584,7 +571,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-016-youtube.glb",
     "imageUrl": "/images/products/nfc/nfc-016-youtube.png"
   },
   {
@@ -623,7 +609,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-017-tripadvisor.glb",
     "imageUrl": "/images/products/nfc/nfc-017-tripadvisor.png"
   },
   {
@@ -662,7 +647,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-018-google.glb",
     "imageUrl": "/images/products/nfc/nfc-018-google.png"
   },
   {
@@ -701,7 +685,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-019-google.glb",
     "imageUrl": "/images/products/nfc/nfc-019-google.png"
   },
   {
@@ -740,7 +723,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-020-facebook.glb",
     "imageUrl": "/images/products/nfc/nfc-020-facebook.png"
   },
   {
@@ -779,7 +761,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-021-instagram.glb",
     "imageUrl": "/images/products/nfc/nfc-021-instagram.png"
   },
   {
@@ -818,7 +799,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-022-tiktok.glb",
     "imageUrl": "/images/products/nfc/nfc-022-tiktok.png"
   },
   {
@@ -857,7 +837,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-022-whatsapp.glb",
     "imageUrl": "/images/products/nfc/nfc-022-whatsapp.png"
   },
   {
@@ -896,7 +875,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-023-tripadvisor.glb",
     "imageUrl": "/images/products/nfc/nfc-023-tripadvisor.png"
   },
   {
@@ -935,7 +913,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/nfc-024-menu.glb",
     "imageUrl": "/images/products/nfc/nfc-024-menu.png"
   },
   {
@@ -974,7 +951,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "standard-card",
-    "modelUrl": "/models/nfc/menu-round-black.glb",
     "imageUrl": "/images/products/nfc/menu-round-black.png"
   },
   {
@@ -1014,7 +990,6 @@
     "personalized": false,
     "packageId": "standard-card",
     "cornerRadiusMm": 10,
-    "modelUrl": "/models/nfc/menu-square-black.glb",
     "imageUrl": "/images/products/nfc/menu-square-black.png"
   },
   {
@@ -1053,7 +1028,6 @@
     "dimensionsConfirmed": false,
     "personalized": true,
     "packageId": "fully-custom-card",
-    "modelUrl": "/models/nfc/menu-personalized-white.glb",
     "imageUrl": "/images/products/nfc/menu-personalized-white.png"
   },
   {
@@ -1094,7 +1068,6 @@
     "packageId": "fully-custom-card",
     "bodyColor": "#10243b",
     "cornerRadiusMm": 8,
-    "modelUrl": "/models/nfc/booking-custom-blue.glb",
     "imageUrl": "/images/products/nfc/booking-custom-blue.png"
   },
   {
@@ -1133,7 +1106,6 @@
     "dimensionsConfirmed": false,
     "personalized": true,
     "packageId": "personalized-card",
-    "modelUrl": "/models/nfc/review-personalized-black.glb",
     "imageUrl": "/images/products/nfc/review-personalized-black.png"
   },
   {
@@ -1173,7 +1145,6 @@
     "personalized": false,
     "packageId": "nfc-chip",
     "bodyColor": "#c9c9c4",
-    "modelUrl": "/models/nfc/nfc-030-chip.glb",
     "imageUrl": "/images/products/nfc/nfc-030-chip.png"
   },
   {
@@ -1213,7 +1184,6 @@
     "personalized": true,
     "packageId": "fully-custom-card",
     "cornerRadiusMm": 4.5,
-    "modelUrl": "/models/nfc/nfc-031-airbnb.glb",
     "imageUrl": "/images/products/nfc/nfc-031-airbnb.png"
   },
   {
@@ -1252,7 +1222,6 @@
     "dimensionsConfirmed": false,
     "personalized": true,
     "packageId": "fully-custom-card",
-    "modelUrl": "/models/nfc/nfc-032-airbnb.glb",
     "imageUrl": "/images/products/nfc/nfc-032-airbnb.png"
   },
   {
@@ -1312,7 +1281,6 @@
     "dimensionsConfirmed": false,
     "personalized": false,
     "packageId": "compact-card",
-    "modelUrl": "/models/nfc/nfc-033-google.glb",
     "imageUrl": "/images/products/nfc/nfc-033-google.png"
   }
 ]

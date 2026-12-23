@@ -18,16 +18,6 @@ const nextConfig: NextConfig = {
         ...(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
           ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
       ],
-    }, {
-      source: "/3d/:path*",
-      headers: [
-        // The viewer is sandboxed to an opaque origin and cannot access the site.
-        { key: "Access-Control-Allow-Origin", value: "*" },
-        { key: "X-Frame-Options", value: "SAMEORIGIN" },
-        { key: "Content-Security-Policy", value: "sandbox allow-scripts; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; script-src-attr 'none'" },
-        { key: "Referrer-Policy", value: "no-referrer" },
-        { key: "X-Robots-Tag", value: "noindex, nofollow" },
-      ],
     }];
   },
   async rewrites() {

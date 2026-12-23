@@ -678,3 +678,22 @@
   .header .languages { gap: .5rem; }
   .header .language + .language::before { margin-inline-end: .5rem; }
 }
+
+/* ---------- Footer in four columns, no empty half (2026-12-23) ---------- */
+.footerBrand { gap: .75rem; }
+.footerNav { display: grid; gap: 2rem; }
+.footerNavGroup + .footerNavGroup { margin-block-start: 0; }
+.footerLegalNav { grid-column: 1; }
+.footerInner > .footerLegal { align-self: center; }
+@media (max-width: 47.99rem) { .footerNav { grid-template-columns: 1fr 1fr; } .footerNavGroup:first-child { grid-column: 1 / -1; } .footerNavGroup:not(:first-child) .footerNavList { grid-template-columns: none; } }
+@media (min-width: 48rem) {
+  .footerBrand { grid-column: 1; }
+  .footerNav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footerLegalNav { grid-column: 1; }
+  .footerInner > .footerLegal { grid-column: 2 / -1; justify-self: end; }
+}
+@media (min-width: 72rem) {
+  .footerInner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 2.4fr); }
+  .footerNav { grid-column: 3; }
+  .footerContactLink { min-block-size: 2.75rem; }
+}

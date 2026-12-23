@@ -1,0 +1,68 @@
+/* ---------- Live card in the navy opening ---------- */
+.studio { display: flex; flex-direction: column; gap: 1.25rem; inline-size: 100%; }
+.stage { position: relative; aspect-ratio: 1 / .94; inline-size: 100%; max-block-size: 24rem; touch-action: pan-y; cursor: grab; }
+.poster, .canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.poster { object-fit: contain; }
+.canvas { display: block; opacity: 0; transition: opacity 260ms var(--ease-out); }
+[data-status='live'] .canvas { opacity: 1; }
+.stage[data-status='live'] > .poster { opacity: 0; transition: opacity 200ms linear 160ms; }
+.stage[data-status='flat'] > .poster, .stage[data-status='flat'] > .canvas { display: none; }
+.flat { position: absolute; inset: 6%; margin: auto; block-size: 88%; aspect-ratio: 1; border-radius: 9%; }
+.flat[data-shape='round'] { border-radius: 50%; }
+.controls { display: grid; gap: .75rem; }
+.nameLabel { font-size: 1.0625rem; font-weight: 600; }
+.nameRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.nameInput { min-inline-size: 0; min-block-size: 3.25rem; padding: .75rem 1rem; border: 1px solid transparent; border-radius: 4px; background: #fff; color: #081b3c; font: inherit; font-size: 1.0625rem; }
+.nameInput::placeholder { color: #55637d; opacity: 1; }
+.logoButton { min-block-size: 3.25rem; padding: .75rem 1rem; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; background: transparent; color: #fff; font: inherit; font-weight: 550; cursor: pointer; }
+.logoButton:hover { border-color: #fff; background: rgb(255 255 255 / .06); }
+.logoNote, .previewNote { color: #c9d4e5; font-size: .9375rem; line-height: 1.45; }
+.options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.swatches, .shapes { display: flex; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.swatches { margin-inline-start: -.375rem; }
+.swatch, .shape { position: relative; display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; cursor: pointer; }
+.swatch input, .shape input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.swatch > span:first-of-type { inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / .5); transition: box-shadow 160ms var(--ease-out); }
+.swatch input:checked + span { box-shadow: 0 0 0 3px #0b203d, 0 0 0 5px #fff; }
+.shape { padding-inline: .875rem; border: 1px solid rgb(255 255 255 / .4); font-weight: 550; }
+.shape:first-of-type { border-radius: 4px 0 0 4px; }
+.shape:last-of-type { border-radius: 0 4px 4px 0; border-inline-start: 0; }
+.shape:has(input:checked) { background: #fff; color: #081b3c; }
+.swatch:has(input:focus-visible), .shape:has(input:focus-visible), .nameInput:focus-visible, .logoButton:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.request { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3.5rem; padding: .875rem 1.125rem; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; color: #fff; font-size: 1.0625rem; font-weight: 550; text-decoration: none; }
+.request:hover { border-color: #fff; background: rgb(255 255 255 / .06); }
+.requestPrice { display: inline-flex; align-items: center; gap: .75rem; white-space: nowrap; }
+.requestPrice svg { inline-size: 1.25rem; block-size: 1.25rem; transition: transform 220ms var(--ease-out); }
+
+/* ---------- The card explained while scrolling ---------- */
+.story { --stage: #f2f5f9; background: var(--stage); }
+.storyHead, .storyBody { inline-size: var(--content-width); margin-inline: auto; }
+.storyHead { display: grid; gap: 1rem; padding-block-start: var(--section-space); }
+.storyHead p { max-inline-size: 44ch; color: var(--color-ink-muted); font-size: 1.125rem; line-height: 1.55; }
+.storyStage { position: sticky; inset-block-start: var(--header-block-size, 4rem); z-index: 1; margin-inline: calc(var(--page-gutter) * -1); background: var(--stage); }
+.storyView { position: relative; block-size: min(46svh, 26rem); overflow: hidden; }
+.still { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.layerLabel { position: absolute; inset: 0 auto auto 0; opacity: 0; display: inline-flex; align-items: center; gap: .5rem; padding-inline-start: .25rem; color: var(--color-ink); font-size: .9375rem; font-weight: 600; white-space: nowrap; pointer-events: none; will-change: transform; }
+.layerLabel::before { content: ''; inline-size: .75rem; block-size: 1px; background: currentColor; }
+.chapters { margin: 0; padding: 0 0 var(--section-space); list-style: none; }
+.chapters li { display: grid; align-content: center; gap: .75rem; min-block-size: 46svh; padding-block: 2rem; }
+.chapters h3 { font-size: clamp(1.625rem, 3vw, 2.375rem); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.chapters p { max-inline-size: 38ch; color: var(--color-ink-muted); font-size: 1.125rem; line-height: 1.6; }
+
+@media (min-width: 30rem) { .layerLabel::before { inline-size: 2rem; } }
+@media (min-width: 48rem) {
+  .storyHead { grid-template-columns: var(--home-split); column-gap: var(--home-gap); align-items: start; }
+  .storyHead p { padding-block-start: .375rem; }
+}
+@media (min-width: 64rem) {
+  .storyBody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 3rem; }
+  .storyStage { grid-column: 2; grid-row: 1; align-self: start; margin-inline: 0; }
+  .storyView { block-size: calc(100svh - var(--header-block-size, 4rem)); max-block-size: 52rem; }
+  .chapters { grid-column: 1; grid-row: 1; }
+  .chapters li { min-block-size: 68svh; }
+  .chapters li > * { transition: opacity 260ms var(--ease-out); }
+}
+/* The whole card tool stays in one view on a laptop. */
+@media (min-width: 64rem) and (max-height: 54rem) { .stage { max-block-size: 21.5rem; } .studio { gap: .75rem; } }
+@media (hover: hover) and (pointer: fine) { .request:hover svg { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .canvas, .request svg, .chapters li > * { transition-duration: 0s; } .request:hover svg { transform: none; } }

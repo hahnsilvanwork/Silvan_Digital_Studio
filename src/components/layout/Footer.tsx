@@ -56,23 +56,17 @@ export function Footer({ locale }: FooterProps) {
   ] : [];
 
   return (
-    <footer className={styles.footer}>
+    <footer id="site-footer" className={styles.footer}>
       <div className={styles.footerInner}>
         <div className={styles.footerBrand}>
           <BrandLogo className={styles.footerLogo} tone="white" />
+          {/* The postal address reads identically everywhere so a business listing can be matched against it. */}
+          <address className={styles.footerAddress}>{content.contact.address.join(", ")}</address>
+          <p className={styles.footerAddress}>{locale === 'de' ? 'Für Betriebe in der ganzen Schweiz.' : 'For businesses across Switzerland.'}</p>
         </div>
 
         <section className={styles.footerContact}>
           <h2 className={styles.footerHeading}>{content.footer.contactTitle}</h2>
-
-          {/* The postal address belongs on every page, not only on /contact and
-              /imprint. It is the one signal that says where this studio
-              actually is, and it has to read identically everywhere it appears
-              so a business listing and a citation can be matched against it. */}
-          <address className={styles.footerAddress}>
-            {content.contact.address.join(", ")}
-          </address>
-          <p className={styles.footerAddress}>{locale === 'de' ? 'Für Betriebe in der ganzen Schweiz. Antwort innert 24 Stunden.' : 'For businesses across Switzerland. Reply within 24 hours.'}</p>
 
           <ul className={styles.footerContactList}>
             {contactActions.map((action) => (

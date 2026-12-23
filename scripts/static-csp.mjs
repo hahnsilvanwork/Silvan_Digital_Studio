@@ -16,7 +16,7 @@ export function assertStaticPages(manifest, pageRoutes) {
 }
 
 /** Hash only trusted build output, never user-provided HTML. Preserve every byte. */
-export function hardenHtml(input, { isolatedViewer = false } = {}) {
+export function hardenHtml(input) {
   const html = input.replace(MARKER, '');
   const document = parse(html, { sourceCodeLocationInfo: true });
   const hashes = new Set();
@@ -41,17 +41,15 @@ export function hardenHtml(input, { isolatedViewer = false } = {}) {
   if (headEnd === undefined) throw new Error('Static CSP requires an explicit document head');
   const policy = [
     "default-src 'self'",
-    `script-src 'self' ${isolatedViewer ? "'unsafe-eval' https://cdn.spline.design/@splinetool/viewer@2.0.16/build/" : "https://va.vercel-scripts.com"} ${[...hashes].join(' ')}`.trim(),
+    `script-src 'self' https://va.vercel-scripts.com ${[...hashes].join(' ')}`.trim(),
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://prod.spline.design https://cdn.spline.design",
+    "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    isolatedViewer
-      ? "connect-src 'self' https://prod.spline.design https://cdn.spline.design https://www.gstatic.com/draco/versioned/decoders/1.5.2/ https://fonts.gstatic.com"
-      : "connect-src 'self' blob: https://vitals.vercel-insights.com",
+    "connect-src 'self' blob: https://vitals.vercel-insights.com",
     "worker-src 'self' blob:",
-    isolatedViewer ? "media-src 'self' blob: data:" : "media-src 'self' blob:",
-    isolatedViewer ? "frame-src 'none'" : "frame-src 'self'",
+    "media-src 'self' blob:",
+    "frame-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",

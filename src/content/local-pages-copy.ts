@@ -61,7 +61,7 @@ export const reviewLinkGuideCopy = {
   lead: 'Mit einem direkten Link öffnen Ihre Kunden das Bewertungsformular Ihres Betriebs mit einem Klick. So finden Sie den Link, so setzen Sie ihn ein, und das sind die Regeln von Google.',
   updated: 'Stand: November 2026 · Silvan Hahn, Boppelsen',
   whatTitle: 'Was ist ein Bewertungslink?',
-  whatText: 'Ein Bewertungslink ist eine kurze Internetadresse, die direkt das Fenster «Bewertung schreiben» für Ihren Betrieb öffnet. Ihre Kunden müssen Sie nicht zuerst bei Google suchen. Das spart Zeit, und es schreiben mehr Kunden eine Bewertung. Der Link ist kostenlos und gehört zu Ihrem Google-Unternehmensprofil.',
+  whatText: 'Ein Bewertungslink ist eine kurze Internetadresse, die direkt das Fenster «Bewertung schreiben» für Ihren Betrieb öffnet. Ihre Kunden müssen Sie nicht zuerst bei Google suchen. Das macht es für sie einfacher, eine Bewertung zu schreiben. Der Link ist kostenlos und gehört zu Ihrem Google-Unternehmensprofil.',
   stepsTitle: 'So finden Sie Ihren Link',
   stepsIntro: 'Sie brauchen ein Google-Unternehmensprofil, das Sie verwalten. Ist das Profil noch nicht bestätigt, zeigt Google die Funktion oft noch nicht an.',
   steps: [

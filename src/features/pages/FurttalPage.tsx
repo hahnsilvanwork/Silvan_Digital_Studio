@@ -10,7 +10,7 @@ import { getContent } from '../../lib/locales';
 import localStyles from '../../styles/local-pages.module.css';
 
 const locale = 'de' as const;
-const exampleProjects = ['cafe-vogel', 'salon-lumiere', 'falkenried']
+const exampleProjects = ['cafe-vogel', 'salon-lumiere', 'spurwerk']
   .map(slug => projects.find(project => project.slug === slug))
   .filter(project => project !== undefined);
 
@@ -43,7 +43,7 @@ export function FurttalPage() {
         visual={<div className={heroStyles.visualBody}>
           <p className={heroStyles.visualTitle} id="furttal-places-title">{copy.placesTitle}</p>
           <ul className={heroStyles.visualList} aria-labelledby="furttal-places-title">
-            {copy.places.map((place, index) => <li key={place}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{place}</li>)}
+            {copy.places.map(place => <li key={place}>{place}</li>)}
           </ul>
           <HeroCaption id="furttal-region" name={copy.placesCaption.name} label={copy.placesCaption.label} />
         </div>}

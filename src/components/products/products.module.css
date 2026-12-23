@@ -29,22 +29,6 @@
   object-fit: contain;
 }
 
-.viewer {
-  display: block;
-  max-inline-size: 100%;
-  opacity: 0;
-  touch-action: pan-y;
-  transition: opacity var(--duration-medium) var(--ease-out);
-}
-
-.active[data-spline-state="ready"] .fallback {
-  opacity: 0;
-}
-
-.active[data-spline-state="ready"] .viewer {
-  opacity: 1;
-}
-
 .heroMedia {
   display: grid;
   gap: var(--space-xs);
@@ -638,3 +622,7 @@
 .deliveryFacts > summary::after { content: ''; position: absolute; inset-inline-end: .5rem; inset-block-start: 1.15rem; inline-size: .5rem; block-size: .5rem; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(45deg); }
 .deliveryFacts[open] > summary::after { transform: rotate(225deg); }
 .deliveryFacts > p { color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.6; max-inline-size: 62ch; }
+
+/* Collapsed starter list: every product stays in the page, wide screens show the first row. */
+@media (min-width: 44rem) and (max-width: 71.99rem) { .catalogGrid[data-collapsed] > :nth-child(n + 5) { display: none; } }
+@media (min-width: 72rem) { .catalogGrid[data-collapsed] > :nth-child(n + 4) { display: none; } }

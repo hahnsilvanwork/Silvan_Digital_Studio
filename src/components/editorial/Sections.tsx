@@ -43,9 +43,8 @@ export function PageHead({ id, eyebrow, title, lead, aside }: { readonly id: str
   </header>;
 }
 
-export function RuledList({ items, numbered = false }: { readonly items: readonly TitledText[]; readonly numbered?: boolean }) {
-  return <ul className={styles.ruled}>{items.map((item, index) => <li key={item.title}>
-    {numbered ? <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> : null}
+export function RuledList({ items }: { readonly items: readonly TitledText[] }) {
+  return <ul className={styles.ruled}>{items.map(item => <li key={item.title}>
     <h3>{item.title}</h3>{item.text ? <p>{item.text}</p> : null}
   </li>)}</ul>;
 }
@@ -76,8 +75,9 @@ export function PriceBand({ id = 'prices', titleId, title, intro, vat, rows, box
       </div>
       <div className={styles.costDetail}>
         <ul className={styles.tiers}>{rows.map((row, index) => <li key={row.id} data-reveal="rise" style={{ '--reveal-index': index } as CSSProperties}>
-          <h3 className={styles.tierName}>{row.name}{row.badge ? <span className={styles.tierBadge}>{row.badge}</span> : null}</h3>
+          <h3 className={styles.tierName}>{row.name}</h3>
           <span className={styles.tierPrice}>{row.price.replaceAll('CHF ', 'CHF ')}</span>
+          {row.badge ? <span className={styles.tierBadge}>{row.badge}</span> : null}
           {row.text ? <span className={styles.tierText}>{row.text}</span> : null}
           {row.more ? <span className={styles.tierMore}>{row.more}</span> : null}
           {row.link ? <Link className={`${styles.textLink} ${styles.tierLink}`} href={row.link.href}>{row.link.label}<Arrow /></Link> : null}
@@ -120,18 +120,21 @@ export function ContactBand({ locale, id = 'contact-band', title, intro, link, r
   </section>;
 }
 
+/** The card opens the example itself; how it was made is the second link. */
 export function ProjectCards({ locale, projects, action, idPrefix = 'project', showOutcome = true }: { readonly locale: Locale; readonly projects: readonly Project[]; readonly action: string; readonly idPrefix?: string; readonly showOutcome?: boolean }) {
   const label = getContent(locale).work.conceptLabel;
+  const [details, tab] = locale === 'de' ? ['Mehr zu diesem Beispiel', 'öffnet in neuem Tab'] : ['More about this example', 'opens in a new tab'];
   return <ul className={styles.projects}>{projects.map((project, index) => <li key={project.slug} data-reveal="rise" style={{ '--reveal-index': index } as CSSProperties}>
-    <Link className={styles.projectLink} href={localizePath(`/work/${project.slug}`, locale)} aria-labelledby={`${idPrefix}-${project.slug}-title ${idPrefix}-${project.slug}-action`}>
+    <a className={styles.projectLink} href={project.demoUrl} target="_blank" rel="noopener" aria-label={`${action}: ${project.name} (${tab})`}>
       <Image quality={90} src={project.image[locale]} width={1440} height={1000} sizes="(min-width: 86rem) 660px, (min-width: 48rem) 46vw, 92vw" alt={project.copy[locale].imageAlt} />
       <span className={styles.projectMeta}>
         <span className={styles.projectName} id={`${idPrefix}-${project.slug}-title`}>{project.name}</span>
         <span className={styles.projectLabel}>{label}</span>
       </span>
       {showOutcome ? <span className={styles.projectOutcome}>{project.copy[locale].outcome}</span> : null}
-      <span className={styles.projectAction} id={`${idPrefix}-${project.slug}-action`}>{action}<Arrow /></span>
-    </Link>
+      <span className={styles.projectAction}>{action}<Arrow /></span>
+    </a>
+    <Link className={styles.projectDetails} href={localizePath(`/work/${project.slug}`, locale)} aria-label={`${details}: ${project.name}`}>{details}</Link>
   </li>)}</ul>;
 }
 

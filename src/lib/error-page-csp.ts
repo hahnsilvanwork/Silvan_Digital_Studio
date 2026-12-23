@@ -1,18 +1,20 @@
-/** Runtime equivalent of the build-time policy for the dynamic 404 document. */
-export function errorPageCsp(nonce: string) {
-  return [
-    "default-src 'self'",
-    `script-src 'self' https://va.vercel-scripts.com 'nonce-${nonce}'`,
-    "script-src-attr 'none'",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://prod.spline.design https://cdn.spline.design",
-    "font-src 'self' data:",
-    "connect-src 'self' blob: https://vitals.vercel-insights.com",
-    "worker-src 'self' blob:",
-    "media-src 'self' blob:",
-    "frame-src 'self'",
-    "object-src 'none'",
-    "base-uri 'none'",
-    "form-action 'none'",
-  ].join('; ');
-}
+/**
+ * Policy for the 404 document, the only page rendered at request time.
+ * It has no form, no user data and echoes nothing from the address, so its
+ * inline runtime scripts are allowed as such. The previous per-request nonce
+ * did not match behind the CDN and left the page without a working menu.
+ */
+export const errorPageCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "script-src-attr 'none'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://vitals.vercel-insights.com",
+  "media-src 'self'",
+  "frame-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');

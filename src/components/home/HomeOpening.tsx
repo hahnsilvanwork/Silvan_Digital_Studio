@@ -8,13 +8,20 @@ import { projects } from '../../content/projects';
 import type { Locale } from '../../content/types';
 import { getContent } from '../../lib/locales';
 import { localizePath } from '../../lib/routes';
-import { HoverPreview } from './HoverPreview';
 import { VillageLandscape } from './VillageLandscape';
 import styles from './home-opening.module.css';
 
 export { Arrow, PhoneIcon, localPhone } from '../editorial/icons';
 
 const featuredProject = projects.find(project => project.slug === 'spurwerk')!;
+
+/** What each service looks like. The pictures show the live examples on the service pages. */
+const pictures: Record<'/websites' | '/presence' | '/reviews' | '/automation', (locale: Locale) => string> = {
+  '/websites': () => '/images/home/service-websites.webp',
+  '/presence': locale => `/images/home/service-presence-${locale}.webp`,
+  '/reviews': locale => `/images/home/service-reviews-${locale}.webp`,
+  '/automation': locale => `/images/home/service-automation-${locale}.webp`,
+};
 
 export function HomeOpening({ locale }: { readonly locale: Locale }) {
   const copy = homeCopy[locale];
@@ -29,6 +36,7 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       title={copy.headline}
       items={copy.heroServices.map(item => ({ ...item, href: localizePath(item.href, locale) }))}
       namesOnly
+      phoneLead={copy.intro}
       primary={{ href: localizePath('/contact', locale), label: copy.primaryCta }}
       call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: copy.callLabel }}
       facts={copy.facts}
@@ -44,23 +52,17 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
 
     <section id="services" className={styles.services} aria-labelledby="home-services-title">
       <h2 id="home-services-title" className={styles.servicesTitle} data-reveal="rise">{copy.servicesTitle}</h2>
-      <HoverPreview images={[
-        { key: '/websites', src: projects.find(project => project.slug === 'cafe-vogel')!.image[locale], width: 1440, height: 1000 },
-        { key: '/presence', src: '/images/home/service-presence.webp', width: 720, height: 345 },
-        { key: '/reviews', src: '/images/products/catalog/review-round-black.webp', width: 1254, height: 1254 },
-        { key: '/automation', src: '/images/home/service-automation.webp', width: 720, height: 476 },
-      ]}>
-      <ul className={styles.index}>{copy.services.map((service, index) => <li key={service.href} data-preview={service.href} data-reveal="rise" style={{ '--reveal-index': index } as CSSProperties}>
+      <ul className={styles.index}>{copy.services.map((service, index) => <li key={service.href} data-reveal="rise" style={{ '--reveal-index': index } as CSSProperties}>
         <Link className={styles.indexRow} href={localizePath(service.href, locale)} aria-label={`${service.name}: ${service.action}`}>
-          <h3 className={styles.serviceName}>{service.name}</h3>
-          <span className={styles.indexRight}>
+          <span className={styles.servicePicture} data-service={service.href}><Image src={pictures[service.href](locale)} width={720} height={540} sizes="(min-width: 64rem) 260px, 112px" alt="" /></span>
+          <span className={styles.serviceBody}>
+            <h3 className={styles.serviceName}>{service.name}</h3>
             <span className={styles.serviceText}>{service.text}</span>
-            <span className={styles.servicePrice}>{('price' in service ? service.price : prices.get(service.href) ?? '').split(' · ').map(part => <span key={part}>{part.replaceAll('CHF ', 'CHF ')}</span>)}</span>
-            <span className={styles.indexArrow}><Arrow /></span>
           </span>
+          <span className={styles.servicePrice}>{('price' in service ? service.price : prices.get(service.href) ?? '').replaceAll('CHF ', 'CHF\u00a0')}</span>
+          <span className={styles.indexArrow}><Arrow /></span>
         </Link>
       </li>)}</ul>
-      </HoverPreview>
     </section>
 
     <VillageLandscape />

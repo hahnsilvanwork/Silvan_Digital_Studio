@@ -47,7 +47,7 @@ const OFFERS: readonly ServiceOffer[] = [
   { route: "/automation", price: null },
 ];
 
-export function PersonSchema({ locale, nonce }: { readonly locale: Locale; readonly nonce?: string }) {
+export function PersonSchema({ locale }: { readonly locale: Locale }) {
   const content = getContent(locale);
   const { details } = content.contact;
   const { base } = getSiteOrigin();
@@ -164,7 +164,6 @@ export function PersonSchema({ locale, nonce }: { readonly locale: Locale; reado
 
   return (
     <script
-      nonce={nonce}
       // Serialized with JSON.stringify and escaped, so no content string can
       // break out of the script element.
       dangerouslySetInnerHTML={{
