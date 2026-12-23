@@ -1,7 +1,9 @@
 export const menuSections = [
   {
+    id: "fruehstueck",
+    band: "Frühstück",
     title: "Frühstück",
-    subtitle: "Frühstück ab Öffnung bis 11:00 Uhr",
+    subtitle: "Ab Türöffnung bis 11 Uhr",
     items: [
       {
         name: "Frühstückskorb für zwei",
@@ -26,17 +28,19 @@ export const menuSections = [
     ],
   },
   {
-    title: "Backwaren & Patisserie",
-    subtitle: "Täglich frisch aus der Backstube",
+    id: "backwaren",
+    band: "Gebäck",
+    title: "Gebäck und Brot",
+    subtitle: "Jeden Morgen frisch aus der Backstube",
     items: [
       {
         name: "Gipfeli",
-        desc: "Nach Hausrezept mit Butter gebacken, zart im Biss",
+        desc: "Mit viel Butter gebacken, aussen knusprig",
         price: "2.50",
       },
       {
         name: "Buttergebäck",
-        desc: "Täglich frisch gebacken, mit feinem Buttergeschmack",
+        desc: "Kleine Guetzli, am liebsten zum Kaffee",
         price: "2.80",
       },
       {
@@ -56,7 +60,7 @@ export const menuSections = [
       },
       {
         name: "Éclair au Chocolat",
-        desc: "Brandteig mit Schokoladencreme und Schokoladenglasur (Ganache)",
+        desc: "Brandteig mit Schokoladencreme und Schokoladenglasur",
         price: "5.80",
       },
       {
@@ -66,21 +70,51 @@ export const menuSections = [
       },
       {
         name: "Pralinés (6 Stück)",
-        desc: "Sechs hausgemachte Pralinés in wechselnder Auswahl",
+        desc: "Hausgemacht, jede Woche eine andere Auswahl",
         price: "14.00",
       },
     ],
   },
   {
-    title: "Kaffee & Heissgetränke",
-    subtitle: "Vom Espresso bis zur heissen Schokolade",
+    id: "torten",
+    band: "Torten",
+    title: "Torten",
+    subtitle: "Stückweise am Tisch oder ganz zum Mitnehmen",
+    items: [
+      {
+        name: "Schwarzwälder Kirschtorte",
+        desc: "Schokolade, Kirschen und Rahm",
+        price: "7.50",
+      },
+      {
+        name: "Käsekuchen",
+        desc: "Cremig und leicht, auf einem Mürbteigboden",
+        price: "6.50",
+      },
+      {
+        name: "Geburtstagstorte",
+        desc: "Auf Bestellung, nach Ihren Wünschen, für mindestens 6 Personen",
+        price: "ab 55.00",
+      },
+      {
+        name: "Hochzeitstorte",
+        desc: "Auf Bestellung, nach einem Gespräch mit der Konditorin",
+        price: "auf Anfrage",
+      },
+    ],
+  },
+  {
+    id: "kaffee",
+    band: "Kaffee",
+    title: "Kaffee und Tee",
+    subtitle: "Auf Wunsch mit Hafermilch",
     items: [
       {
         name: "Café Crème",
         desc: "Langer schwarzer Kaffee, mild geröstet",
         price: "4.50",
       },
-      { name: "Espresso", desc: "Kräftig, aromatisch und kurz", price: "3.80" },
+      { name: "Espresso", desc: "Kurz und kräftig", price: "3.80" },
       {
         name: "Cappuccino",
         desc: "Doppelter Espresso, aufgeschäumte Vollmilch",
@@ -88,7 +122,7 @@ export const menuSections = [
       },
       {
         name: "Latte Macchiato",
-        desc: "In der grossen Tasse, auf Wunsch mit Hafermilch",
+        desc: "Viel Milch, in der grossen Tasse",
         price: "5.50",
       },
       {
@@ -103,41 +137,20 @@ export const menuSections = [
       },
     ],
   },
-  {
-    title: "Torten & Festliches",
-    subtitle: "Torten zum Teilen und Feiern",
-    items: [
-      {
-        name: "Schwarzwälder Kirschtorte",
-        desc: "Schokolade, Kirschen und Rahm",
-        price: "7.50",
-      },
-      {
-        name: "Käsekuchen",
-        desc: "Cremig und leicht, auf einem Mürbteigboden",
-        price: "6.50",
-      },
-      {
-        name: "Geburtstagstorte (Bestellung)",
-        desc: "Nach Ihren Wünschen gestaltet, für mindestens 6 Personen",
-        price: "ab 55.00",
-      },
-      {
-        name: "Hochzeitstorte (Bestellung)",
-        desc: "Individuell für Ihre Hochzeit gestaltet",
-        price: "auf Anfrage",
-      },
-    ],
-  },
 ];
 
+// One spelling for every price on the site: «CHF 4.50», «ab CHF 55.00», «auf Anfrage».
+export function formatPrice(price: string): string {
+  return price.replace(/\d+\.\d{2}/, "CHF $&");
+}
+
 export const featuredMenu = [
-  "Café Crème",
-  "Cappuccino",
-  "Buttergebäck",
+  "Gipfeli",
+  "Nussgipfel",
   "Linzer Torte",
   "Sauerteigbrot",
-  "Frühstückskorb für zwei",
+  "Pralinés (6 Stück)",
+  "Éclair au Chocolat",
 ].map((name) => {
   const item = menuSections
     .flatMap((section) => section.items)

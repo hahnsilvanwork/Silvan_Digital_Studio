@@ -7,8 +7,8 @@ import type { Locale } from '../../content/types';
 import { getContent } from '../../lib/locales';
 import { localizePath } from '../../lib/routes';
 
-/** Closest to the typical visitor first: café, salon, workshop, then the company group. */
-const WORK_ORDER = ['cafe-vogel', 'salon-lumiere', 'spurwerk', 'falkenried'] as const;
+/** Closest to the typical visitor first: joinery, café, salon, bicycle workshop. */
+const WORK_ORDER = ['schreinerei', 'cafe-vogel', 'salon-lumiere', 'spurwerk'] as const;
 
 const copy = {
   de: {

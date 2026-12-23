@@ -136,7 +136,7 @@ describe("HomePage", () => {
     const copy = homeCopy[locale];
     const contact = within(main).getByRole('link', { name: copy.primaryCta });
     const services = main.querySelector('#services')!;
-    const demo = within(main).getByRole('link', { name: `Spurwerk Veloatelier ${copy.exampleCta}` });
+    const demo = within(main).getByRole('link', { name: `Schreinerei Holzrain ${copy.exampleCta}` });
     const demoLabel = within(demo).getByText(copy.demoLabel);
 
     expect(contact).toHaveAccessibleDescription(copy.facts.map(fact => `${fact.value} ${fact.label}`).join(' '));

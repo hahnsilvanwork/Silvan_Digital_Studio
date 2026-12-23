@@ -2,11 +2,12 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Bird from "./Bird";
 const links = [
   ["/", "Startseite"],
   ["/speisekarte", "Speisekarte"],
-  ["/ueber-uns", "Über Vogel"],
-  ["/kontakt", "Tischanfrage"],
+  ["/ueber-uns", "Backstube und Café"],
+  ["/kontakt", "Tisch anfragen"],
 ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -36,68 +37,28 @@ export default function Navbar() {
     };
   }, [open]);
   return (
-    <>
-      <div className="demo-banner">
-        Ein fiktives Café von{" "}
-        <a href="https://silvandigital.ch/work/">SilvanDigital</a>
+    <header className="site-header">
+      <div className="wrap header-inner">
+        <Link prefetch={false} className="brand" href="/" aria-label="Café Vogel: Startseite"><Bird /><span>Vogel</span></Link>
+        <button
+          ref={button}
+          className="menu-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="main-navigation"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Schliessen" : "Menü"}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+            {open ? <path d="m5 5 14 14M5 19 19 5" /> : <path d="M3 8h18M3 16h18" />}
+          </svg>
+        </button>
+        <nav id="main-navigation" className={open ? "main-navigation is-open" : "main-navigation"} aria-label="Hauptnavigation">
+          {links.map(([href, label]) => (
+            <Link prefetch={false} key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
+          ))}
+        </nav>
       </div>
-      <header className="site-header">
-        <div className="wrap header-inner">
-          <Link
-            prefetch={false}
-            className="brand"
-            href="/"
-            aria-label="Café Vogel: Startseite"
-          >
-            <span>
-              Vogel<span className="brand-dot">.</span>
-            </span>
-            <span className="brand-description">Café & Konditorei</span>
-          </Link>
-          <button
-            ref={button}
-            className="menu-toggle"
-            type="button"
-            aria-expanded={open}
-            aria-controls="main-navigation"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "Schliessen" : "Menü"}
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
-              {open ? (
-                <path d="m6 6 12 12M6 18 18 6" />
-              ) : (
-                <path d="M4 8h16M4 16h16" />
-              )}
-            </svg>
-          </button>
-          <nav
-            id="main-navigation"
-            className={open ? "main-navigation is-open" : "main-navigation"}
-            aria-label="Hauptnavigation"
-          >
-            {links.map(([href, label]) => (
-              <Link
-                prefetch={false}
-                key={href}
-                href={href}
-                aria-current={path === href ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </header>
-    </>
+    </header>
   );
 }

@@ -10,6 +10,6 @@ describe("telemetry URL privacy", () => {
     expect(sanitizeTelemetryUrl(url)).toBeNull();
   });
   it("retains only a known project path", () => {
-    expect(sanitizeTelemetryUrl("https://silvandigital.ch/work/falkenried?secret=value")).toBe("https://silvandigital.ch/work/falkenried");
+    expect(sanitizeTelemetryUrl("https://silvandigital.ch/work/schreinerei?secret=value")).toBe("https://silvandigital.ch/work/schreinerei");
   });
 });

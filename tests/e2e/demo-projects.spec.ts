@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { projects } from '../../src/content/projects';
 
 const demos = [
-  ['falkenried', 'falkenried'],
+  ['schreinerei', 'schreinerei'],
   ['cafe-vogel', 'cafe'],
   ['salon-lumiere', 'salon'],
 ];
@@ -29,7 +29,7 @@ test('bundled concept projects lead to working static demos', async ({ page }) =
 });
 
 test('legacy project links resolve to their replacement', async ({ page }) => {
-  for (const [old, replacement] of [['archa', 'falkenried'], ['lumen', 'cafe-vogel'], ['architech-studio', 'spurwerk'], ['steiner-handwerk', 'spurwerk'], ['vanguard-apparel', 'salon-lumiere']]) {
+  for (const [old, replacement] of [['archa', 'schreinerei'], ['falkenried', 'schreinerei'], ['lumen', 'cafe-vogel'], ['architech-studio', 'spurwerk'], ['steiner-handwerk', 'spurwerk'], ['vanguard-apparel', 'salon-lumiere']]) {
     await page.goto(`/work/${old}`);
     await expect(page).toHaveURL(new RegExp(`/work/${replacement}$`));
   }

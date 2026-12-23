@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 
 const origin = 'https://silvandigital.ch';
 const urls = [origin, `${origin}/contact`, `${origin}/reviews`,
-  'https://silvan-demo-falkenried.vercel.app',
+  'https://silvan-demo-schreinerei.vercel.app',
   'https://silvan-demo-cafe-vogel.vercel.app',
   'https://silvan-demo-spurwerk.vercel.app',
   'https://silvan-demo-salon-lumiere.vercel.app'];

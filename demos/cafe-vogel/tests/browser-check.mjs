@@ -5,8 +5,8 @@ import assert from "node:assert/strict";
 const require = createRequire(import.meta.url);
 const axe = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const base = process.env.CAFE_URL || "http://127.0.0.1:3201";
-const live = !!process.env.CAFE_URL;
-const out = "artifacts/cafe-2026-09-24";
+const live = process.env.CAFE_LIVE === "1";
+const out = process.env.CAFE_OUTPUT || "artifacts/cafe-2026-12-23";
 await mkdir(out, { recursive: true });
 const report = { base, checks: [], errors: [] };
 async function check(name, fn) {
@@ -18,8 +18,8 @@ async function check(name, fn) {
   }
 }
 function future(day) {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() + 8);
+  // February has no public holiday in Zurich, so weekday hours always apply.
+  const d = new Date(Date.UTC(new Date().getUTCFullYear() + 1, 1, 1));
   while (d.getUTCDay() !== day) d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
 }
@@ -125,6 +125,21 @@ for (const [engine, type] of Object.entries(
     ).toHaveAttribute("aria-current", "page");
     await t.click();
   });
+  await check(`${engine} door sign and bird follow the clock`, async () => {
+    for (const [iso, text, asleep] of [
+      ["2026-09-24T06:00:00Z", "Jetzt geöffnet bis 18:00 Uhr", 0],
+      ["2026-09-24T19:00:00Z", "Wir öffnen morgen um 07:00 Uhr", 1],
+      ["2026-12-25T10:00:00Z", "Jetzt geöffnet bis 14:00 Uhr", 0],
+    ]) {
+      const c = await browser.newContext({ timezoneId: "America/New_York" });
+      const p = await c.newPage();
+      await p.clock.setFixedTime(new Date(iso));
+      await p.goto(base);
+      await expect(p.locator(".door")).toContainText(text);
+      await expect(p.locator(".perch .bird-asleep")).toHaveCount(asleep);
+      await c.close();
+    }
+  });
   await check(`${engine} menu categories`, async () => {
     await page.goto(base + "/speisekarte/");
     for (const link of await page
@@ -157,7 +172,7 @@ for (const [engine, type] of Object.entries(
       );
     }
     await page.locator("#time").selectOption("10:00");
-    await page.locator("#holiday").check();
+    await page.locator("#date").fill(`${new Date().getUTCFullYear() + 1}-12-25`);
     await expect(page.locator("#time")).toHaveValue("");
     await expect(page.locator("#time option")).toHaveCount(11);
     await expect(page.locator("#time option").nth(1)).toHaveAttribute(
@@ -171,7 +186,7 @@ for (const [engine, type] of Object.entries(
   await check(`${engine} reservation review/edit/clear privacy`, async () => {
     await page.goto(base + "/kontakt/");
     await page.getByRole("button", { name: "Angaben prüfen" }).click();
-    await expect(page.locator("#name")).toBeFocused();
+    await expect(page.locator("#persons")).toBeFocused();
     await expect(page.locator(".reservation-form [role=alert]")).toBeVisible();
     await page.locator("#name").fill("Test Gast");
     await page.locator("#email").fill("gast@example.com");
@@ -214,7 +229,7 @@ for (const [engine, type] of Object.entries(
       [],
     );
     await page.getByRole("button", { name: "Angaben ändern" }).click();
-    await expect(page.locator("#name")).toBeFocused();
+    await expect(page.locator("#persons")).toBeFocused();
     await expect(page.locator("#message")).toHaveValue(
       "Ein ruhiger Tisch am Fenster.",
     );

@@ -1,0 +1,28 @@
+{
+  "name": "schreinerei-holzrain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3204",
+    "build": "next build --webpack",
+    "lint": "eslint app components lib",
+    "test": "node --test tests/*.test.mjs",
+    "bilder": "node scripts/bilder.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.2.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.185.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5"
+  }
+}

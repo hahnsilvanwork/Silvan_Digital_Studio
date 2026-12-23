@@ -10,7 +10,7 @@ import { getContent } from '../../lib/locales';
 import localStyles from '../../styles/local-pages.module.css';
 
 const locale = 'de' as const;
-const exampleProjects = ['cafe-vogel', 'salon-lumiere', 'spurwerk']
+const exampleProjects = ['schreinerei', 'cafe-vogel', 'salon-lumiere']
   .map(slug => projects.find(project => project.slug === slug))
   .filter(project => project !== undefined);
 

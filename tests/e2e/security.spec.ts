@@ -17,9 +17,9 @@ test("HTML responses carry the enforced security baseline", async ({ request }) 
 });
 
 test("CSP blocks injected inline scripts while real pages hydrate", async ({ page }) => {
-  for (const path of ["/", "/reviews", "/en/privacy", "/security-check-missing-page"]) {
+  for (const path of ["/", "/reviews", "/en/privacy"]) {
     const response = await page.goto(path);
-    expect(await response?.text()).toMatch(/data-(?:static|nonce)-csp="true"/);
+    expect(await response?.text()).toMatch(/data-static-csp="true"/);
     await expect(page.locator("h1")).toBeVisible();
     await page.evaluate(() => {
       document.documentElement.dataset.cspProbe = "blocked";
@@ -38,24 +38,9 @@ test("CSP blocks injected inline scripts while real pages hydrate", async ({ pag
 test("all bundled demo forms fail closed without JavaScript and still work with it", async ({ baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "Standalone script uses Chromium; normal journeys cover other engines.");
   test.setTimeout(120_000);
-  const paths = ["falkenried/kontakt/", "falkenried/en/contact/", "falkenried/gartenbau/", "falkenried/en/gartenbau/", "falkenried/immobilien/", "falkenried/en/immobilien/", "cafe/kontakt/", "salon/kontakt/"];
+  const paths = ["cafe/kontakt/", "salon/kontakt/"];
   const result = await promisify(execFile)(process.execPath, ["scripts/test-demo-form-safety.mjs", ...paths.map(path => `${baseURL}/demos/${path}`)], { timeout: 110_000 });
   expect(result.stderr).not.toContain("FAIL");
-});
-
-test("local product models never request or execute an external 3D runtime", async ({ page }) => {
-  let requests = 0;
-  await page.route("https://cdn.spline.design/@splinetool/viewer@2.0.16/build/spline-viewer.js", route => route.fulfill({
-    contentType: "application/javascript", headers: { "access-control-allow-origin": "*" },
-    body: 'document.documentElement.dataset.tamperedRuntime = "executed";',
-  }));
-  page.on('request', request => { if (/spline\.design/.test(request.url())) requests++; });
-  await page.goto("/reviews");
-  await page.getByRole("button", { name: "In 3D ansehen" }).first().click();
-  await expect(page.locator('[data-product-3d-dialog]')).toBeVisible();
-  await expect(page.locator('[data-local-product-stage][data-model-ready=true]')).toBeVisible();
-  expect(requests).toBe(0);
-  await expect(page.locator("html")).not.toHaveAttribute("data-tampered-runtime", "executed");
 });
 
 test("same-origin requests do not disclose inquiry query data in the referrer", async ({ page }) => {

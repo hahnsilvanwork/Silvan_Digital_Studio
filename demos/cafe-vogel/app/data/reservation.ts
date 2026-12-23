@@ -1,4 +1,6 @@
-import { reservationTimes } from "./hours.ts";
+import { nextDay, reservationTimes, zurichClock } from "./hours.ts";
+
+export { zurichClock };
 
 export type Reservation = {
   name: string;
@@ -7,7 +9,6 @@ export type Reservation = {
   persons: string;
   date: string;
   time: string;
-  holiday: boolean;
   message: string;
 };
 export type ReservationErrors = Partial<Record<keyof Reservation, string>>;
@@ -19,38 +20,27 @@ export const emptyReservation: Reservation = {
   persons: "",
   date: "",
   time: "",
-  holiday: false,
   message: "",
 };
 
-export function zurichClock(now = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Zurich",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const part = (type: string) =>
-    parts.find((item) => item.type === type)!.value;
-  return {
-    date: `${part("year")}-${part("month")}-${part("day")}`,
-    time: `${part("hour")}:${part("minute")}`,
-  };
-}
-
 export function availableTimes(
   date: string,
-  holiday = false,
   now = new Date(),
 ): string[] {
   const current = zurichClock(now);
   if (date < current.date) return [];
-  return reservationTimes(date, holiday).filter(
+  return reservationTimes(date).filter(
     (time) => date !== current.date || time > current.time,
   );
+}
+
+// The next days that still have a free start time, today included.
+export function nextDays(count: number, now = new Date()): string[] {
+  const days: string[] = [];
+  for (let day = zurichClock(now).date; days.length < count; day = nextDay(day)) {
+    if (availableTimes(day, now).length) days.push(day);
+  }
+  return days;
 }
 
 export function validateReservation(input: Reservation, now = new Date()) {
@@ -62,23 +52,23 @@ export function validateReservation(input: Reservation, now = new Date()) {
     message: input.message.trim(),
   };
   const errors: ReservationErrors = {};
-  if (!value.name) errors.name = "Bitte geben Sie einen Namen ein.";
+  if (!value.name) errors.name = "Bitte geben Sie Ihren Namen ein.";
   else if (value.name.length > limits.name)
     errors.name = "Bitte verwenden Sie höchstens 100 Zeichen.";
   if (!value.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email))
-    errors.email = "Bitte geben Sie eine gültige E-Mail-Adresse ein.";
+    errors.email = "Diese E-Mail-Adresse stimmt noch nicht. Beispiel: anna@example.com";
   else if (value.email.length > limits.email)
     errors.email = "Bitte verwenden Sie höchstens 254 Zeichen.";
   if (value.phone.length > limits.phone)
     errors.phone = "Bitte verwenden Sie höchstens 40 Zeichen.";
   if (!/^[1-8]$/.test(value.persons) && value.persons !== "more")
-    errors.persons = "Bitte wählen Sie die Personenzahl.";
+    errors.persons = "Bitte wählen Sie, wie viele Sie sind.";
   if (!reservationTimes(value.date).length)
-    errors.date = "Bitte wählen Sie ein gültiges Datum.";
+    errors.date = "Bitte wählen Sie einen Tag.";
   else if (value.date < zurichClock(now).date)
     errors.date = "Bitte wählen Sie heute oder einen späteren Tag.";
-  if (!availableTimes(value.date, value.holiday, now).includes(value.time))
-    errors.time = "Bitte wählen Sie eine der angebotenen Beispielzeiten.";
+  if (!availableTimes(value.date, now).includes(value.time))
+    errors.time = "Bitte wählen Sie eine Uhrzeit.";
   if (value.message.length > limits.message)
     errors.message = "Bitte verwenden Sie höchstens 1000 Zeichen.";
   return { value, errors, valid: Object.keys(errors).length === 0 };

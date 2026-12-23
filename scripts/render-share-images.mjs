@@ -28,7 +28,7 @@ await Promise.all(['de', 'en'].map(async locale => {
       const title = document.querySelector('h1').innerText.replace(/\n+/g, ' ');
       const brand = logo ? `<img src="${logo}" style="height:58px;width:auto;display:block">` : document.querySelector('footer svg, footer img')?.outerHTML ?? '';
       document.body.innerHTML = `<div style="position:fixed;inset:0;z-index:99;display:grid;grid-template-columns:1fr 470px;background:#0b203d;color:#fff"><div style="padding:64px 44px 60px 64px;display:flex;flex-direction:column;justify-content:space-between"><div>${brand}</div><p style="margin:0;font-size:${title.length > 44 ? 56 : 64}px;line-height:1.04;font-weight:700;letter-spacing:-.04em;text-wrap:balance;max-width:none">${title}</p><p style="margin:0;font-size:27px;color:#c7d3e7">silvandigital.ch</p></div><img src="${image}" style="width:470px;height:630px;object-fit:cover;object-position:${position}"></div>`;
-    }, { image, logo, position: /websites|automation/.test(picture) ? 'left' : 'center' });
+    }, { image, logo, position: /websites|automation|presence/.test(picture) ? 'left' : 'center' });
     await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(item => item.decode())]));
     await sharp(await page.screenshot()).jpeg({ quality: 86, mozjpeg: true }).toFile(`${out}${name}-${locale}.jpg`);
   }

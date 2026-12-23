@@ -52,7 +52,7 @@ test.describe("language switching", () => {
     await page.goto("/en");
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Your business. At its best online.",
+      "More customers.",
     );
     await expect(page.getByRole("link", { name: "Skip to content" })).toHaveCount(1);
   });

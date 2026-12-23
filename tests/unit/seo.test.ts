@@ -115,8 +115,8 @@ describe("sitemap", () => {
     expect(urls).toContain("https://silvan.ch/en/reviews");
     expect(urls).toContain("https://silvan.ch/imprint");
     expect(urls).toContain("https://silvan.ch/en/privacy");
-    expect(urls).toContain("https://silvan.ch/work/falkenried");
-    expect(urls).toContain("https://silvan.ch/en/work/falkenried");
+    expect(urls).toContain("https://silvan.ch/work/schreinerei");
+    expect(urls).toContain("https://silvan.ch/en/work/schreinerei");
 
     for (const entry of entries) {
       expect(entry.url.startsWith("https://silvan.ch")).toBe(true);
@@ -183,7 +183,7 @@ describe("page metadata", () => {
       });
       expect(metadata.openGraph?.url).toBe(path);
       expect(metadata.openGraph).toMatchObject({
-        images: [expect.objectContaining({ url: `/og/${locale}` })],
+        images: [expect.objectContaining({ url: `/images/teilen/reviews-${locale}.jpg` })],
       });
     }
   });

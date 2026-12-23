@@ -13,7 +13,7 @@ import styles from './home-opening.module.css';
 
 export { Arrow, PhoneIcon, localPhone } from '../editorial/icons';
 
-const featuredProject = projects.find(project => project.slug === 'spurwerk')!;
+const featuredProject = projects.find(project => project.slug === 'schreinerei')!;
 
 /** What each service looks like. The pictures show the live examples on the service pages. */
 const pictures: Record<'/websites' | '/presence' | '/reviews' | '/automation', (locale: Locale) => string> = {
@@ -43,8 +43,8 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       byline={{ href: localizePath('/about', locale), name: copy.byline, role: copy.bylineRole }}
       visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${featuredProject.slug}`, locale)} aria-labelledby="home-demo-name home-demo-action" aria-describedby="home-demo-label">
         <span className={heroStyles.screens}>
-          <BrowserFrame src="/images/home/spurwerk-scroll.webp" width={960} height={3411} host={new URL(featuredProject.demoUrl).host} alt={featuredProject.copy[locale].imageAlt} />
-          <span className={heroStyles.mobilePreview}><Image src="/images/projects/evidence/spurwerk-mobile-de-20261002.webp" width={780} height={1560} quality={90} sizes="(min-width: 1024px) 150px, 22vw" alt="" /></span>
+          <BrowserFrame src="/images/home/schreinerei-scroll.webp" width={960} height={3067} host={new URL(featuredProject.demoUrl).host} alt={featuredProject.copy[locale].imageAlt} />
+          <span className={heroStyles.mobilePreview}><Image src="/images/projects/evidence/schreinerei-mobile-de.webp" width={780} height={1560} quality={90} sizes="(min-width: 1024px) 150px, 22vw" alt="" /></span>
         </span>
         <HeroCaption id="home-demo" name={featuredProject.name} label={copy.demoLabel} action={copy.exampleCta} />
       </Link>}

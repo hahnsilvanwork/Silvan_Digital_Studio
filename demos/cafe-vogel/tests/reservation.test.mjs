@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { availableTimes, emptyReservation, validateReservation, zurichClock } from '../app/data/reservation.ts';
+import { isHoliday, statusAt } from '../app/data/hours.ts';
+import { availableTimes, emptyReservation, nextDays, validateReservation, zurichClock } from '../app/data/reservation.ts';
 
 const now = new Date('2026-09-24T10:15:00Z');
 const valid = { ...emptyReservation, name: ' Beispiel Gast ', email: ' gast@example.com ', persons: '2', date: '2026-09-25', time: '09:00' };
@@ -28,22 +29,45 @@ test('past dates, closed hours and elapsed same-day slots are rejected', () => {
   for (const change of [{ date: '2026-09-23' }, { time: '18:00' }, { time: '09:15' }, { date: '2026-09-24', time: '12:00' }]) {
     assert.equal(validateReservation({ ...valid, ...change }, now).valid, false);
   }
-  assert.equal(availableTimes('2026-09-24', false, now)[0], '12:30');
-  assert.deepEqual(availableTimes('2026-09-24', false, new Date('2026-09-24T15:30:00Z')), []);
+  assert.equal(availableTimes('2026-09-24', now)[0], '12:30');
+  assert.deepEqual(availableTimes('2026-09-24', new Date('2026-09-24T15:30:00Z')), []);
 });
 
 test('holiday and weekend schedules retain their defined opening and closing boundaries', () => {
-  for (const [date, holiday, first, last] of [
-    ['2026-09-25', false, '07:00', '17:30'],
-    ['2026-09-26', false, '08:00', '16:30'],
-    ['2026-09-27', false, '08:00', '15:30'],
-    ['2026-09-25', true, '09:00', '13:30'],
+  for (const [date, first, last] of [
+    ['2026-09-25', '07:00', '17:30'],
+    ['2026-09-26', '08:00', '16:30'],
+    ['2026-09-27', '08:00', '15:30'],
+    ['2026-12-25', '09:00', '13:30'],
   ]) {
-    const times = availableTimes(date, holiday, now);
+    const times = availableTimes(date, now);
     assert.equal(times[0], first);
     assert.equal(times.at(-1), last);
   }
-  assert.ok(validateReservation({ ...valid, holiday: true, time: '14:00' }, now).errors.time);
+  assert.ok(validateReservation({ ...valid, date: '2026-12-25', time: '14:00' }, now).errors.time);
+});
+
+test('public holidays are recognised, including those that move with Easter', () => {
+  for (const day of ['2026-12-25', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-06', '2027-05-17']) assert.equal(isHoliday(day), true, day);
+  for (const day of ['2026-12-24', '2027-03-25', '2027-03-28']) assert.equal(isHoliday(day), false, day);
+});
+
+test('the door sign follows Zurich time, weekends, holidays and daylight saving', () => {
+  const at = (iso) => statusAt(new Date(iso));
+  assert.equal(at('2026-12-23T05:59:00Z').hint, 'Wir öffnen heute um 07:00 Uhr.');
+  assert.equal(at('2026-12-23T06:00:00Z').title, 'Jetzt geöffnet bis 18:00 Uhr');
+  assert.equal(at('2026-12-23T16:59:00Z').open, true);
+  assert.equal(at('2026-12-23T17:00:00Z').open, false);
+  assert.equal(at('2026-12-24T20:00:00Z').hint, 'Wir öffnen morgen um 09:00 Uhr.');
+  assert.equal(at('2026-12-25T13:00:00Z').open, false);
+  assert.equal(at('2026-07-10T05:00:00Z').open, true);
+  assert.equal(at('2026-07-11T21:00:00Z').hint, 'Wir öffnen morgen um 08:00 Uhr.');
+  assert.deepEqual([at('2026-09-24T06:00:00Z'), at('2026-09-24T10:00:00Z'), at('2026-09-24T13:00:00Z'), at('2026-09-24T15:30:00Z')].map(({ perch }) => perch), [0, 1, 2, 3]);
+});
+
+test('quick days start today and skip a day without free times', () => {
+  assert.deepEqual(nextDays(3, now), ['2026-09-24', '2026-09-25', '2026-09-26']);
+  assert.deepEqual(nextDays(2, new Date('2026-09-24T17:00:00Z')), ['2026-09-25', '2026-09-26']);
 });
 
 test('Zurich date follows local midnight and daylight saving changes', () => {

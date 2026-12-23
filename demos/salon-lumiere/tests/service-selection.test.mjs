@@ -8,7 +8,7 @@ const source = readFileSync(new URL("../src/content/services.ts", import.meta.ur
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
 const sandbox = { exports: {}, URLSearchParams };
 vm.runInNewContext(compiled, sandbox);
-const { services, allServices, serviceFromQuery } = sandbox.exports;
+const { services, allServices, serviceFromQuery, toneFromQuery, requestHref } = sandbox.exports;
 
 test("all twelve service choices round-trip as public query IDs", () => {
   assert.equal(services.length, 4);
@@ -18,6 +18,13 @@ test("all twelve service choices round-trip as public query IDs", () => {
     assert.match(id, /^[a-z-]+$/);
     assert.equal(serviceFromQuery(`?service=${id}`), id);
   }
+});
+
+test("the colour tone is limited to the four known tones", () => {
+  assert.equal(toneFromQuery("?service=volltonfarbe&ton=kupfer"), "Kupfer");
+  for (const query of ["", "?ton=blau", "?ton=__proto__", "?ton=kupfer&ton=kupfer"]) assert.equal(toneFromQuery(query), "");
+  assert.equal(requestHref("keratin"), "/kontakt?service=keratin#anfrage");
+  assert.equal(requestHref("", "aubergine"), "/kontakt?ton=aubergine#anfrage");
 });
 
 test("unknown, duplicate and arbitrary URL input never becomes a service", () => {

@@ -9,7 +9,7 @@ test.describe("global navigation", () => {
     const current = page.locator('[aria-current="page"]');
 
     await expect(current).toHaveCount(1);
-    await expect(current).toHaveText("NFC & QR");
+    await expect(current).toContainText(/NFC/);
   });
 
   test("the wordmark returns to the home page", async ({ page }) => {
@@ -18,7 +18,7 @@ test.describe("global navigation", () => {
 
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Ihr Betrieb. Digital gut aufgestellt.",
+      "Mehr Kunden.",
     );
   });
 
@@ -71,7 +71,7 @@ test.describe("global navigation", () => {
       "/hello",
       "/imprint",
       "/privacy",
-      "/work/falkenried",
+      "/work/spurwerk",
     ];
 
     for (const route of routes) {
@@ -176,13 +176,13 @@ test.describe("mobile drawer", () => {
     await page.getByRole("button", { name: "Menü öffnen" }).click();
 
     await expect(page.locator("body")).toHaveAttribute("data-menu-open", "true");
-    await expect(page.locator("[inert]")).toHaveCount(1);
+    await expect(page.locator("[inert]:not([data-visible])")).toHaveCount(1);
     await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
 
     await page.keyboard.press("Escape");
 
     await expect(page.locator("body")).not.toHaveAttribute("data-menu-open", "true");
-    await expect(page.locator("[inert]")).toHaveCount(0);
+    await expect(page.locator("[inert]:not([data-visible])")).toHaveCount(0);
   });
 
   test("navigates and closes when a destination is chosen", async ({ page }) => {
@@ -190,7 +190,7 @@ test.describe("mobile drawer", () => {
     await page.getByRole("button", { name: "Menü öffnen" }).click();
     await page
       .getByRole("dialog", { name: "Menü" })
-      .getByRole("link", { name: /^NFC & QR/ })
+      .getByRole("link", { name: /^NFC/ })
       .click();
 
     await expect(page).toHaveURL(/\/reviews$/);
@@ -206,7 +206,7 @@ test.describe("mobile drawer", () => {
     await page.getByTestId("mobile-menu-backdrop").click({ position: { x: 20, y: 200 } });
 
     await expect(page.getByRole("dialog", { name: "Menü" })).toBeHidden();
-    await expect(page.locator("[inert]")).toHaveCount(0);
+    await expect(page.locator("[inert]:not([data-visible])")).toHaveCount(0);
 
     // The backdrop is a pointer convenience; Escape and the close button are the
     // paths that guarantee focus restoration and are asserted above in every

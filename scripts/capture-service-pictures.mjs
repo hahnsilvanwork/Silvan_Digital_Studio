@@ -34,5 +34,5 @@ await Promise.all(['de', 'en'].flatMap(locale => [
       .composite([{ input: await sharp(`public/images/nfc/karte-${locale}.webp`).resize({ height: 760 }).extract({ left: 0, top: 20, width: 760, height: 720 }).toBuffer(), left: 100, top: 0 }])
       .webp({ quality: 86 }).toFile(`${out}service-reviews-${locale}.webp`))(),
 ]));
-await sharp('public/images/projects/cafe-vogel-retina.webp').resize(960, 720, { fit: 'cover', position: 'top' }).webp({ quality: 84 }).toFile(`${out}service-websites.webp`);
+await sharp('public/images/projects/schreinerei-retina.webp').resize(960, 720, { fit: 'cover', position: 'top' }).webp({ quality: 84 }).toFile(`${out}service-websites.webp`);
 await browser.close();

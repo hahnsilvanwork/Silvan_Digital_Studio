@@ -8,7 +8,7 @@ const path = new URL('../src/lib/appointment.ts', import.meta.url);
 const source = existsSync(path) ? readFileSync(path, 'utf8') : '';
 const sandbox = { exports: {}, Intl, Date };
 vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, sandbox);
-const { swissDate, nextDate, durationMinutes, timeSlots, validateAppointment, localizedDate } = sandbox.exports;
+const { swissDate, nextDate, durationMinutes, timeSlots, validateAppointment, localizedDate, isHoliday, nextOpenDays } = sandbox.exports;
 const valid = { name: 'Anna Beispiel', email: 'anna@example.com', message: '', desiredDate: '2026-09-25', desiredTime: '17:30' };
 const now = new Date('2026-09-24T10:00:00Z');
 
@@ -40,6 +40,13 @@ test('validation rejects today, past, impossible dates, Sunday and unsuitable ti
   for (const time of ['', '08:45', '17:45', '20:00', '25:00', '10:01']) {
     assert.ok(validateAppointment({ ...valid, desiredTime: time }, 150, now).desiredTime);
   }
+});
+test('public holidays in Zurich are closed and skipped in the quick choice', () => {
+  for (const day of ['2026-12-25', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-06', '2027-05-17', '2027-08-01']) assert.equal(isHoliday(day), true, day);
+  for (const day of ['2026-12-24', '2027-03-25', '2027-03-28', '2027-05-07']) assert.equal(isHoliday(day), false, day);
+  assert.equal(timeSlots('2026-12-25', 20).length, 0);
+  assert.match(validateAppointment({ ...valid, desiredDate: '2026-12-25' }, 45, now).desiredDate, /Feiertag/);
+  assert.deepEqual([...nextOpenDays('2026-12-23', 4)], ['2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30']);
 });
 test('identity fields are required and bounded; optional message is bounded', () => {
   assert.equal(typeof validateAppointment, 'function');

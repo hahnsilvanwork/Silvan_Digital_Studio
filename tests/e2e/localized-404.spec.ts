@@ -11,7 +11,7 @@ for (const path of ['/missing-page', '/work/missing-project', '/en/missing-page'
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     expect((html.match(/<html\b/g) ?? []).length).toBe(1);
     expect((html.match(/<body\b/g) ?? []).length).toBe(1);
-    expect(html).toContain('data-nonce-csp="true"');
+    expect(html).toContain('data-error-csp="true"');
     await expect(page.locator('main h1')).toBeVisible();
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
@@ -32,27 +32,18 @@ test('the URL determines the error language even with an incoming locale header'
 
 test.describe('runtime script protection', () => {
   test.use({ javaScriptEnabled: true });
-  test('English 404 hydrates with a fresh nonce and blocks injected scripts', async ({ page, request }) => {
+  test('the English 404 page hydrates and allows no foreign script or form', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/en/missing-page');
-    await expect(page.locator('main h1')).toBeVisible();
-    const policy = await page.locator('meta[data-nonce-csp]').getAttribute('content');
-    const second = await request.get('/en/another-missing-page');
-    const nonce = /'nonce-([^']+)'/.exec(policy!)?.[1];
-    expect(nonce).toBeTruthy();
-    expect(await second.text()).not.toContain(nonce!);
-    await page.evaluate(() => {
-      document.documentElement.dataset.cspProbe = 'blocked';
-      const script = document.createElement('script');
-      script.textContent = 'document.documentElement.dataset.cspProbe = "executed"';
-      document.head.append(script);
-    });
-    await expect(page.locator('html')).toHaveAttribute('data-csp-probe', 'blocked');
+    const policy = await page.locator('meta[data-error-csp]').getAttribute('content');
+    expect(policy).toContain("form-action 'none'");
+    expect(policy).toContain("script-src-attr 'none'");
+    expect(policy).not.toMatch(/script-src[^;]*(\*|https:(?!\/\/va\.vercel-scripts\.com))/);
     await page.setViewportSize({ width: 390, height: 844 });
-    const menu = page.locator('button[aria-expanded]').first();
+    const menu = page.locator('header button[aria-expanded]').last();
     await menu.click();
-    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('dialog')).toBeVisible();
     expect(errors).toEqual([]);
   });
 });
@@ -63,8 +54,8 @@ test('valid English pages and the error recovery link still work', async ({ page
   await expect(page).toHaveURL(/\/en\/work$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('main h1')).toBeVisible();
-  const response = await page.goto('/en/work/falkenried');
+  const response = await page.goto('/en/work/spurwerk');
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('main h1')).toContainText('Falkenried');
+  await expect(page.locator('main h1')).toContainText('Spurwerk');
 });

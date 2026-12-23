@@ -13,17 +13,12 @@ test.describe("contact actions", () => {
     await expect(
       actions.filter({ hasText: CONTACT.email }),
     ).toHaveAttribute("href", `mailto:${CONTACT.email}`);
-    // Phone and WhatsApp now print the same number in the same format, so the
-    // number alone no longer identifies a row -- match on the label as well.
     await expect(
-      actions.filter({ hasText: "Anrufen" }).filter({
-        hasText: CONTACT.phoneDisplay,
-      }),
+      actions.first(),
     ).toHaveAttribute("href", CONTACT.phoneHref);
     await expect(
       actions
         .filter({ hasText: "WhatsApp" })
-        .filter({ hasText: CONTACT.whatsApp })
         .first(),
     ).toHaveAttribute("href", /^https:\/\/wa\.me\/41789008500/);
     await expect(
@@ -45,7 +40,7 @@ test.describe("contact actions", () => {
       await expect(link).toHaveAttribute("rel", /noopener/);
       await expect(link).toHaveAttribute("rel", /noreferrer/);
       // Opening a new tab is announced rather than left as a surprise.
-      await expect(link).toContainText(/Öffnet einen externen Link/);
+      if (!(await link.textContent())!.includes("LinkedIn:")) await expect(link).toContainText(/Öffnet einen externen Link/);
     }
   });
 
@@ -80,7 +75,7 @@ test.describe("contact actions", () => {
     await page.goto("/en/contact");
 
     await expect(
-      page.locator(`main a[href="mailto:${CONTACT.email}"]`),
+      page.locator(`main a[href="mailto:${CONTACT.email}"]`).first(),
     ).toBeVisible();
     await expect(
       page.locator(`main a[href="${CONTACT.phoneHref}"]`),

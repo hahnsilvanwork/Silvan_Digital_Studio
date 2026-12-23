@@ -1,192 +1,74 @@
 [
   {
-    "project": "falkenried",
-    "kind": "mobile",
-    "locale": "de",
-    "src": "/images/projects/evidence/falkenried-mobile-de-20260930.webp",
-    "width": 780,
-    "height": 1560,
-    "bytes": 120922,
-    "viewport": {
-      "width": 390,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-falkenried.vercel.app",
-    "capturedUrl": "http://127.0.0.1:3110/demos/falkenried",
-    "description": "Actual mobile home page at 390 CSS pixels; upper viewport.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:19:52.162Z",
-    "submitted": false
-  },
-  {
-    "project": "falkenried",
-    "kind": "workflow",
-    "locale": "de",
-    "src": "/images/projects/evidence/falkenried-workflow-de-20260930.webp",
-    "width": 1500,
-    "height": 1170,
-    "bytes": 41102,
-    "viewport": {
-      "width": 1000,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-falkenried.vercel.app/immobilien#property-enquiry",
-    "capturedUrl": "http://127.0.0.1:3110/demos/falkenried/immobilien#property-enquiry",
-    "description": "First sample property selected through its enquiry link; actual carried-over property title in the demo form.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:19:53.620Z",
-    "submitted": false
-  },
-  {
-    "project": "falkenried",
-    "kind": "mobile",
-    "locale": "en",
-    "src": "/images/projects/evidence/falkenried-mobile-en-20260930.webp",
-    "width": 780,
-    "height": 1560,
-    "bytes": 119782,
-    "viewport": {
-      "width": 390,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-falkenried.vercel.app/en",
-    "capturedUrl": "http://127.0.0.1:3110/demos/falkenried/en",
-    "description": "Actual mobile home page at 390 CSS pixels; upper viewport.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:19:55.249Z",
-    "submitted": false
-  },
-  {
-    "project": "falkenried",
-    "kind": "workflow",
-    "locale": "en",
-    "src": "/images/projects/evidence/falkenried-workflow-en-20260930.webp",
-    "width": 1500,
-    "height": 1170,
-    "bytes": 34664,
-    "viewport": {
-      "width": 1000,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-falkenried.vercel.app/en/immobilien#property-enquiry",
-    "capturedUrl": "http://127.0.0.1:3110/demos/falkenried/en/immobilien#property-enquiry",
-    "description": "First sample property selected through its enquiry link; actual carried-over property title in the demo form.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:19:56.757Z",
-    "submitted": false
-  },
-  {
     "project": "cafe-vogel",
     "kind": "mobile",
     "locale": "de",
-    "src": "/images/projects/evidence/cafe-vogel-mobile-de-20260930.webp",
+    "src": "/images/projects/evidence/cafe-vogel-mobile-de.webp",
     "width": 780,
     "height": 1560,
-    "bytes": 76806,
-    "viewport": {
-      "width": 390,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-cafe-vogel.vercel.app",
-    "capturedUrl": "http://127.0.0.1:3110/demos/cafe",
-    "description": "Actual mobile home page at 390 CSS pixels; upper viewport.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:19:58.336Z",
-    "submitted": false
+    "sourceUrl": "https://silvan-demo-cafe-vogel.vercel.app/"
   },
   {
     "project": "cafe-vogel",
     "kind": "workflow",
     "locale": "de",
-    "src": "/images/projects/evidence/cafe-vogel-workflow-de-20260930.webp",
-    "width": 1500,
-    "height": 1350,
-    "bytes": 76302,
-    "viewport": {
-      "width": 1000,
-      "height": 900
-    },
-    "sourceUrl": "https://silvan-demo-cafe-vogel.vercel.app/kontakt",
-    "capturedUrl": "http://127.0.0.1:3110/demos/cafe/kontakt",
-    "description": "Reservation demo with two people, sample date and generated preferred time selected; no reservation submitted.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:19:59.907Z",
-    "submitted": false
+    "src": "/images/projects/evidence/cafe-vogel-workflow-de.webp",
+    "width": 1650,
+    "height": 1290,
+    "sourceUrl": "https://silvan-demo-cafe-vogel.vercel.app/"
   },
   {
     "project": "salon-lumiere",
     "kind": "mobile",
     "locale": "de",
-    "src": "/images/projects/evidence/salon-lumiere-mobile-de-20260930.webp",
+    "src": "/images/projects/evidence/salon-lumiere-mobile-de.webp",
     "width": 780,
     "height": 1560,
-    "bytes": 76212,
-    "viewport": {
-      "width": 390,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-salon-lumiere.vercel.app",
-    "capturedUrl": "http://127.0.0.1:3110/demos/salon",
-    "description": "Actual mobile home page at 390 CSS pixels; upper viewport.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:20:04.761Z",
-    "submitted": false
+    "sourceUrl": "https://silvan-demo-salon-lumiere.vercel.app/"
   },
   {
     "project": "salon-lumiere",
     "kind": "workflow",
     "locale": "de",
-    "src": "/images/projects/evidence/salon-lumiere-workflow-de-20260930.webp",
-    "width": 1500,
-    "height": 1350,
-    "bytes": 107676,
-    "viewport": {
-      "width": 1000,
-      "height": 900
-    },
-    "sourceUrl": "https://silvan-demo-salon-lumiere.vercel.app/kontakt/?service=balayage-ombre#demo-form",
-    "capturedUrl": "http://127.0.0.1:3110/demos/salon/kontakt/?service=balayage-ombre#demo-form",
-    "description": "Balayage / Ombré selected on the services page, carried into the contact form with sample date and time.",
-    "status": "demo-concept",
-    "capturedAt": "2026-09-30T11:20:06.556Z",
-    "submitted": false
+    "src": "/images/projects/evidence/salon-lumiere-workflow-de.webp",
+    "width": 1650,
+    "height": 1290,
+    "sourceUrl": "https://silvan-demo-salon-lumiere.vercel.app/"
+  },
+  {
+    "project": "schreinerei",
+    "kind": "mobile",
+    "locale": "de",
+    "src": "/images/projects/evidence/schreinerei-mobile-de.webp",
+    "width": 780,
+    "height": 1560,
+    "sourceUrl": "https://silvan-demo-schreinerei.vercel.app/"
+  },
+  {
+    "project": "schreinerei",
+    "kind": "workflow",
+    "locale": "de",
+    "src": "/images/projects/evidence/schreinerei-workflow-de.webp",
+    "width": 1650,
+    "height": 1290,
+    "sourceUrl": "https://silvan-demo-schreinerei.vercel.app/"
   },
   {
     "project": "spurwerk",
     "kind": "mobile",
     "locale": "de",
-    "src": "/images/projects/evidence/spurwerk-mobile-de-20261002.webp",
+    "src": "/images/projects/evidence/spurwerk-mobile-de.webp",
     "width": 780,
     "height": 1560,
-    "bytes": 116742,
-    "viewport": {
-      "width": 390,
-      "height": 780
-    },
-    "sourceUrl": "https://silvan-demo-spurwerk.vercel.app/",
-    "capturedUrl": "https://silvan-demo-spurwerk.vercel.app/",
-    "description": "Actual live mobile homepage at 390 CSS pixels; upper viewport.",
-    "status": "demo-concept",
-    "capturedAt": "2026-10-02T17:46:43.794Z",
-    "submitted": false
+    "sourceUrl": "https://silvan-demo-spurwerk.vercel.app/"
   },
   {
     "project": "spurwerk",
     "kind": "workflow",
     "locale": "de",
-    "src": "/images/projects/evidence/spurwerk-workflow-de-20261002.webp",
-    "width": 1800,
-    "height": 1650,
-    "bytes": 128124,
-    "viewport": {
-      "width": 1200,
-      "height": 1100
-    },
-    "sourceUrl": "https://silvan-demo-spurwerk.vercel.app/beratung/?art=probefahrt&kategorie=gravel#anfrage",
-    "capturedUrl": "https://silvan-demo-spurwerk.vercel.app/beratung/?art=probefahrt&kategorie=gravel#anfrage",
-    "description": "Gravelvelo probefahren link clicked on the live homepage; Probefahrt and Gravel & Tour carried into the browser-only demo form. No data entered or submitted.",
-    "status": "demo-concept",
-    "capturedAt": "2026-10-02T17:46:45.854Z",
-    "submitted": false
+    "src": "/images/projects/evidence/spurwerk-workflow-de.webp",
+    "width": 1650,
+    "height": 1290,
+    "sourceUrl": "https://silvan-demo-spurwerk.vercel.app/"
   }
 ]

@@ -5,16 +5,16 @@ import assert from 'node:assert/strict';
 
 const require = createRequire(import.meta.url);
 const base = process.env.SALON_URL || 'http://127.0.0.1:3203';
-const output = 'artifacts/salon-2026-09-24';
+const output = process.env.SALON_OUTPUT || 'artifacts/salon-2026-12-23';
 const live = process.env.SALON_LIVE === '1';
 const screenshots = process.env.SALON_SCREENSHOTS !== '0';
 const axe = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
 const report = { base, surfaces: [], journeys: [], errors: [] };
 await mkdir(output, { recursive: true });
 
+// Two weeks ahead of the next working month, so public holidays never hit the test.
 function futureWeekday(day) {
-  const date = new Date();
-  date.setUTCDate(date.getUTCDate() + 8);
+  const date = new Date(Date.UTC(new Date().getUTCFullYear() + 1, 1, 1));
   while (date.getUTCDay() !== day) date.setUTCDate(date.getUTCDate() + 1);
   return date.toISOString().slice(0, 10);
 }
@@ -72,26 +72,27 @@ for (const [engine, browserType] of Object.entries(live ? { chromium } : { chrom
       await expect(page.getByRole('navigation', { name:'Mobile Navigation' })).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(trigger).toBeFocused();
-      await expect(page.locator('.salon-menu-toggle')).toHaveAttribute('aria-expanded','false');
+      await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded','false');
       await trigger.click();
       await page.setViewportSize({ width:1280, height:900 });
-      await expect(page.locator('.salon-menu-toggle')).toHaveAttribute('aria-expanded','false');
+      await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded','false');
       await page.setViewportSize({ width:390, height:844 });
-      await expect(page.locator('#salon-mobile-menu')).toBeHidden();
+      await expect(page.locator('#mobile-menu')).toBeHidden();
       await trigger.click();
-      await page.getByRole('navigation', { name:'Mobile Navigation' }).getByRole('link', { name:'Leistungen & Preise' }).click();
-      await expect(page.locator('#salon-mobile-menu')).toBeHidden();
-      await expect(page.locator('h1')).toContainText('Ihr Look.');
+      await page.getByRole('navigation', { name:'Mobile Navigation' }).getByRole('link', { name:'Leistungen und Preise' }).click();
+      await expect(page.locator('#mobile-menu')).toBeHidden();
+      await expect(page.locator('h1')).toContainText('Leistungen und Preise');
       await page.waitForLoadState('networkidle');
     });
 
     await check(`${engine} service selection and local request`, async () => {
       await page.goto(base+'/leistungen/', { waitUntil: 'networkidle' });
-      await page.getByRole('link', { name:'Keratin-Behandlung: Termin anfragen', exact:true }).click();
+      await page.getByRole('link', { name:'Keratin-Behandlung, ab CHF 180, 120–150 min: Termin anfragen', exact:true }).click();
       await expect(page.locator('#service')).toHaveValue('keratin');
       await expect(page.locator('#service-detail')).toContainText('ab CHF 180');
       await page.getByRole('button', { name:'Angaben prüfen', exact:true }).click();
       await expect(page.locator('#name')).toHaveAttribute('aria-invalid','true');
+      await expect(page.locator('#desiredDate')).toBeFocused();
       await page.locator('#name').fill('Anna Beispiel');
       await page.locator('#email').fill('anna@example.com');
       await page.locator('#desiredDate').fill(futureWeekday(0));
@@ -122,6 +123,22 @@ for (const [engine, browserType] of Object.entries(live ? { chromium } : { chrom
       await page.evaluate(axe);
       const violations = await page.evaluate(async () => (await window.axe.run(document, { runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']} })).violations.map(v=>v.id));
       assert.deepEqual(violations, []);
+    });
+
+    await check(`${engine} colour tone and quick day travel into the request`, async () => {
+      await page.goto(base, { waitUntil: 'networkidle' });
+      await page.getByRole('radio', { name:'Kastanie' }).check();
+      await page.locator('#quick-service').selectOption('volltonfarbe');
+      await page.locator('.hero').getByRole('link', { name:'Termin anfragen' }).click();
+      await expect(page.locator('#service')).toHaveValue('volltonfarbe');
+      await expect(page.locator('.tone-line')).toContainText('Kastanie');
+      await page.locator('.days button').first().click();
+      assert.notEqual(await page.locator('#desiredDate').inputValue(), '');
+      await page.locator('#desiredTime').selectOption({ index: 1 });
+      await page.locator('#name').fill('Anna Beispiel');
+      await page.locator('#email').fill('anna@example.com');
+      await page.getByRole('button', { name:'Angaben prüfen' }).click();
+      await expect(page.getByTestId('inquiry-summary')).toContainText('Wunschton Kastanie');
     });
 
     await check(`${engine} 200 percent text on all pages`, async () => {

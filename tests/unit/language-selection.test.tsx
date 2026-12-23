@@ -56,9 +56,6 @@ it('preserves category-only selection and updates after browser history navigati
 it.each(projects)('links the $slug demo to its available language', (project) => {
   render(<ProjectDetail project={project} next={projects[0]} locale="en" />);
   const link = screen.getByRole('link', { name: /Open example website/i });
-  if (project.slug === 'falkenried') expect(link).toHaveAttribute('href', `${project.demoUrl}/en/`);
-  else {
-    expect(link).toHaveAttribute('href', project.demoUrl);
-    expect(link).toHaveAccessibleName(/German/i);
-  }
+  expect(link).toHaveAttribute('href', project.demoUrl);
+  expect(link).toHaveAccessibleName(/German/i);
 });
