@@ -136,7 +136,7 @@ describe("HomePage", () => {
     const copy = homeCopy[locale];
     const contact = within(main).getByRole('link', { name: copy.primaryCta });
     const services = main.querySelector('#services')!;
-    const demo = within(main).getByRole('link', { name: `Schreinerei Holzrain ${copy.exampleCta}` });
+    const demo = within(main).getByRole('link', { name: `Spurwerk Veloatelier ${copy.exampleCta}` });
     const demoLabel = within(demo).getByText(copy.demoLabel);
 
     expect(contact).toHaveAccessibleDescription(copy.facts.map(fact => `${fact.value} ${fact.label}`).join(' '));
@@ -145,12 +145,9 @@ describe("HomePage", () => {
     expect(demo).toHaveAccessibleDescription(copy.demoLabel);
     expect(demo).toContainElement(demoLabel);
     const image = within(demo).getByRole('img');
-    const featured = projects.find(project => project.slug === 'schreinerei')!;
-    // The preview frame scrolls through a full-page capture of the same demo.
-    expect(decodeURIComponent(image.getAttribute('src')!)).toContain('/images/home/schreinerei-start.webp');
-    expect(main.querySelectorAll('img[alt="' + featured.copy[locale].imageAlt + '"]')).toHaveLength(1);
-    expect(image).toHaveAttribute('width', '960');
-    expect(image).toHaveAttribute('height', '3067');
+    // One picture of the example website on a laptop, with the matching card beside it.
+    expect(decodeURIComponent(image.getAttribute('src')!)).toContain(`/images/home/start-${locale}.webp`);
+    expect(image).toHaveAccessibleName(copy.heroAlt);
   });
 
   it("keeps the phone shortcut bar hidden until the hero has scrolled away", () => {
@@ -206,14 +203,17 @@ describe("Service pages", () => {
 });
 
 describe("ReviewsPage", () => {
-  it("opens with the card visitors can try and a still picture until 3D is ready", () => {
+  it("shows all kinds of cards first and lets visitors design their own", () => {
     render(<ReviewsPage locale="de" />);
 
     const main = screen.getByRole("main");
     const sets = main.querySelector('#reviews-hero-actions a')!;
     expect(sets).toHaveAttribute('href', '#sets');
-    expect(within(main).getByLabelText(/Name Ihres Betriebs/, { selector: '#hero-card-name, input' })).toBeVisible();
-    expect(main.querySelector('img[src*="karte-de"]')).not.toBeNull();
+    expect(main.querySelector('#card-name')).toBeVisible();
+    expect(within(main).getByRole('radio', { name: 'Speisekarte' })).toBeInTheDocument();
+    expect(main.querySelector('img[src*="titel-de"]')).not.toBeNull();
+    // The stand is never offered with a design of one's own.
+    for (const set of reviewsPageCopy.de.sets.slice(0, 2)) expect(set.contents).toMatch(/1 (Aufsteller und 1 Karte|Aufsteller) in Schwarz oder Weiss/);
     for (const set of reviewsPageCopy.de.sets) {
       expect(within(main.querySelector('#sets') as HTMLElement).getByRole('heading', { name: set.name })).toBeVisible();
     }
@@ -223,10 +223,11 @@ describe("ReviewsPage", () => {
     render(<ReviewsPage locale="de" />);
     const prices = screen.getByRole('main').querySelector('#prices')!;
     for (const product of de.reviews.products) {
-      const price = within(prices as HTMLElement).getByText(product.price);
+      const row = within(prices as HTMLElement).getByRole('row', { name: new RegExp(`^${product.name}`) });
+      const price = within(row).getAllByRole('cell')[0];
+      expect(price).toHaveTextContent(product.price);
       expect(price).toBeVisible();
       expect(price.closest('details')).toBeNull();
-      expect(within(prices as HTMLElement).getByText(product.name)).toBeVisible();
     }
   });
 

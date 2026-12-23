@@ -1,25 +1,22 @@
-/* Two small working examples for the navy openings of the Google and automation pages. */
+/* Small examples for the Google and automation pages. */
 .example { display: grid; gap: .875rem; align-content: start; color: #081b3c; }
-.switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; overflow: hidden; }
-.switch button { min-block-size: 2.75rem; border: 0; background: transparent; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 550; cursor: pointer; }
-.switch button[aria-pressed='true'] { background: #fff; color: #081b3c; }
-.switch button:focus-visible, .confirm:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.confirm:focus-visible { outline-color: #081b3c; }
 .card { overflow: hidden; border-radius: 6px; background: #fff; }
-.photo { position: relative; display: grid; place-items: center; aspect-ratio: 15 / 7; background: #dfe5ee; color: #46557a; font-size: 1rem; }
-.photo img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); }
-[data-state='after'] .photo img { opacity: 1; }
-.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1rem; padding: 1rem 1.25rem .875rem; }
-.cardHead strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em; }
-.cardHead span { color: #46557a; font-size: 1rem; }
-.rows { margin: 0; padding: 0 1.25rem .5rem; }
-.rows > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3rem; padding-block: .5rem; border-block-start: 1px solid #d8e0ec; line-height: 1.35; }
-.rows dt { flex: none; color: #46557a; font-size: 1rem; }
-.rows dd { margin: 0; font-size: 1.0625rem; font-weight: 600; text-align: end; font-variant-numeric: tabular-nums; }
-.rows dd[data-good='false'] { color: #9b3412; }
-.rows small { display: block; font-size: .9375rem; font-weight: 500; }
-.rows dd[data-good='true'] small { color: #46557a; }
-.caption { color: #c9d4e5; font-size: .9375rem; line-height: 1.45; }
+.listings { display: grid; gap: 2.5rem; }
+.listing { display: grid; align-content: start; gap: .875rem; min-inline-size: 0; }
+.listing h3 { font-size: 1.3125rem; font-weight: 650; letter-spacing: -.02em; }
+.photo { display: block; inline-size: 100%; block-size: auto; }
+.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1rem; padding: 1.25rem 1.5rem 1rem; }
+.cardHead strong { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 650; letter-spacing: -.025em; }
+.cardHead span { color: #46557a; font-size: 1.0625rem; }
+.rows { margin: 0; padding: 0 1.5rem .75rem; }
+.rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-block: .8125rem; border-block-start: 1px solid #d8e0ec; font-size: 1.0625rem; line-height: 1.4; }
+.rows dt { flex: none; color: #46557a; }
+.rows dd { margin: 0; font-weight: 600; text-align: end; }
+.listing[data-good='false'] dd { color: #9b3412; }
+.caption { margin-block-start: 1rem; color: #46557a; font-size: 1rem; line-height: 1.45; }
+.example > .caption { margin-block-start: 0; }
+.confirm:focus-visible { outline: 2px solid #081b3c; outline-offset: 3px; }
+@media (min-width: 60rem) { .listings { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 3rem; } }
 
 .request { display: grid; gap: .375rem; padding: 1.25rem; }
 .request > span { color: #46557a; font-size: 1rem; }
@@ -39,4 +36,4 @@
 .flow path { stroke: #fff; stroke-width: 2; opacity: 0; transform: scale(.6); transform-origin: center; transform-box: fill-box; transition: opacity 160ms var(--ease-out) 60ms, transform 220ms var(--ease-out) 60ms; }
 .flow li[data-done='true'] circle { fill: #1f7a4d; stroke: #1f7a4d; }
 .flow li[data-done='true'] path { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .photo img, .switch button, .confirm, .flow circle, .flow path { transition-duration: 0s; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .confirm, .flow circle, .flow path { transition-duration: 0s; transition-delay: 0s; } }

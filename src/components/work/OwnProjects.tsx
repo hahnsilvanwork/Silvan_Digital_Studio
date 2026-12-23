@@ -16,10 +16,7 @@ export function OwnProjects({ locale, band = false }: { readonly locale: Locale;
   return <div className={band ? editorialStyles.band : undefined}><section id="own-projects" className={editorialStyles.section} aria-labelledby="own-projects-title">
     <SectionHead id="own-projects-title" title={c.title} intro={c.intro} />
     <ul className={styles.list}>{ownProjects.map(project => <li key={project.id} data-kind={project.id} data-reveal="rise">
-      <div className={styles.pictures}>
-        {project.wide ? <Image className={styles.wide} src={project.wide.src} width={1600} height={1000} sizes="(min-width: 64rem) 640px, 92vw" alt={project.wide.alt[locale]} /> : null}
-        {project.phones.map(phone => <Image key={phone.src} className={styles.phone} src={phone.src} width={780} height={1688} sizes="(min-width: 64rem) 240px, 38vw" alt={phone.alt[locale]} />)}
-      </div>
+      <Image className={styles.picture} src={project.picture.src} width={1800} height={1200} quality={88} sizes="(min-width: 64rem) 720px, 92vw" alt={project.picture.alt[locale]} />
       <div className={styles.text}>
         <h3>{project.name}</h3>
         <p className={styles.kind}>{project.kind[locale]}</p>

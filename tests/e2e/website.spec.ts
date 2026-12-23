@@ -94,7 +94,7 @@ test('without WebGL and with reduced motion the card page shows pictures instead
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/reviews');
-  await expect(page.locator('main img[src*="karte-de"]').first()).toBeVisible();
+  await expect(page.locator('main img[src*="titel-de"]').first()).toBeVisible();
   await page.locator('#how-it-works').scrollIntoViewIfNeeded();
   await expect(page.locator('#how-it-works img').first()).toBeVisible();
   expect(errors).toEqual([]);

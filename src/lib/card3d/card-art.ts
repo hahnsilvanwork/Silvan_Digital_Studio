@@ -1,15 +1,19 @@
-/** Draws the printed front of a card and the phone screen as sharp vector art on a canvas. */
+/** Draws the printed front of a card as sharp vector art on a canvas. */
 import type { Locale } from '../../content/types';
 
-export const cardColours = ['black', 'white', 'navy', 'green'] as const;
+export const cardColours = ['black', 'white', 'navy', 'green', 'wine', 'orange', 'sky', 'rose'] as const;
 export type CardColour = (typeof cardColours)[number];
 export const cardShapes = ['round', 'square'] as const;
 export type CardShape = (typeof cardShapes)[number];
+
+export const cardPurposes = ['review', 'menu', 'booking', 'wifi'] as const;
+export type CardPurpose = (typeof cardPurposes)[number];
 
 export interface CardDesign {
   readonly locale: Locale;
   readonly colour: CardColour;
   readonly shape: CardShape;
+  readonly purpose: CardPurpose;
   readonly name: string;
   readonly logo?: CanvasImageSource & { readonly width: number; readonly height: number };
 }
@@ -20,6 +24,10 @@ export const palette: Record<CardColour, { readonly paper: string; readonly ink:
   white: { paper: '#fbfbfc', ink: '#14171d', quiet: '#4b5261', star: '#f2a900', edge: '#eef0f3' },
   navy: { paper: '#0c2246', ink: '#ffffff', quiet: '#c9d4e5', star: '#f7b500', edge: '#173059' },
   green: { paper: '#173f34', ink: '#ffffff', quiet: '#cfe0d8', star: '#f7b500', edge: '#21503f' },
+  wine: { paper: '#5a1626', ink: '#fdf3f0', quiet: '#e6cbd0', star: '#f7b500', edge: '#6d2033' },
+  orange: { paper: '#f5821f', ink: '#1b1408', quiet: '#4a2c08', star: '#1b1408', edge: '#e07312' },
+  sky: { paper: '#cfdde5', ink: '#12303f', quiet: '#3d5664', star: '#12303f', edge: '#bccdd7' },
+  rose: { paper: '#eccfc9', ink: '#5a1626', quiet: '#7c4450', star: '#5a1626', edge: '#ddbdb6' },
 };
 
 /** QR code for https://silvandigital.ch (version 2, level M). It really scans. */
@@ -101,6 +109,27 @@ function fitText(c: Ctx, text: string, font: string, weight: number, max: number
   return size;
 }
 
+const request: Record<CardPurpose, Record<Locale, readonly [string, string]>> = {
+  review: { de: ['Bewerten Sie uns', 'auf Google'], en: ['Review us', 'on Google'] },
+  menu: { de: ['Unsere', 'Speisekarte'], en: ['See our', 'menu'] },
+  booking: { de: ['Termin', 'buchen'], en: ['Book an', 'appointment'] },
+  wifi: { de: ['WLAN', 'für Gäste'], en: ['Guest', 'Wi-Fi'] },
+};
+
+/** Plain line marks for menu, booking and Wi-Fi, drawn on a 24 unit grid. */
+function purposeMark(c: Ctx, purpose: Exclude<CardPurpose, 'review'>, x: number, y: number, size: number, ink: string) {
+  const marks = {
+    menu: 'M7 2.5v7a2.5 2.5 0 0 0 5 0v-7M9.5 2.5v19M17.5 21.5v-19c-2 1-3 4-3 7.500s1 4 3 4',
+    booking: 'M4 5.500h16v15H4zM4 10.500h16M8.500 3v4.500M15.500 3v4.500M8.500 15l2.500 2.500 4.500-4.500',
+    wifi: 'M2.500 9.500a13.500 13.500 0 0 1 19 0M6 13.200a8.500 8.500 0 0 1 12 0M9.400 16.700a3.700 3.700 0 0 1 5.200 0M12 19.900v.1',
+  } as const;
+  c.save();
+  c.translate(x, y); c.scale(size / 24, size / 24);
+  c.strokeStyle = ink; c.lineWidth = 1.7; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.stroke(new Path2D(marks[purpose]));
+  c.restore();
+}
+
 export const ART = 2048;
 
 export function drawCard(canvas: HTMLCanvasElement, design: CardDesign, resolution = ART) {
@@ -155,20 +184,23 @@ export function drawCard(canvas: HTMLCanvasElement, design: CardDesign, resoluti
   c.stroke();
   c.globalAlpha = 1;
 
-  // Request line with the Google mark.
-  const lines = de ? ['Bewerten Sie uns', 'auf Google'] : ['Review us', 'on Google'];
+  // What opens: a mark on the left, two short lines next to it.
+  const lines = request[design.purpose][design.locale];
   c.font = `600 112px ${font}`;
   c.letterSpacing = '-2px';
   const textWidth = Math.max(...lines.map(line => c.measureText(line).width));
-  const mark = 220, gap = 70, left = mid - (mark + gap + textWidth) / 2;
-  googleMark(c, left, 735, mark);
+  const review = design.purpose === 'review';
+  const mark = 230, gap = 72, left = mid - (mark + gap + textWidth) / 2, top = review ? 735 : 800;
+  if (review) googleMark(c, left, top, mark - 10); else purposeMark(c, design.purpose, left, top, mark, p.ink);
   c.textAlign = 'left';
   c.fillStyle = p.ink;
-  c.fillText(lines[0], left + mark + gap, 830);
-  c.fillText(lines[1], left + mark + gap, 955);
+  c.fillText(lines[0], left + mark + gap, top + 95);
+  c.fillText(lines[1], left + mark + gap, top + 220);
   c.letterSpacing = '0px';
-  c.fillStyle = p.star;
-  for (let i = 0; i < 5; i++) { star(c, mid + (i - 2) * 124, 1090, 50); c.fill(); }
+  if (review) {
+    c.fillStyle = p.star;
+    for (let i = 0; i < 5; i++) { star(c, mid + (i - 2) * 124, 1090, 50); c.fill(); }
+  }
 
   // Tap on the left, scan on the right.
   c.textAlign = 'center';
@@ -184,56 +216,5 @@ export function drawCard(canvas: HTMLCanvasElement, design: CardDesign, resoluti
   c.font = `600 82px ${font}`;
   c.fillText(de ? 'antippen' : 'tap', mid - 330, 1735);
   c.fillText(de ? 'scannen' : 'scan', mid + 330, 1735);
-  return canvas;
-}
-
-/** Phone screen. `page` 0 shows the NFC notice, 1 the open review page. */
-export function drawPhone(canvas: HTMLCanvasElement, options: { readonly locale: Locale; readonly name: string; readonly page: number }) {
-  const W = 780, H = 1680;
-  canvas.width = W; canvas.height = H;
-  const c = canvas.getContext('2d')!;
-  const font = siteFont();
-  const de = options.locale === 'de';
-  const name = options.name.trim();
-  const clock = (ink: string) => {
-    c.fillStyle = ink; c.textAlign = 'left'; c.font = `600 34px ${font}`; c.fillText('10:24', 62, 72);
-    c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.roundRect(650, 46, 54, 27, 8); c.stroke();
-    c.beginPath(); c.roundRect(655, 51, 36, 17, 4); c.fill();
-  };
-  // Home screen with the notice that iPhone and Android show after a tap.
-  c.fillStyle = '#16335f'; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#1f4479';
-  c.beginPath(); c.moveTo(0, 1180); c.lineTo(210, 930); c.lineTo(360, 1090); c.lineTo(560, 850); c.lineTo(W, 1130); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-  c.fillStyle = '#0f2748';
-  c.beginPath(); c.moveTo(0, 1390); c.bezierCurveTo(230, 1260, 420, 1420, W, 1230); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-  c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = `600 168px ${font}`; c.letterSpacing = '-6px'; c.fillText('10:24', W / 2, 520); c.letterSpacing = '0px';
-  clock('#ffffff');
-  c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(30, 122, W - 60, 176, 40); c.fill();
-  googleMark(c, 62, 168, 84);
-  c.textAlign = 'left'; c.fillStyle = '#14171d'; c.font = `650 36px ${font}`; c.fillText(de ? 'Bewertungsseite öffnen' : 'Open review page', 178, 200);
-  c.fillStyle = '#4b5261'; c.font = `450 31px ${font}`; c.fillText('g.page', 178, 250);
-
-  if (options.page <= 0) return canvas;
-  // The page slides up over the home screen.
-  c.save();
-  c.translate(0, (1 - options.page) * H);
-  c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
-  clock('#14171d');
-  c.fillStyle = '#eef1f5'; c.beginPath(); c.roundRect(40, 112, W - 80, 74, 37); c.fill();
-  c.fillStyle = '#4b5261'; c.textAlign = 'center'; c.font = `500 30px ${font}`; c.fillText('google.com', W / 2, 160);
-  googleMark(c, W / 2 - 56, 268, 112);
-  c.fillStyle = '#14171d';
-  const size = fitText(c, name, font, 700, 62, 660, 34);
-  c.font = `700 ${size}px ${font}`; c.fillText(name, W / 2, 480);
-  c.fillStyle = '#4b5261'; c.font = `450 38px ${font}`; c.fillText(de ? 'Wie war Ihr Besuch?' : 'How was your visit?', W / 2, 550);
-  // Empty stars: the customer decides.
-  c.lineWidth = 5; c.strokeStyle = '#8791a3'; c.lineJoin = 'round';
-  for (let i = 0; i < 5; i++) { star(c, W / 2 + (i - 2) * 124, 672, 48); c.stroke(); }
-  c.strokeStyle = '#b9c2d0'; c.lineWidth = 3; c.beginPath(); c.roundRect(50, 790, W - 100, 330, 18); c.stroke();
-  c.textAlign = 'left'; c.fillStyle = '#5c6577'; c.font = `450 35px ${font}`;
-  c.fillText(de ? 'Erzählen Sie von Ihrem Besuch' : 'Tell others about your visit', 88, 862);
-  c.fillStyle = '#1a5fd0'; c.beginPath(); c.roundRect(50, 1170, W - 100, 108, 54); c.fill();
-  c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = `600 40px ${font}`; c.fillText(de ? 'Posten' : 'Post', W / 2, 1238);
-  c.restore();
   return canvas;
 }

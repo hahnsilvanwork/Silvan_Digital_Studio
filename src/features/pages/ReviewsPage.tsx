@@ -1,14 +1,17 @@
 import { localPhone } from '../../components/editorial/icons';
-import { PageHero, heroStyles } from '../../components/editorial/PageHero';
-import { EditorialPage, FaqSection, PriceBand, Section, SectionHead, editorialStyles } from '../../components/editorial/Sections';
+import { HeroPhoto, PageHero } from '../../components/editorial/PageHero';
+import { EditorialPage, FaqSection, Section, SectionHead, editorialStyles } from '../../components/editorial/Sections';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { CustomerVoice } from '../../components/home/CustomerVoice';
 import { SiteShell } from '../../components/layout/SiteShell';
+import { CardExamples } from '../../components/nfc/CardExamples';
 import { CardStory } from '../../components/nfc/CardStory';
 import { CardStudio } from '../../components/nfc/CardStudio';
 import { ReviewSets } from '../../components/nfc/ReviewSets';
+import { PriceTable } from '../../components/products/PriceTable';
 import { ProductCatalog } from '../../components/products/ProductCatalog';
 import { ReviewInquiryConfigurator } from '../../components/reviews/ReviewInquiryConfigurator';
+import { cardCopy } from '../../content/card-copy';
 import { inquiryCopy } from '../../content/inquiry-copy';
 import { reviewsPageCopy, serviceCommon } from '../../content/service-pages-copy';
 import type { Locale } from '../../content/types';
@@ -32,14 +35,19 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
         title={reviews.title}
         titleFit="8.6cqi"
         lead={reviews.intro}
-        wideVisual
+        photo
         primary={{ href: '#sets', label: locale === 'de' ? 'Sets und Preise ansehen' : 'See sets and prices' }}
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
-        visual={<div className={heroStyles.visualBody}><CardStudio locale={locale} /></div>}
+        visual={<HeroPhoto src={`/images/nfc/titel-${locale}.webp`} width={2000} height={1700} alt={locale === 'de' ? 'NFC-Karten für Café, Velowerkstatt, Salon und WLAN und ein schwarzer Aufsteller auf einem Holztisch' : 'NFC cards for a café, a bicycle workshop, a salon and Wi-Fi with a black counter stand on a wooden table'} />}
       />
       <CardStory locale={locale} />
+      <Section id="design" labelledBy="reviews-design-title">
+        <SectionHead id="reviews-design-title" title={cardCopy[locale].studioTitle} intro={cardCopy[locale].studioIntro} />
+        <CardStudio locale={locale} />
+        <CardExamples locale={locale} />
+      </Section>
       <ReviewSets locale={locale} />
       <CustomerVoice locale={locale} />
       <Section id="products" labelledBy="reviews-catalogue-title" className={styles.catalogue}>
@@ -62,15 +70,12 @@ export function ReviewsPage({ locale }: { readonly locale: Locale }) {
           products={reviews.catalog}
         />
       </Section>
-      <PriceBand
-        id="prices"
-        titleId="reviews-prices-title"
-        title={copy.pricesTitle}
-        intro={copy.pricesIntro}
-        vat={copy.vat}
-        rows={reviews.products.map(product => ({ id: product.id, name: product.name, price: product.price, text: product.description, more: <>{product.features[0]}</> }))}
-        box={{ title: copy.deliveryTitle, text: `${copy.deliveryText} ${reviews.quantityDiscount}` }}
-      />
+      <Section id="prices" labelledBy="reviews-prices-title" band>
+        <SectionHead id="reviews-prices-title" title={copy.pricesTitle} intro={`${copy.pricesIntro} ${copy.vat}`} />
+        <PriceTable locale={locale} label={copy.pricesTitle} rows={reviews.products} />
+        <dl className={styles.delivery} aria-label={copy.deliveryTitle}>{copy.delivery.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
+        <p className={editorialStyles.note}>{reviews.quantityDiscount}</p>
+      </Section>
       <Section id="inquiry" labelledBy="reviews-inquiry-title">
         <div className={styles.inquiry}>
           <div className={styles.inquiryIntro}>

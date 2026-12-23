@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { Arrow, localPhone } from '../editorial/icons';
-import { BrowserFrame, HeroCaption, PageHero, heroStyles } from '../editorial/PageHero';
+import { HeroCaption, HeroPhoto, PageHero, heroStyles } from '../editorial/PageHero';
 import { homeCopy } from '../../content/home-copy';
 import { projects } from '../../content/projects';
 import type { Locale } from '../../content/types';
@@ -13,9 +13,9 @@ import styles from './home-opening.module.css';
 
 export { Arrow, PhoneIcon, localPhone } from '../editorial/icons';
 
-const featuredProject = projects.find(project => project.slug === 'schreinerei')!;
+const featuredProject = projects.find(project => project.slug === 'spurwerk')!;
 
-/** What each service looks like. The pictures show the live examples on the service pages. */
+/** What each service looks like in use. */
 const pictures: Record<'/websites' | '/presence' | '/reviews' | '/automation', (locale: Locale) => string> = {
   '/websites': () => '/images/home/service-website.webp',
   '/presence': locale => `/images/home/service-presence-${locale}.webp`,
@@ -41,11 +41,9 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: copy.callLabel }}
       facts={copy.facts}
       byline={{ href: localizePath('/about', locale), name: copy.byline, role: copy.bylineRole }}
+      photo
       visual={<Link className={heroStyles.visualLink} href={localizePath(`/work/${featuredProject.slug}`, locale)} aria-labelledby="home-demo-name home-demo-action" aria-describedby="home-demo-label">
-        <span className={heroStyles.screens}>
-          <BrowserFrame src="/images/home/schreinerei-start.webp" width={960} height={3067} host={new URL(featuredProject.demoUrl).host} alt={featuredProject.copy[locale].imageAlt} />
-          <span className={heroStyles.mobilePreview}><Image src="/images/projects/evidence/schreinerei-mobile-de.webp" width={780} height={1560} quality={90} sizes="(min-width: 1024px) 150px, 22vw" alt="" /></span>
-        </span>
+        <HeroPhoto src={`/images/home/start-${locale}.webp`} width={2000} height={1700} position="46% 50%" alt={copy.heroAlt} />
         <HeroCaption id="home-demo" name={featuredProject.name} label={copy.demoLabel} action={copy.exampleCta} />
       </Link>}
     />
@@ -54,7 +52,7 @@ export function HomeOpening({ locale }: { readonly locale: Locale }) {
       <h2 id="home-services-title" className={styles.servicesTitle} data-reveal="rise">{copy.servicesTitle}</h2>
       <ul className={styles.index}>{copy.services.map((service, index) => <li key={service.href} data-reveal="rise" style={{ '--reveal-index': index } as CSSProperties}>
         <Link className={styles.indexRow} href={localizePath(service.href, locale)} aria-label={`${service.name}: ${service.action}`}>
-          <span className={styles.servicePicture} data-service={service.href}><Image src={pictures[service.href](locale)} width={720} height={540} sizes="(min-width: 64rem) 260px, 112px" alt="" /></span>
+          <span className={styles.servicePicture} data-service={service.href}><Image src={pictures[service.href](locale)} width={1200} height={900} quality={85} sizes="(min-width: 64rem) 352px, (min-width: 40rem) 40vw, 92vw" alt="" /></span>
           <span className={styles.serviceBody}>
             <h3 className={styles.serviceName}>{service.name}</h3>
             <span className={styles.serviceText}>{service.text}</span>

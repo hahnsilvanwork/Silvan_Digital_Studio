@@ -8,3 +8,8 @@
   .inquiry { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 4rem; align-items: start; }
   .inquiryIntro { position: sticky; inset-block-start: calc(var(--header-block-size) + 2rem); }
 }
+
+.delivery { display: grid; gap: 1.25rem; margin: 2.5rem 0 0; }
+.delivery dt { font-size: 1.0625rem; font-weight: 650; }
+.delivery dd { margin: .125rem 0 0; color: var(--color-ink-muted); font-size: 1.0625rem; line-height: 1.55; }
+@media (min-width: 48rem) { .delivery { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3rem; } }

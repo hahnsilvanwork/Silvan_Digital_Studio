@@ -17,8 +17,8 @@ export const projects: readonly Project[] = [
     "name": "Schreinerei Holzrain",
     "year": "2026",
     "image": {
-      "de": "/images/projects/schreinerei-retina.webp?v=20261223",
-      "en": "/images/projects/schreinerei-retina.webp?v=20261223"
+      "de": "/images/projects/schreinerei-retina.webp?v=20261223b",
+      "en": "/images/projects/schreinerei-retina.webp?v=20261223b"
     },
     "demoUrl": "https://silvan-demo-schreinerei.vercel.app",
     "status": "demo-concept",
@@ -26,22 +26,22 @@ export const projects: readonly Project[] = [
       "de": {
         "category": "Schreinerei",
         "seoTitle": "Schreinerei Holzrain: Beispiel-Website | SILVAN",
-        "tagline": "Das eigene Möbel planen, bevor der Schreiner kommt.",
+        "tagline": "Das Möbel sehen und planen, bevor der Schreiner kommt.",
         "seoDescription": "Beispiel-Website für eine fiktive Schreinerei: Regal, Sideboard oder Tisch in 3D planen, Holz vergleichen, Richtpreis sehen und anfragen.",
         "challenge": "Wer ein Möbel nach Mass möchte, kann sich Grösse und Preis oft schwer vorstellen. Die Schreinerei wiederum braucht Masse und Holzart, bevor sie eine Anfrage beurteilen kann.",
-        "approach": "Besucher ziehen am Meterstab und wählen das Holz. Das Möbel baut sich sofort in 3D um, ein Richtpreis rechnet mit. Wer lieber nur schreibt oder anruft, kommt ohne Planer zum Kontakt.",
-        "outcome": "Besucher planen ein Regal, ein Sideboard oder einen Tisch und schicken den Plan samt Massen gleich mit der Anfrage mit.",
-        "imageAlt": "Startseite der fiktiven Schreinerei Holzrain mit einem Sideboard aus Nussbaum über einem gelben Meterstab"
+        "approach": "Die Startseite ist ein bewohnter Raum: Tippt man auf ein Möbel, erscheinen Holz, Masse und Preis. Im Möbelplaner stellt man Regal, Sideboard oder Tisch selbst zusammen und dreht es in 3D.",
+        "outcome": "Besucher planen ein Regal, ein Sideboard oder einen Tisch, sehen den Richtpreis und schicken den Plan gleich mit der Anfrage mit.",
+        "imageAlt": "Startseite der fiktiven Schreinerei Holzrain mit einem Esszimmer, in dem sich die Möbel antippen lassen"
       },
       "en": {
         "category": "Joinery",
         "seoTitle": "Schreinerei Holzrain: Example Website | SILVAN",
-        "tagline": "Plan your own furniture before the joiner visits.",
+        "tagline": "See and plan the furniture before the joiner visits.",
         "seoDescription": "An example website for a fictional joinery: plan a shelf, sideboard or table in 3D, compare woods, see a guide price and enquire. Demo in German.",
         "challenge": "People who want made-to-measure furniture often find it hard to picture the size and the price. The joinery, in turn, needs dimensions and the type of wood before it can judge an enquiry.",
-        "approach": "Visitors drag along a folding rule and choose the wood. The furniture rebuilds itself in 3D straight away and a guide price updates with it. Anyone who would rather write or call can do so without the planner.",
-        "outcome": "Visitors plan a shelf, a sideboard or a table and send the plan and its dimensions along with their enquiry.",
-        "imageAlt": "German-language home page of the fictional Schreinerei Holzrain with a walnut sideboard above a yellow folding rule"
+        "approach": "The home page is a lived-in room: tap a piece of furniture to see its wood, size and price. In the planner, visitors put together a shelf, sideboard or table themselves and turn it in 3D.",
+        "outcome": "Visitors plan a shelf, a sideboard or a table, see a guide price and send the plan along with their enquiry.",
+        "imageAlt": "German-language home page of the fictional Schreinerei Holzrain with a dining room in which the furniture can be tapped"
       }
     }
   },
@@ -50,8 +50,8 @@ export const projects: readonly Project[] = [
     "name": "Café & Konditorei Vogel",
     "year": "2026",
     "image": {
-      "de": "/images/projects/cafe-vogel-retina.webp?v=20261223",
-      "en": "/images/projects/cafe-vogel-retina.webp?v=20261223"
+      "de": "/images/projects/cafe-vogel-retina.webp?v=20261223b",
+      "en": "/images/projects/cafe-vogel-retina.webp?v=20261223b"
     },
     "demoUrl": "https://silvan-demo-cafe-vogel.vercel.app",
     "status": "demo-concept",
@@ -59,22 +59,22 @@ export const projects: readonly Project[] = [
       "de": {
         "category": "Café & Konditorei",
         "seoTitle": "Café & Konditorei Vogel: Beispiel-Website | SILVAN",
-        "tagline": "Die Speisekarte ist die Startseite.",
-        "seoDescription": "Beispiel-Website für ein fiktives Café mit Konditorei: Speisekarte auf der Startseite, aktuelle Öffnungszeiten und eine Tischanfrage zum Ausprobieren.",
+        "tagline": "Was gibt es, und ist gerade offen?",
+        "seoDescription": "Beispiel-Website für ein fiktives Café mit Konditorei: Speisekarte mit Preisen, aktuelle Öffnungszeiten und eine Tischanfrage zum Ausprobieren.",
         "challenge": "Gäste wollen meistens zwei Dinge wissen: Was gibt es, und ist gerade offen? Beides soll ohne Suchen sichtbar sein, auch unterwegs auf dem Handy.",
-        "approach": "Vier farbige Bänder führen direkt zu Frühstück, Gebäck, Torten und Kaffee. Darüber steht, ob das Café gerade offen ist. Eine gezeichnete Blaumeise sitzt dort, wo es zur Tageszeit passt.",
+        "approach": "Ein Blick ins Café, daneben steht, ob es gerade offen ist. Direkt darunter führen Frühstück, Gebäck, Torten und Kaffee mit Preis zur Speisekarte. Die Blaumeise aus dem Namen sitzt mit im Bild.",
         "outcome": "Gäste sehen Karte, Preise und Öffnungszeiten sofort und können eine Tischanfrage vorbereiten.",
-        "imageAlt": "Startseite des fiktiven Café Vogel mit vier farbigen Bändern für Frühstück, Gebäck, Torten und Kaffee und einer gezeichneten Blaumeise"
+        "imageAlt": "Startseite des fiktiven Café Vogel mit Blick auf die Theke und den Preisen für Frühstück, Gebäck, Torten und Kaffee"
       },
       "en": {
         "category": "Café & patisserie",
         "seoTitle": "Café & Konditorei Vogel: Example Website | SILVAN",
-        "tagline": "The menu is the home page.",
-        "seoDescription": "An example website for a fictional café and patisserie: the menu on the home page, current opening hours and a table enquiry to try. Demo in German.",
+        "tagline": "What is on the menu, and is it open now?",
+        "seoDescription": "An example website for a fictional café and patisserie: a menu with prices, current opening hours and a table enquiry to try. Demo in German.",
         "challenge": "Guests usually want to know two things: what is on the menu, and is it open right now? Both should be visible without searching, including on a phone.",
-        "approach": "Four coloured bands lead straight to breakfast, pastries, cakes and coffee. Above them the page says whether the café is open right now. A drawn blue tit sits wherever suits the time of day.",
+        "approach": "A view into the café, and next to it whether it is open right now. Just below, breakfast, pastries, cakes and coffee lead to the menu with prices. The blue tit from the name sits in the picture.",
         "outcome": "Guests see the menu, prices and opening hours straight away and can prepare a table enquiry.",
-        "imageAlt": "German-language home page of the fictional Café Vogel with four coloured bands for breakfast, pastries, cakes and coffee and a drawn blue tit"
+        "imageAlt": "German-language home page of the fictional Café Vogel with a view of the counter and prices for breakfast, pastries, cakes and coffee"
       }
     }
   },
@@ -83,8 +83,8 @@ export const projects: readonly Project[] = [
     "name": "Salon Lumière",
     "year": "2026",
     "image": {
-      "de": "/images/projects/salon-lumiere-retina.webp?v=20261223",
-      "en": "/images/projects/salon-lumiere-retina.webp?v=20261223"
+      "de": "/images/projects/salon-lumiere-retina.webp?v=20261223b",
+      "en": "/images/projects/salon-lumiere-retina.webp?v=20261223b"
     },
     "demoUrl": "https://silvan-demo-salon-lumiere.vercel.app",
     "status": "demo-concept",
@@ -92,22 +92,22 @@ export const projects: readonly Project[] = [
       "de": {
         "category": "Coiffeur",
         "seoTitle": "Salon Lumière: Beispiel-Website | SILVAN",
-        "tagline": "Haarfarbe bei Tageslicht ansehen.",
-        "seoDescription": "Beispiel-Website für einen fiktiven Coiffeursalon: Haarfarben in verschiedenem Licht ansehen, Preise vergleichen und einen Termin anfragen.",
-        "challenge": "Eine Haarfarbe wirkt am Fenster anders als unter Lampen. Die Website soll das zeigen und gleichzeitig schnell zu Preisen und Termin führen.",
-        "approach": "Gezeichnetes Haar reagiert auf Farbton und Licht. Darunter steht eine grosse Preisliste, und jede Zeile führt direkt zur Anfrage mit der gewählten Leistung.",
-        "outcome": "Besucher wählen Farbton, Leistung und einen der nächsten offenen Tage. Alles steht danach schon in der Anfrage.",
-        "imageAlt": "Startseite des fiktiven Salon Lumière mit gezeichnetem kupferfarbenem Haar und Auswahl für Farbton und Licht"
+        "tagline": "Welcher Schnitt gefällt Ihnen?",
+        "seoDescription": "Beispiel-Website für einen fiktiven Coiffeursalon: Frisuren ansehen, Preis und Dauer vergleichen und einen Termin anfragen.",
+        "challenge": "Wer zum Coiffeur geht, hat oft ein Bild im Kopf, kennt aber den Fachbegriff nicht. Preis und Dauer sollen trotzdem sofort klar sein.",
+        "approach": "Grosse Fotos zeigen vier Frisuren. Wer eine antippt, sieht Leistung, Preis und Dauer dazu. Darunter steht die ganze Preisliste, und jede Zeile führt direkt zur Anfrage.",
+        "outcome": "Besucher wählen eine Frisur oder Leistung und einen der nächsten offenen Tage. Alles steht danach schon in der Anfrage.",
+        "imageAlt": "Startseite des fiktiven Salon Lumière mit vier Frisuren zur Auswahl"
       },
       "en": {
         "category": "Hair salon",
         "seoTitle": "Salon Lumière: Example Website | SILVAN",
-        "tagline": "See hair colour in daylight.",
-        "seoDescription": "An example website for a fictional hair salon: view hair colours in different light, compare prices and request an appointment. Demo in German.",
-        "challenge": "A hair colour looks different by the window than under lamps. The website should show that, while leading quickly to prices and an appointment.",
-        "approach": "Drawn hair responds to the shade and the light. Below it is a large price list, and every line leads straight to the enquiry with that service selected.",
-        "outcome": "Visitors choose a shade, a service and one of the next open days. All of it is then already in the enquiry.",
-        "imageAlt": "German-language home page of the fictional Salon Lumière with drawn copper hair and a choice of shade and light"
+        "tagline": "Which cut do you like?",
+        "seoDescription": "An example website for a fictional hair salon: browse hairstyles, compare price and duration and request an appointment. Demo in German.",
+        "challenge": "People often have a picture in mind when they go to the hairdresser, but not the technical term. Price and duration should still be clear at once.",
+        "approach": "Large photographs show four hairstyles. Tap one to see the service, price and duration. The full price list follows, and every line leads straight to the enquiry.",
+        "outcome": "Visitors choose a hairstyle or service and one of the next open days. All of it is then already in the enquiry.",
+        "imageAlt": "German-language home page of the fictional Salon Lumière with four hairstyles to choose from"
       }
     }
   },
@@ -116,8 +116,8 @@ export const projects: readonly Project[] = [
     "name": "Spurwerk Veloatelier",
     "year": "2026",
     "image": {
-      "de": "/images/projects/spurwerk-retina.webp?v=20261223",
-      "en": "/images/projects/spurwerk-retina.webp?v=20261223"
+      "de": "/images/projects/spurwerk-retina.webp?v=20261223b",
+      "en": "/images/projects/spurwerk-retina.webp?v=20261223b"
     },
     "demoUrl": "https://silvan-demo-spurwerk.vercel.app/",
     "status": "demo-concept",
@@ -125,22 +125,22 @@ export const projects: readonly Project[] = [
       "de": {
         "category": "Veloatelier & Werkstatt",
         "seoTitle": "Spurwerk Veloatelier: Beispiel-Website | SILVAN",
-        "tagline": "Das passende Velo. Der nächste Schritt ist klar.",
-        "seoDescription": "Beispiel-Website für ein fiktives Veloatelier: Velokategorien vergleichen, Werkstattleistungen ansehen und eine Beratungs- oder Probefahrtanfrage vorbereiten.",
-        "challenge": "Besucher sollen ein passendes Velo finden oder Hilfe für eine Reparatur anfragen können, auch ohne Fachwissen und auf dem Handy.",
-        "approach": "Eigene Seiten führen durch Velokategorien, Werkstatt und Beratung. Grosse Velobilder, helle Flächen und dunkelgrüne Akzente prägen den Auftritt. Filter helfen bei der Auswahl. Bei den Werkstattleistungen stehen Richtpreise.",
-        "outcome": "Besucher können eine Velokategorie auswählen und eine Beratungs- oder Probefahrtanfrage vorbereiten. Die gewählte Kategorie und die Art der Anfrage werden ins Formular übernommen. Das Beispiel ist keine echte Terminbuchung.",
-        "imageAlt": "Startseite des fiktiven Spurwerk Veloateliers mit grünem Velo und hellen Flächen"
+        "tagline": "Velo kaputt? Der Preis steht nach drei Klicks da.",
+        "seoDescription": "Beispiel-Website für ein fiktives Veloatelier: Reparaturpreis selbst ausrechnen, Occasionen ansehen und das Velo anmelden.",
+        "challenge": "Wer ein kaputtes Velo hat, will wissen: Was kostet das, und wann ist es fertig? Fachwörter kennt kaum jemand.",
+        "approach": "Die Startseite fragt in Alltagssprache, was nicht mehr geht. Beim Antippen rechnet der Preis mit. Darunter stehen aufgefrischte Occasionen mit der passenden Körpergrösse.",
+        "outcome": "Besucher stellen ihre Reparatur zusammen, sehen den Preis und melden das Velo an. Die Auswahl steht schon in der Anmeldung.",
+        "imageAlt": "Startseite des fiktiven Spurwerk Veloateliers in Orange mit einem Mechaniker an der Arbeit"
       },
       "en": {
         "category": "Bicycle shop & workshop",
         "seoTitle": "Spurwerk Veloatelier: Example Website | SILVAN",
-        "tagline": "Find the right bike. See the next step.",
-        "seoDescription": "An example website for a fictional bicycle shop: compare bike categories, explore workshop services and prepare an advice or test-ride enquiry. Demo in German.",
-        "challenge": "Visitors need to find a suitable bike or ask about a repair, even without technical knowledge and when browsing on their phone.",
-        "approach": "Dedicated pages introduce bike categories, workshop services and advice. Large bicycle images, light backgrounds and forest-green accents shape the design. Filters help visitors explore the range, while workshop services include guide prices.",
-        "outcome": "Visitors can choose a bike category and prepare an advice or test-ride enquiry. Their chosen category and enquiry type carry through to the form. This example does not book a real appointment. The demo is in German.",
-        "imageAlt": "German-language home page of the fictional Spurwerk Veloatelier with a green bicycle and light backgrounds"
+        "tagline": "Broken bike? See the price in three clicks.",
+        "seoDescription": "An example website for a fictional bicycle workshop: work out a repair price, browse used bikes and register a bike. Demo in German.",
+        "challenge": "People with a broken bike want to know what it costs and when it is ready. Hardly anyone knows the technical terms.",
+        "approach": "The home page asks in everyday words what no longer works. Each tap updates the price. Below it are refurbished used bikes with the body height they fit.",
+        "outcome": "Visitors put together their repair, see the price and register the bike. Their selection is already in the form.",
+        "imageAlt": "German-language home page of the fictional Spurwerk Veloatelier in orange with a mechanic at work"
       }
     }
   }

@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
       // query strings remain disallowed.
       ...["schreinerei", "cafe-vogel", "salon-lumiere", "spurwerk"].map(project => ({
         pathname: `/images/projects/${project}-retina.webp`,
-        search: "?v=20261223",
+        search: "?v=20261223b",
       })),
     ],
     qualities: [75, 90],

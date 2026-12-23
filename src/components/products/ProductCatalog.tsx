@@ -60,24 +60,22 @@ export function ProductCatalog({
   const railRef = useRef<HTMLDivElement>(null);
   const railId = useId();
 
-  // Share only the natural title/description heights. Disclosure rows stay local
+  // Share only the natural title heights. Disclosure rows stay local
   // to each card, so expanding one never stretches the neighbouring cards.
   useEffect(() => {
     const rail = railRef.current;
     if (!rail || typeof ResizeObserver === "undefined") return;
     const headings = Array.from(rail.querySelectorAll<HTMLElement>("[data-card-heading]"));
-    const descriptions = Array.from(rail.querySelectorAll<HTMLElement>("[data-card-description]"));
     const measure = () => {
       for (const [property, elements] of [
         ["--card-heading-height", headings],
-        ["--card-description-height", descriptions],
       ] as const) {
         const height = Math.ceil(Math.max(0, ...elements.map(element => element.getBoundingClientRect().height)));
         rail.style.setProperty(property, `${height}px`);
       }
     };
     const observer = new ResizeObserver(measure);
-    [...headings, ...descriptions].forEach(element => observer.observe(element));
+    headings.forEach(element => observer.observe(element));
     measure();
     return () => observer.disconnect();
   }, [railKey, locale, products, showAllStarters]);

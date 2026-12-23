@@ -191,3 +191,32 @@
 /* Phones: one sentence; from tablet width: the four service links. */
 .heroList.fromTablet { display: none; }
 @media (min-width: 48rem) { .phoneLead { display: none; } .heroList.fromTablet { display: grid; } }
+
+/* ---------- Opening with one photograph ----------
+   Phones: the picture sits below the text, edge to edge. Desktop: it fills the right
+   side up to the top and right edge, so the block is as tall as its text needs. */
+.photo { position: relative; display: block; overflow: hidden; aspect-ratio: 5 / 4; background: #17325f; }
+.photo:has(ol) { aspect-ratio: 1; }
+.photo > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.heroPhoto .visual { max-inline-size: none; margin-inline: -1.25rem; }
+.heroPhoto .caption { padding-inline: 1.25rem; }
+.heroPhoto .visualLink { gap: .5rem; }
+@media (min-width: 48rem) {
+  .heroPhoto .visual { margin-inline: -2.5rem; }
+  .heroPhoto .caption { padding-inline: 2.5rem; }
+  .photo, .photo:has(ol) { aspect-ratio: 16 / 10; }
+}
+@media (min-width: 72rem) {
+  .heroPhoto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: clamp(2rem, 3vw, 3.5rem); }
+  .heroPhoto .actions { flex-wrap: nowrap; }
+  .heroPhoto .primary, .heroPhoto .call { padding-inline: 1.125rem; white-space: nowrap; }
+  .heroPhoto .intro { justify-content: center; gap: 2.5rem; padding-block-end: clamp(1rem, 2.5vw, 2.5rem); }
+  .heroPhoto .title { margin-block-start: 1.25rem; }
+  .heroPhoto .visual { position: relative; margin-inline: 0 calc(-1 * clamp(3rem, 4.5vw, 4.5rem)); margin-block-start: calc(-1 * clamp(3rem, 4.5vw, 4.5rem)); }
+  .heroPhoto .photo { flex: 1; aspect-ratio: auto; min-block-size: 33rem; }
+  .heroPhoto .visualLink .caption { position: absolute; inset-inline-start: 0; inset-block-end: 0; gap: .25rem 2rem; min-block-size: 0; padding: .75rem 1.25rem .625rem 1.5rem; background: var(--hero-ink); }
+}
+@media (hover: hover) and (pointer: fine) { .visualLink .photo > img { transition: transform 700ms var(--ease-out); } .visualLink:hover .photo > img { transform: scale(1.02); } }
+@media (prefers-reduced-motion: no-preference) { .photo { animation: hero-fade 900ms var(--ease-out) 80ms backwards; } }
+@media (prefers-reduced-motion: reduce) { .visualLink .photo > img { transition-duration: 0s; } .visualLink:hover .photo > img { transform: none; } }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -15,7 +15,7 @@ export function ReviewSets({ locale }: { readonly locale: Locale }) {
   return <section id="sets" className={`${editorialStyles.section} ${styles.section}`} aria-labelledby="reviews-sets-title">
     <SectionHead id="reviews-sets-title" title={copy.setsTitle} intro={copy.setsIntro} />
     <ul className={styles.sets}>{copy.sets.map(set => <li key={set.id} id={set.id}>
-      <Image className={styles.picture} src={`/images/nfc/set-${pictures[set.id]}-${locale}.webp`} width={1440} height={1080} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" alt={set.contents} />
+      <Image className={styles.picture} src={`/images/nfc/set-${pictures[set.id]}-${locale}.webp`} width={1600} height={1200} quality={88} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" alt={set.contents} />
       <div className={styles.head}><h3>{set.name}</h3><p className={styles.price}>{set.price}</p></div>
       <p className={styles.contents}>{set.contents}</p>
       <p className={styles.text}>{set.text}</p>

@@ -1,15 +1,16 @@
 import { localPhone } from '../../components/editorial/icons';
-import { PageHero, heroStyles } from '../../components/editorial/PageHero';
+import { HeroPhoto, PageHero } from '../../components/editorial/PageHero';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, RuledList, Section, SectionHead, Steps, editorialStyles } from '../../components/editorial/Sections';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { SiteShell } from '../../components/layout/SiteShell';
-import { RequestFlow } from '../../components/services/RequestFlow';
+import { HeroNotices } from '../../components/services/HeroNotices';
+import { OfficeExamples } from '../../components/services/OfficeExamples';
+import { TimeCalculator } from '../../components/services/TimeCalculator';
 import { WorkflowExample } from '../../components/services/WorkflowExample';
 import { automationPageCopy, serviceCommon } from '../../content/service-pages-copy';
 import type { Locale } from '../../content/types';
 import { getContent } from '../../lib/locales';
 import { localizePath } from '../../lib/routes';
-import styles from '../../styles/automation.module.css';
 
 export function AutomationPage({ locale }: { readonly locale: Locale }) {
   const content = getContent(locale);
@@ -32,21 +33,13 @@ export function AutomationPage({ locale }: { readonly locale: Locale }) {
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
-        wideVisual
-        visual={<div className={heroStyles.visualBody}><RequestFlow locale={locale} /></div>}
+        photo
+        visual={<HeroPhoto src="/images/home/teig.webp" width={2000} height={1500} position="60% 50%" alt={locale === 'de' ? 'Hände kneten Teig auf einem bemehlten Tisch' : 'Hands kneading dough on a floured table'}><HeroNotices locale={locale} /></HeroPhoto>}
       />
 
       <Section id="examples" labelledBy="automation-cases-title">
         <SectionHead id="automation-cases-title" title={service.benefitsTitle} />
-        <ul className={styles.cases}>{copy.cases.map(item => <li key={item.title}>
-          <h3>{item.title}</h3>
-          <dl>
-            <div><dt>{copy.todayLabel}</dt><dd>{item.today}</dd></div>
-            <div><dt>{copy.automatedLabel}</dt><dd>{item.automated}</dd></div>
-          </dl>
-        </li>)}</ul>
-        <p className={styles.more}><strong>{copy.moreLabel}</strong> {copy.more.join(locale === 'de' ? '; ' : '; ')}.</p>
-        <p className={editorialStyles.note}>{copy.casesNote}</p>
+        <OfficeExamples locale={locale} />
       </Section>
 
       <Section id="demo" labelledBy="automation-demo-title" band>
@@ -56,9 +49,15 @@ export function AutomationPage({ locale }: { readonly locale: Locale }) {
         </div>
       </Section>
 
+      <Section id="more" labelledBy="automation-more-title">
+        <SectionHead id="automation-more-title" title={copy.moreTitle} />
+        <RuledList items={copy.more} />
+        <p className={editorialStyles.note}>{copy.casesNote}</p>
+      </Section>
+
       <Section id="fit" labelledBy="automation-fit-title">
-        <SectionHead id="automation-fit-title" title={copy.fitTitle} />
-        <RuledList items={copy.fitQuestions.map(question => ({ title: question, text: '' }))} />
+        <SectionHead id="automation-fit-title" title={copy.fitTitle} intro={copy.fitIntro} />
+        <TimeCalculator locale={locale} />
         <p className={editorialStyles.note}>{copy.fitNote}</p>
       </Section>
 

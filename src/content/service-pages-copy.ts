@@ -108,6 +108,7 @@ export const websitesPageCopy = {
 } as const satisfies Record<Locale, WebsitesPageCopy>;
 
 interface PresencePageCopy {
+  readonly heroAlt: string; readonly exampleTitle: string; readonly exampleIntro: string;
   readonly facts: readonly Fact[];
   readonly packagesTitle: string;
   readonly packagesIntro: string;
@@ -125,6 +126,9 @@ interface PresencePageCopy {
 export const presencePageCopy = {
   de: {
     facts: [{ value: 'ab CHF 249', label: 'für meine Arbeit, Endpreis' }, { value: 'Kostenlos', label: 'ist das Profil selbst bei Google' }],
+    heroAlt: 'Handy auf einem Holztisch mit einem vollständigen Google-Eintrag: Foto, Öffnungszeiten, Adresse und Leistungen',
+    exampleTitle: 'Der gleiche Betrieb, zweimal auf Google',
+    exampleIntro: 'Vorher weiss niemand, ob offen ist. Nachher rufen Kunden direkt an.',
     packagesTitle: 'Was ich für Sie mache',
     packagesIntro: 'Für einen neuen oder einen vorhandenen Eintrag.',
     vat: 'Fixpreis in der schriftlichen Offerte. Es wird keine MWST erhoben.',
@@ -143,6 +147,9 @@ export const presencePageCopy = {
   },
   en: {
     facts: [{ value: 'from CHF 249', label: 'for my work, final price' }, { value: 'Free', label: 'is the profile itself on Google' }],
+    heroAlt: 'Phone on a wooden table showing a complete Google listing: photo, opening hours, address and services',
+    exampleTitle: 'The same business on Google, twice',
+    exampleIntro: 'First nobody knows whether it is open. Then customers call straight away.',
     packagesTitle: 'What I do for you',
     packagesIntro: 'For a new or an existing listing.',
     vat: 'Fixed price in a written quote. No VAT is charged.',
@@ -168,15 +175,14 @@ interface AutomationPageCopy {
   readonly todayLabel: string;
   readonly automatedLabel: string;
   readonly cases: readonly AutomationCase[];
-  readonly moreLabel: string;
-  readonly more: readonly string[];
+  readonly moreTitle: string;
+  readonly more: readonly TitledText[];
   readonly casesNote: string;
   readonly demoTitle: string;
   readonly demoIntro: string;
   readonly demoSteps: readonly { readonly title: string; readonly description: string }[];
   readonly fitTitle: string;
   readonly fitIntro: string;
-  readonly fitQuestions: readonly string[];
   readonly fitNote: string;
   readonly processIntro: string;
   readonly cost: TitledText;
@@ -190,13 +196,20 @@ export const automationPageCopy = {
     todayLabel: 'Heute',
     automatedLabel: 'Mit Automation',
     cases: [
-      { title: 'Anfragen landen von selbst in Ihrer Liste', today: 'Sie kopieren Name, Telefon und Anliegen aus jeder Anfrage von Hand in eine Liste.', automated: 'Jede neue Anfrage über Ihr Formular erscheint als neue Zeile in Ihrer Liste. Sie sehen auf einen Blick, wer noch auf eine Antwort wartet.' },
-      { title: 'Der Wochenbericht entsteht von selbst', today: 'Sie gehen jeden Freitag Ihre Aufgaben durch und schreiben auf, was erledigt und was offen ist.', automated: 'Der Bericht wird aus Ihrer Aufgabenliste erstellt. Sie lesen ihn nur noch durch und geben ihn frei.' },
+      { title: 'Anfragen landen von selbst in Ihrer Liste', today: 'Sie kopieren Name, Telefon und Anliegen von Hand aus jeder E-Mail.', automated: 'Jede Anfrage steht als neue Zeile in Ihrer Liste. Sie sehen sofort, wer noch auf Antwort wartet.' },
+      { title: 'Termin bestätigen mit einem Tippen', today: 'Sie schreiben zurück, tragen den Termin ein und hoffen, dass der Kunde daran denkt.', automated: 'Sie bestätigen einmal. Antwort, Kalendereintrag und Erinnerung gehen von selbst raus. Probieren Sie es aus.' },
       { title: 'Offene Offerten gehen nicht vergessen', today: 'Sie merken erst Wochen später, dass sich ein Kunde auf Ihre Offerte nie gemeldet hat.', automated: 'Ist eine Offerte seit einer Woche offen, erhalten Sie eine Erinnerung mit Name und Telefonnummer.' },
       { title: 'Rechnungsangaben nur einmal tippen', today: 'Sie übertragen Adresse und Positionen aus der Offerte von Hand in die Rechnung.', automated: 'Aus der angenommenen Offerte entsteht der Entwurf der Rechnung. Sie prüfen ihn und senden ihn ab.' },
     ],
-    moreLabel: 'Weitere Möglichkeiten, zum Beispiel:',
-    more: ['eine Eingangsbestätigung an alle, die Ihr Kontaktformular ausfüllen', 'neue Termine aus dem Kalender in eine Übersicht übernehmen'],
+    moreTitle: 'Was sich sonst noch abnehmen lässt',
+    more: [
+      { title: 'Eingangsbestätigung', text: 'Wer Ihr Formular ausfüllt, erhält sofort eine Antwort.' },
+      { title: 'Zahlungserinnerung', text: 'Ist eine Rechnung überfällig, liegt die Erinnerung als Entwurf bereit.' },
+      { title: 'Belege ablegen', text: 'Rechnungen aus dem E-Mail landen mit Datum und Firma im richtigen Ordner.' },
+      { title: 'Bestellungen zusammenzählen', text: 'Aus allen Bestellungen entsteht eine Liste für den nächsten Tag.' },
+      { title: 'Um eine Bewertung bitten', text: 'Nach dem Auftrag geht eine freundliche Nachricht mit dem Link raus.' },
+      { title: 'Arbeitsstunden übernehmen', text: 'Stunden aus dem Kalender stehen schon im Rapport.' },
+    ],
     casesNote: 'Ob das bei Ihnen geht, hängt von Ihren Programmen ab. Das kläre ich, bevor Sie eine Offerte erhalten.',
     demoTitle: 'Probieren Sie es aus: der Wochenbericht',
     demoIntro: 'So entsteht aus einer Aufgabenliste ein Wochenbericht, den Sie nur noch prüfen und freigeben.',
@@ -205,9 +218,8 @@ export const automationPageCopy = {
       { title: 'Bericht erstellen', description: 'Ein Klick zählt, was erledigt und was offen ist, und schreibt den Bericht.' },
       { title: 'Prüfen und freigeben', description: 'Sie lesen den Bericht und geben ihn frei. Fehlt eine Angabe, weist der Bericht darauf hin.' },
     ],
-    fitTitle: 'Passt eine Automation zu Ihrem Betrieb?',
-    fitIntro: 'Beantworten Sie diese Fragen für sich. Die Antworten reichen für unser erstes Gespräch.',
-    fitQuestions: ['Welche Arbeit wiederholt sich jede Woche?', 'Wo tippen Sie dieselben Angaben zweimal ab?', 'Mit welchen Programmen arbeiten Sie dabei, zum Beispiel E-Mail, Excel oder Kalender?', 'Wie viel Zeit kostet Sie das pro Woche?'],
+    fitTitle: 'Wie viel Zeit steckt in dieser Arbeit?',
+    fitIntro: 'Denken Sie an eine Arbeit, die sich wiederholt, und schieben Sie die Regler.',
     fitNote: 'Lohnt sich eine Automation absehbar nicht, sage ich Ihnen das ehrlich.',
     processIntro: 'Sie kennen Ihre Arbeit, ich kümmere mich um die Technik. Sie wissen bei jedem Schritt, was als Nächstes passiert.',
     cost: { title: 'Was eine Automation kostet', text: 'Je nach Aufgabe. Vor dem Start erhalten Sie einen Fixpreis in der Offerte.' },
@@ -220,12 +232,19 @@ export const automationPageCopy = {
     automatedLabel: 'With an automation',
     cases: [
       { title: 'Enquiries go into your list on their own', today: 'You copy the name, phone number and request from every enquiry into a list by hand.', automated: 'Every new enquiry from your form appears as a new row in your list. You see at a glance who is still waiting for a reply.' },
-      { title: 'The weekly report writes itself', today: 'Every Friday you go through your tasks and note what is done and what is still open.', automated: 'The report is created from your task list. You just read it and approve it.' },
+      { title: 'Confirm a booking with one tap', today: 'You write back, add the booking to your calendar and hope the customer remembers it.', automated: 'You confirm once. Reply, calendar entry and reminder go out on their own. Try it.' },
       { title: 'Open quotes are not forgotten', today: 'You notice weeks later that a customer never replied to your quote.', automated: 'When a quote has been open for a week, you get a reminder with the name and phone number.' },
       { title: 'Invoice details typed only once', today: 'You copy the address and items from the quote into the invoice by hand.', automated: 'The accepted quote turns into a draft invoice. You check it and send it.' },
     ],
-    moreLabel: 'Other possibilities, for example:',
-    more: ['a confirmation email to everyone who fills in your contact form', 'new calendar appointments copied into an overview'],
+    moreTitle: 'What else can be taken off your hands',
+    more: [
+      { title: 'Confirmation of receipt', text: 'Anyone who fills in your form gets a reply straight away.' },
+      { title: 'Payment reminder', text: 'When an invoice is overdue, the reminder is waiting as a draft.' },
+      { title: 'Filing receipts', text: 'Invoices from your email end up in the right folder with date and company.' },
+      { title: 'Adding up orders', text: 'All orders become one list for the next day.' },
+      { title: 'Asking for a review', text: 'After the job, a friendly message with the link goes out.' },
+      { title: 'Logging hours', text: 'Hours from your calendar are already in the work report.' },
+    ],
     casesNote: 'Whether this works for you depends on your software. I check that before you receive a quote.',
     demoTitle: 'Try it: the weekly report',
     demoIntro: 'This is how a task list becomes a weekly report that you only check and approve.',
@@ -234,9 +253,8 @@ export const automationPageCopy = {
       { title: 'Create the report', description: 'One click counts what is done and what is open, and writes the report.' },
       { title: 'Check and approve', description: 'You read the report and approve it. If something is missing, the report points it out.' },
     ],
-    fitTitle: 'Is an automation right for your business?',
-    fitIntro: 'Answer these questions for yourself. Your answers are enough for our first conversation.',
-    fitQuestions: ['Which work repeats every week?', 'Where do you type the same details twice?', 'Which programs do you use for it, for example email, Excel or a calendar?', 'How much time does it take each week?'],
+    fitTitle: 'How much time goes into this work?',
+    fitIntro: 'Think of a job that keeps repeating and move the sliders.',
     fitNote: 'If an automation is clearly not worth it, I will tell you honestly.',
     processIntro: 'You know your work, I take care of the technology. At every step you know what happens next.',
     cost: { title: 'What an automation costs', text: 'It depends on the task. Before we start you receive a fixed price in your quote.' },
@@ -262,7 +280,7 @@ interface ReviewsPageCopy {
   readonly pricesIntro: string;
   readonly vat: string;
   readonly deliveryTitle: string;
-  readonly deliveryText: string;
+  readonly delivery: readonly TitledText[];
   readonly setsTitle: string;
   readonly setsIntro: string;
   readonly setsNote: string;
@@ -280,23 +298,27 @@ export const reviewsPageCopy: Record<Locale, ReviewsPageCopy> = {
   de: {
     facts: [{ value: 'ab CHF 29', label: 'Karte, inkl. Einrichtung' }, { value: 'Einzeln', label: 'bestellbar, auch ohne Website' }],
     setsTitle: 'Drei Sets, fertig eingerichtet',
-    setsIntro: 'Sie nennen mir den Namen Ihres Betriebs, wie er auf Google steht. Ich suche den Bewertungslink, programmiere und teste jedes Teil.',
-    setsNote: 'Einmalig, ohne Abo. Endpreise, es wird keine MWST erhoben. Der Aufsteller ist immer im Standarddesign.',
+    setsIntro: 'Sie nennen mir den Namen Ihres Betriebs. Ich programmiere und teste jedes Teil, bevor es zu Ihnen kommt.',
+    setsNote: 'Ihr Logo kommt auf die Karten. Den Aufsteller gibt es fertig gestaltet in Schwarz oder Weiss. Endpreise ohne Abo, es wird keine MWST erhoben.',
     setLink: 'Set anfragen',
-    setsExtraText: 'Sie brauchen mehr? Weitere Karten und Aufsteller gibt es zum Einzelpreis, NFC-Klebechips ab CHF 15 für Kartenterminal, Speisekarte oder Tür.',
-    customDesignLabel: 'Mit ganz eigenem Design:',
+    setsExtraText: 'Sie brauchen mehr? Karten und Aufsteller gibt es auch einzeln, NFC-Klebechips ab CHF 15.',
+    customDesignLabel: 'Karten mit ganz eigenem Design:',
     sets: [
-      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', contents: '1 Aufsteller und 1 Karte im Standarddesign', text: 'Für einen kleinen Laden, ein Café oder einen Coiffeursalon. Per Post oder persönlich geliefert.' },
-      { id: 'set-logo', name: 'Set mit Logo', badge: 'Meine Empfehlung für die meisten Betriebe.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '1 Aufsteller und 2 Karten mit Ihrem Logo', text: 'Für Kasse, Tische, Behandlungsräume oder Ihr Team. Im Raum Zürich und im Furttal richte ich alles vor Ort ein, sonst auf Anfrage.' },
-      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Alles aus dem Set mit Logo und Ihr Google-Eintrag', text: 'Ich richte zusätzlich Ihr Google-Unternehmensprofil ein: Öffnungszeiten, Leistungen und Fotos. Für Betriebe ohne aktuellen Eintrag.' },
+      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', contents: '1 Aufsteller und 1 Karte in Schwarz oder Weiss', text: 'Der einfache Anfang für Laden, Café oder Salon.' },
+      { id: 'set-logo', name: 'Set mit Logo', badge: 'Meine Empfehlung für die meisten Betriebe.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '2 Karten mit Ihrem Logo und 1 Aufsteller in Schwarz oder Weiss', text: 'Für Kasse, Tische oder Ihr Team. Im Raum Zürich richte ich alles vor Ort ein.' },
+      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Alles aus dem Set mit Logo und Ihr Google-Eintrag', text: 'Dazu richte ich Ihr Google-Unternehmensprofil ein: Öffnungszeiten, Leistungen und Fotos.' },
     ],
     catalogueTitle: 'Einzelne Karten und Aufsteller',
-    catalogueIntro: 'Für Bewertungen, Speisekarte, Instagram und mehr. Mit «Anfragen» kommt das Modell direkt in Ihre Anfrage.',
+    catalogueIntro: 'Fertige Designs, eingerichtet mit Ihrem Link.',
     pricesTitle: 'Was kostet ein einzelnes Stück?',
     pricesIntro: 'Einmal bezahlt, Einrichtung inbegriffen.',
-    vat: 'Endpreise pro Stück, einmalig. Es wird keine MWST erhoben.',
+    vat: 'Es wird keine MWST erhoben.',
     deliveryTitle: 'Lieferung und Zahlung',
-    deliveryText: 'Lagerware ist in 3 bis 7 Werktagen bei Ihnen, Karten mit Logo in 3 bis 5 Wochen. Versand in der Schweiz: Brief CHF 2, Paket CHF 9 oder persönliche Lieferung CHF 9. Bezahlung per Überweisung (Versand nach Zahlungseingang), TWINT oder bar bei Übergabe.',
+    delivery: [
+      { title: 'Lieferzeit', text: 'Ab Lager 3 bis 7 Werktage, mit Logo 3 bis 5 Wochen.' },
+      { title: 'Versand', text: 'Brief CHF 2, Paket CHF 9, persönliche Lieferung CHF 9.' },
+      { title: 'Zahlung', text: 'Überweisung vor dem Versand, TWINT oder bar.' },
+    ],
     inquiryIntro: 'Wählen Sie Produkt und Menge, den Preis sehen Sie sofort. Unsicher? Rufen Sie mich an, ich helfe Ihnen bei der Auswahl.',
     inquiryNote: 'Ihre Anfrage ist unverbindlich. Ich bestätige Ihnen Gesamtpreis und Liefertermin, bevor Sie bezahlen.',
     stickyEnquiry: 'Karte anfragen',
@@ -304,23 +326,27 @@ export const reviewsPageCopy: Record<Locale, ReviewsPageCopy> = {
   en: {
     facts: [{ value: 'from CHF 29', label: 'card, incl. setup' }, { value: 'On their own', label: 'no website needed' }],
     setsTitle: 'Three sets, ready to use',
-    setsIntro: 'You tell me your business name as it appears on Google. I find the review link, then program and test every piece.',
-    setsNote: 'One-off, no subscription. Final prices, no VAT is charged. The stand always comes in the standard design.',
+    setsIntro: 'You tell me your business name. I program and test every piece before it reaches you.',
+    setsNote: 'Your logo goes on the cards. The stand comes ready designed in black or white. Final prices, no subscription, no VAT is charged.',
     setLink: 'Enquire about this set',
-    setsExtraText: 'Need more? Extra cards and stands are available at the single-item price, NFC stickers from CHF 15 for the card terminal, the menu or the door.',
-    customDesignLabel: 'With a design of your own:',
+    setsExtraText: 'Need more? Cards and stands are also available on their own, NFC stickers from CHF 15.',
+    customDesignLabel: 'Cards with a design of your own:',
     sets: [
-      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', contents: '1 stand and 1 card in the standard design', text: 'For a small shop, a café or a hair salon. Sent by post or delivered in person.' },
-      { id: 'set-logo', name: 'Set with logo', badge: 'My recommendation for most businesses.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '1 stand and 2 cards with your logo', text: 'For the till, tables, treatment rooms or your team. In the Zurich area and the Furttal I set everything up at your premises; elsewhere on request.' },
-      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Everything in the set with logo, plus your Google listing', text: 'I also set up your Google Business Profile: opening hours, services and photos. For businesses without an up-to-date listing.' },
+      { id: 'set-start', name: 'Set Start', price: 'CHF 89.–', contents: '1 stand and 1 card in black or white', text: 'The simple start for a shop, café or salon.' },
+      { id: 'set-logo', name: 'Set with logo', badge: 'My recommendation for most businesses.', price: 'CHF 149.–', customPrice: 'CHF 199.–', contents: '2 cards with your logo and 1 stand in black or white', text: 'For the till, tables or your team. In the Zurich area I set everything up at your premises.' },
+      { id: 'set-plus', name: 'Set Plus', price: 'CHF 349.–', customPrice: 'CHF 399.–', contents: 'Everything in the set with logo, plus your Google listing', text: 'I also set up your Google Business Profile: opening hours, services and photos.' },
     ],
     catalogueTitle: 'Single cards and stands',
-    catalogueIntro: 'For reviews, menus, Instagram and more. “Enquire” puts the model straight into your enquiry.',
+    catalogueIntro: 'Ready-made designs, set up with your link.',
     pricesTitle: 'What does a single item cost?',
     pricesIntro: 'Paid once, setup included.',
-    vat: 'Final prices per item, one-off. No VAT is charged.',
+    vat: 'No VAT is charged.',
     deliveryTitle: 'Delivery and payment',
-    deliveryText: 'Stock items reach you within 3 to 7 working days, cards with your logo within 3 to 5 weeks. Shipping within Switzerland: letter CHF 2, parcel CHF 9 or personal delivery CHF 9. Payment by bank transfer (shipped once payment is received), TWINT or cash on handover.',
+    delivery: [
+      { title: 'Delivery time', text: 'From stock 3 to 7 working days, with your logo 3 to 5 weeks.' },
+      { title: 'Shipping', text: 'Letter CHF 2, parcel CHF 9, personal delivery CHF 9.' },
+      { title: 'Payment', text: 'Bank transfer before dispatch, TWINT or cash.' },
+    ],
     inquiryIntro: 'Choose a product and quantity and see the price straight away. Not sure? Call me and I will help you choose.',
     inquiryNote: 'Your enquiry carries no obligation. I confirm the total price and delivery date before you pay.',
     stickyEnquiry: 'Enquire',

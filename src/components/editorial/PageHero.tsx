@@ -29,14 +29,16 @@ interface PageHeroProps {
   readonly phoneLead?: string;
   /** Gives the visual half of the width instead of two fifths. */
   readonly wideVisual?: boolean;
+  /** The visual is one photograph that runs to the top and right edge of the block. */
+  readonly photo?: boolean;
   readonly facts: readonly HeroFact[];
   readonly byline: { readonly href: string; readonly name: string; readonly role: string };
 }
 
 /** The navy opening shared by the homepage and every service page. */
-export function PageHero({ id, eyebrow, title, titleFit, lead, items, namesOnly = false, primary, call, visual, wideVisual = false, phoneLead, facts, byline }: PageHeroProps) {
+export function PageHero({ id, eyebrow, title, titleFit, lead, items, namesOnly = false, primary, call, visual, wideVisual = false, photo = false, phoneLead, facts, byline }: PageHeroProps) {
   return <div className={styles.opening}>
-    <section className={`${styles.hero}${wideVisual ? ` ${styles.heroWide}` : ''}`} aria-labelledby={`${id}-title`}>
+    <section className={`${styles.hero}${wideVisual ? ` ${styles.heroWide}` : ''}${photo ? ` ${styles.heroPhoto}` : ''}`} aria-labelledby={`${id}-title`}>
       <HeroGlow className={styles.glow} />
       <div className={styles.intro}>
         <div className={styles.introText}>
@@ -71,6 +73,14 @@ export function HeroCaption({ id, name, label, action }: { readonly id: string; 
   return <span className={styles.caption}>
     <span className={styles.captionIdentity}><span id={`${id}-name`}>{name}</span><span id={`${id}-label`} className={styles.captionLabel}>{label}</span></span>
     {action ? <span id={`${id}-action`} className={styles.captionAction}>{action}<Arrow /></span> : null}
+  </span>;
+}
+
+/** One photograph for the right side of the opening. Children sit on top of it. */
+export function HeroPhoto({ src, width, height, alt, position, children }: { readonly src: string; readonly width: number; readonly height: number; readonly alt: string; readonly position?: string; readonly children?: ReactNode }) {
+  return <span className={styles.photo}>
+    <Image src={src} width={width} height={height} quality={90} preload sizes="(min-width: 90rem) 760px, (min-width: 72rem) 52vw, 94vw" alt={alt} style={position ? { objectPosition: position } : undefined} />
+    {children}
   </span>;
 }
 

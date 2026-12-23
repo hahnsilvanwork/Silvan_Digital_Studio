@@ -200,10 +200,10 @@ export const de = {
     }
   },
   reviews: {
-    eyebrow: "Google-Bewertungskarten mit NFC und QR",
-    title: "Handy hinhalten. Bewertung schreiben.",
+    eyebrow: "NFC- und QR-Karten für Ihren Betrieb",
+    title: "Handy hinhalten. Schon offen.",
     intro:
-      "Ihre Kunden halten das Handy an die Karte oder scannen den Code. Schon ist Ihre Google-Bewertung, Speisekarte oder Buchung offen.",
+      "Google-Bewertung, Speisekarte, Terminbuchung oder WLAN: Ihre Kunden halten das Handy an die Karte oder scannen den Code. Eine App braucht es nicht.",
     priceLabel: "Modelle und Gestaltung inklusive Link-Einrichtung",
     products: [
       {
@@ -255,10 +255,10 @@ export const de = {
       { id: "social", label: "Instagram" },
       { id: "chips", label: "Klebechips" },
       { id: "menu", label: "Speisekarten" },
-      { id: "custom", label: "Individuelles Design und weitere Anwendungen" },
+      { id: "custom", label: "Eigenes Design und mehr" },
     ],
     catalogLabel: "Anwendung",
-    categoryPrompt: "Welche Produktbeispiele möchten Sie sehen?",
+    categoryPrompt: "Was soll sich öffnen?",
     productSingular: "Produkt",
     productPlural: "Produkte",
     previousProductLabel: "Vorheriges Produkt",

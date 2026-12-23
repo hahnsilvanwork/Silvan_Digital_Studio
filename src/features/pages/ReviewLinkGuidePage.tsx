@@ -32,7 +32,7 @@ export function ReviewLinkGuidePage() {
         <SectionHead id="guide-what-title" title={copy.whatTitle} />
         <div className={localStyles.explained}>
           <p className={localStyles.prose}>{copy.whatText}</p>
-          <Image src="/images/nfc/ablauf-de-4.webp" width={1200} height={1200} sizes="(min-width: 48rem) 420px, 80vw" alt="Auf dem Handy ist das Bewertungsformular von Google offen, daneben liegt eine NFC-Karte" />
+          <Image src="/images/nfc/ablauf/de/gross/108.webp" width={1100} height={1100} sizes="(min-width: 48rem) 420px, 80vw" alt="Auf dem Handy ist das Bewertungsformular von Google offen, daneben liegt eine NFC-Karte" />
         </div>
       </Section>
 

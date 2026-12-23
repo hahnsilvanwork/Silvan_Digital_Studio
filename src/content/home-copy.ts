@@ -12,6 +12,7 @@ interface HomeCopy {
   readonly secondaryCta: string;
   readonly callLabel: string;
   readonly facts: readonly { value: string; label: string }[];
+  readonly heroAlt: string;
   readonly demoLabel: string;
   readonly exampleCta: string;
   readonly byline: string;
@@ -50,17 +51,18 @@ export const homeCopy = {
   de: {
     eyebrow: 'Für kleine Betriebe in der ganzen Schweiz',
     headline: 'Mehr Kunden. Weniger Büroarbeit.',
-    intro: 'Websites, Google-Eintrag, Bewertungskarten und Automationen. Persönlich, verständlich und zum festen Preis.',
+    intro: 'Websites, Google-Eintrag, NFC-Karten und Automationen. Persönlich, verständlich und zum festen Preis.',
     heroServices: [
       { href: '/websites', name: 'Websites', text: 'klar, modern und fürs Handy gemacht' },
       { href: '/presence', name: 'Google-Unternehmensprofil', text: 'gefunden werden auf Google und Maps' },
-      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Google-Bewertungen mit einem Antippen' },
+      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Bewertung, Speisekarte oder Buchung mit einem Antippen' },
       { href: '/automation', name: 'Automationen', text: 'weniger wiederkehrende Büroarbeit' },
     ],
     primaryCta: 'Kostenloses Erstgespräch',
     secondaryCta: 'Beispiele ansehen',
     callLabel: 'Anrufen',
     facts: [{ value: 'ab CHF 300', label: 'Website, Endpreis' }, { value: 'Fixpreis', label: 'in der schriftlichen Offerte' }],
+    heroAlt: 'Laptop mit der Website einer Velowerkstatt, daneben die passende NFC-Karte auf dem Tisch',
     demoLabel: 'Fiktives Beispielprojekt',
     exampleCta: 'Beispiel ansehen',
     byline: 'Silvan Hahn · Boppelsen bei Zürich',
@@ -70,8 +72,8 @@ export const homeCopy = {
     services: [
       { href: '/websites', name: 'Websites', text: 'Ihr Betrieb klar im Netz, gemacht fürs Handy.', action: 'Pakete und Preise' },
       { href: '/presence', name: 'Google-Unternehmensprofil', text: 'Richtige Öffnungszeiten, Adresse und Fotos auf Google und Maps.', action: 'Mehr zu Google' },
-      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Handy hinhalten, Google-Bewertung schreiben. Auch ohne Website.', action: 'Karten ansehen', price: 'ab CHF 29' },
-      { href: '/automation', name: 'Automationen', text: 'Wiederkehrende Büroarbeit läuft von selbst.', action: 'Beispiele für Automationen' },
+      { href: '/reviews', name: 'NFC- und QR-Karten', text: 'Handy hinhalten, und Bewertung, Speisekarte oder Buchung ist offen. Auch ohne Website.', action: 'Karten ansehen', price: 'ab CHF 29' },
+      { href: '/automation', name: 'Automationen', text: 'Anfragen eintragen, Termine bestätigen, an Offerten erinnern: läuft von selbst.', action: 'Beispiele für Automationen' },
     ],
     processTitle: 'So läuft die Zusammenarbeit ab',
     processIntro: 'Sie kennen Ihren Betrieb, ich kümmere mich um die Technik. Sie wissen bei jedem Schritt, was als Nächstes passiert.',
@@ -111,17 +113,18 @@ export const homeCopy = {
   en: {
     eyebrow: 'For small businesses across Switzerland',
     headline: 'More customers. Less office work.',
-    intro: 'Websites, Google listing, review cards and automations. Personal, clear and at a fixed price.',
+    intro: 'Websites, Google listing, NFC cards and automations. Personal, clear and at a fixed price.',
     heroServices: [
       { href: '/websites', name: 'Websites', text: 'clear, modern and made for phones' },
       { href: '/presence', name: 'Google Business Profile', text: 'get found on Google and Maps' },
-      { href: '/reviews', name: 'NFC and QR cards', text: 'Google reviews with a single tap' },
+      { href: '/reviews', name: 'NFC and QR cards', text: 'reviews, menu or booking with a single tap' },
       { href: '/automation', name: 'Automations', text: 'less repetitive office work' },
     ],
     primaryCta: 'Free first consultation',
     secondaryCta: 'View examples',
     callLabel: 'Call',
     facts: [{ value: 'from CHF 300', label: 'Website, final price' }, { value: 'Fixed price', label: 'in a written quote' }],
+    heroAlt: 'Laptop showing the website of a bicycle workshop, with the matching NFC card on the table',
     demoLabel: 'Fictional example project',
     exampleCta: 'View example',
     byline: 'Silvan Hahn · Boppelsen, near Zurich',
@@ -131,8 +134,8 @@ export const homeCopy = {
     services: [
       { href: '/websites', name: 'Websites', text: 'Your business clearly online, made for phones.', action: 'Packages and prices' },
       { href: '/presence', name: 'Google Business Profile', text: 'Correct opening hours, address and photos on Google and Maps.', action: 'More about Google' },
-      { href: '/reviews', name: 'NFC and QR cards', text: 'Tap the card, leave a Google review. No website needed.', action: 'View the cards', price: 'from CHF 29' },
-      { href: '/automation', name: 'Automations', text: 'Repetitive office work runs on its own.', action: 'Automation examples' },
+      { href: '/reviews', name: 'NFC and QR cards', text: 'Hold up a phone and the review page, menu or booking opens. No website needed.', action: 'View the cards', price: 'from CHF 29' },
+      { href: '/automation', name: 'Automations', text: 'Logging enquiries, confirming bookings, chasing quotes: it runs on its own.', action: 'Automation examples' },
     ],
     processTitle: 'How we work together',
     processIntro: 'You know your business, I take care of the technology. At every step you know what happens next.',

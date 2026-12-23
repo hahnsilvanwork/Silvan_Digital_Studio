@@ -1,5 +1,5 @@
 import { localPhone } from '../../components/editorial/icons';
-import { PageHero, heroStyles } from '../../components/editorial/PageHero';
+import { HeroPhoto, PageHero } from '../../components/editorial/PageHero';
 import { ContactCall, EditorialPage, FaqSection, PriceBand, RuledList, Section, SectionHead, Steps, editorialStyles } from '../../components/editorial/Sections';
 import { StickyCallBar } from '../../components/editorial/StickyCallBar';
 import { SiteShell } from '../../components/layout/SiteShell';
@@ -32,9 +32,14 @@ export function PresencePage({ locale }: { readonly locale: Locale }) {
         call={{ href: phoneHref, display: localPhone(phoneDisplay, locale), label: common.callLabel }}
         facts={copy.facts}
         byline={{ href: localizePath('/about', locale), name: common.bylineName, role: common.bylineRole }}
-        wideVisual
-        visual={<div className={heroStyles.visualBody}><ListingPreview locale={locale} /></div>}
+        photo
+        visual={<HeroPhoto src={`/images/home/google-${locale}.webp`} width={1600} height={1200} position="38% 50%" alt={copy.heroAlt} />}
       />
+
+      <Section id="example" labelledBy="presence-example-title" band>
+        <SectionHead id="presence-example-title" title={copy.exampleTitle} intro={copy.exampleIntro} />
+        <ListingPreview locale={locale} />
+      </Section>
 
       <PriceBand
         id="packages"

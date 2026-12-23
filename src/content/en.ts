@@ -200,10 +200,10 @@ export const en = {
     }
   },
   reviews: {
-    eyebrow: "Google review cards with NFC and QR",
-    title: "Tap the card. Leave a Google review.",
+    eyebrow: "NFC and QR cards for your business",
+    title: "Hold up a phone. It opens.",
     intro:
-      "Customers hold their phone to the card or scan the code. Your Google review page, menu or booking opens straight away.",
+      "Google review, menu, booking or Wi-Fi: customers hold their phone to the card or scan the code. No app needed.",
     priceLabel: "Product and design options with link setup included",
     products: [
       {
@@ -255,10 +255,10 @@ export const en = {
       { id: "social", label: "Instagram" },
       { id: "chips", label: "NFC stickers" },
       { id: "menu", label: "Menu" },
-      { id: "custom", label: "Custom designs and other uses" },
+      { id: "custom", label: "Your own design and more" },
     ],
     catalogLabel: "Use",
-    categoryPrompt: "Which product examples would you like to see?",
+    categoryPrompt: "What should open?",
     productSingular: "product",
     productPlural: "products",
     previousProductLabel: "Previous product",
